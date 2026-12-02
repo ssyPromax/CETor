@@ -1,0 +1,6 @@
+{
+  "name": "CETor",
+  "description": "CET-4 & CET-6 English listening practice app with past exam banks, audio playback, tap-to-lookup dictionary, completion progress tracking, and AI wrong-answer analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

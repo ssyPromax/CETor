@@ -1,0 +1,240 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL PRIMITIVE HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidExamLevel(level) {
+      return level is string && level in ['CET4', 'CET6'];
+    }
+
+    function isValidOption(opt) {
+      return opt is string && opt in ['A', 'B', 'C', 'D'];
+    }
+
+    // --- VALIDATION BLUEPRINTS ---
+    function isValidExamProgress(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             isValidExamLevel(data.examLevel) &&
+             data.paperTitle is string && data.paperTitle.size() >= 1 && data.paperTitle.size() <= 120 &&
+             data.answeredCount is int && data.answeredCount >= 0 && data.answeredCount <= 100 &&
+             data.correctCount is int && data.correctCount >= 0 && data.correctCount <= data.answeredCount &&
+             data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 100 &&
+             data.answeredCount <= data.totalQuestions &&
+             data.lastQuestionIndex is int && data.lastQuestionIndex >= 0 && data.lastQuestionIndex < data.totalQuestions &&
+             data.lastSectionTitle is string && data.lastSectionTitle.size() >= 1 && data.lastSectionTitle.size() <= 80 &&
+             data.lastAudioPositionMs is int && data.lastAudioPositionMs >= 0 && data.lastAudioPositionMs <= 7200000 &&
+             data.answersMap is map && data.answersMap.size() <= 100 &&
+             data.completed is bool;
+    }
+
+    function isValidWrongAnswer(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.paperId is string && data.paperId.size() >= 1 && data.paperId.size() <= 64 &&
+             data.paperTitle is string && data.paperTitle.size() >= 1 && data.paperTitle.size() <= 120 &&
+             isValidExamLevel(data.examLevel) &&
+             data.questionId is string && data.questionId.size() >= 1 && data.questionId.size() <= 64 &&
+             data.questionNumber is int && data.questionNumber >= 1 && data.questionNumber <= 100 &&
+             data.sectionTitle is string && data.sectionTitle.size() >= 1 && data.sectionTitle.size() <= 80 &&
+             isValidOption(data.selectedOption) &&
+             isValidOption(data.correctOption) &&
+             (!('errorCategory' in data) || data.errorCategory == null || (data.errorCategory is string && data.errorCategory.size() <= 60)) &&
+             (!('aiAnalysis' in data) || data.aiAnalysis == null || (data.aiAnalysis is string && data.aiAnalysis.size() <= 4000)) &&
+             (!('aiKeyTrap' in data) || data.aiKeyTrap == null || (data.aiKeyTrap is string && data.aiKeyTrap.size() <= 600)) &&
+             (!('aiListeningTip' in data) || data.aiListeningTip == null || (data.aiListeningTip is string && data.aiListeningTip.size() <= 600)) &&
+             data.mastered is bool &&
+             data.attemptCount is int && data.attemptCount >= 1 && data.attemptCount <= 999;
+    }
+
+    function isValidVocabEntry(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.word is string && data.word.size() >= 1 && data.word.size() <= 60 &&
+             data.phonetic is string && data.phonetic.size() <= 80 &&
+             data.partOfSpeech is string && data.partOfSpeech.size() <= 40 &&
+             data.meaningZh is string && data.meaningZh.size() >= 1 && data.meaningZh.size() <= 500 &&
+             (!('exampleEn' in data) || data.exampleEn == null || (data.exampleEn is string && data.exampleEn.size() <= 400)) &&
+             (!('exampleZh' in data) || data.exampleZh == null || (data.exampleZh is string && data.exampleZh.size() <= 400)) &&
+             (!('sourcePaperTitle' in data) || data.sourcePaperTitle == null || (data.sourcePaperTitle is string && data.sourcePaperTitle.size() <= 120)) &&
+             data.mastered is bool &&
+             data.lookupCount is int && data.lookupCount >= 1 && data.lookupCount <= 999;
+    }
+
+    // --- USER-SCOPED COLLECTIONS ---
+    match /users/{userId} {
+
+      // 1. Exam Progress Collection
+      match /examProgress/{paperId} {
+        allow get: if isOwner(userId) && isValidId(paperId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(paperId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'examLevel', 'paperTitle', 'answeredCount',
+                           'correctCount', 'totalQuestions', 'lastQuestionIndex',
+                           'lastSectionTitle', 'lastAudioPositionMs', 'answersMap',
+                           'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'examLevel', 'paperTitle', 'answeredCount',
+                           'correctCount', 'totalQuestions', 'lastQuestionIndex',
+                           'lastSectionTitle', 'lastAudioPositionMs', 'answersMap',
+                           'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidExamProgress(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(paperId) &&
+                         isValidExamProgress(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().examLevel == existing().examLevel &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         (
+                           // Action: Record answer / resume position update
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'paperTitle', 'answeredCount', 'correctCount', 'totalQuestions',
+                             'lastQuestionIndex', 'lastSectionTitle', 'lastAudioPositionMs',
+                             'answersMap', 'completed', 'updatedAt'
+                           ]) ||
+                           // Action: Update audio / cursor position only
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'lastQuestionIndex', 'lastSectionTitle', 'lastAudioPositionMs', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(paperId);
+      }
+
+      // 2. Wrong Answer Records Collection
+      match /wrongAnswers/{recordId} {
+        allow get: if isOwner(userId) && isValidId(recordId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(recordId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'paperId', 'paperTitle', 'examLevel',
+                           'questionId', 'questionNumber', 'sectionTitle',
+                           'selectedOption', 'correctOption', 'mastered',
+                           'attemptCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'paperId', 'paperTitle', 'examLevel',
+                           'questionId', 'questionNumber', 'sectionTitle',
+                           'selectedOption', 'correctOption', 'errorCategory',
+                           'aiAnalysis', 'aiKeyTrap', 'aiListeningTip',
+                           'mastered', 'attemptCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidWrongAnswer(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(recordId) &&
+                         isValidWrongAnswer(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().paperId == existing().paperId &&
+                         incoming().questionId == existing().questionId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         (
+                           // Action: Save AI wrong-answer analysis
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'errorCategory', 'aiAnalysis', 'aiKeyTrap', 'aiListeningTip', 'updatedAt'
+                           ]) ||
+                           // Action: Toggle mastery state
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'mastered', 'updatedAt'
+                           ]) ||
+                           // Action: Re-attempt wrong answer
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'selectedOption', 'mastered', 'attemptCount', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(recordId);
+      }
+
+      // 3. Vocabulary Notebook Collection
+      match /vocabBook/{wordKey} {
+        allow get: if isOwner(userId) && isValidId(wordKey);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(wordKey) &&
+                         incoming().keys().hasAll([
+                           'userId', 'word', 'phonetic', 'partOfSpeech',
+                           'meaningZh', 'mastered', 'lookupCount',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'word', 'phonetic', 'partOfSpeech',
+                           'meaningZh', 'exampleEn', 'exampleZh',
+                           'sourcePaperTitle', 'mastered', 'lookupCount',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidVocabEntry(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(wordKey) &&
+                         isValidVocabEntry(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().word == existing().word &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         (
+                           // Action: Toggle mastered state
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'mastered', 'updatedAt'
+                           ]) ||
+                           // Action: Increment lookup count / enrich definition
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'phonetic', 'partOfSpeech', 'meaningZh', 'exampleEn',
+                             'exampleZh', 'sourcePaperTitle', 'lookupCount', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(wordKey);
+      }
+    }
+  }
+}

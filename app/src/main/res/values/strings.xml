@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">CETor</string>
+    <string name="app_tagline">四六级听力真题精听 · 点词即查 · AI 错题诊断</string>
+    <string name="tab_library">真题库</string>
+    <string name="tab_mistakes">错题分析</string>
+    <string name="tab_vocab">生词本</string>
+    <string name="action_sign_in_google">使用 Google 账号登录</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="action_continue_practice">继续上次位置</string>
+    <string name="action_start_practice">开始精听</string>
+    <string name="action_ai_analyze">AI 智能错题剖析</string>
+    <string name="action_save_vocab">加入生词本</string>
+    <string name="action_saved_vocab">已加入生词本</string>
+    <string name="cd_app_logo">CETor 应用图标</string>
+    <string name="cd_hero_banner">听力学习音频声波插画</string>
+    <string name="cd_play_pause">播放或暂停音频</string>
+    <string name="cd_prev_sentence">上一句</string>
+    <string name="cd_next_sentence">下一句</string>
+    <string name="cd_pronounce_word">朗读单词发音</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_sign_out">退出登录</string>
+    <string name="cd_delete_item">删除记录</string>
+</resources>

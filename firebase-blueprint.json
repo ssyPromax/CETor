@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "ExamProgress": {
+      "title": "ExamProgress",
+      "description": "Tracks a user's listening completion progress, selected answers, accuracy, and last practiced position for a CET-4 or CET-6 exam paper.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "examLevel": {
+          "type": "string",
+          "enum": ["CET4", "CET6"],
+          "description": "Exam tier: CET4 or CET6."
+        },
+        "paperTitle": {
+          "type": "string",
+          "description": "Display title of the listening exam paper."
+        },
+        "answeredCount": {
+          "type": "integer",
+          "description": "Number of answered questions in this paper."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correctly answered questions in this paper."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total number of questions in this paper."
+        },
+        "lastQuestionIndex": {
+          "type": "integer",
+          "description": "Zero-based index of the last practiced question."
+        },
+        "lastSectionTitle": {
+          "type": "string",
+          "description": "Human-readable section title of the last practiced position."
+        },
+        "lastAudioPositionMs": {
+          "type": "integer",
+          "description": "Last audio playback offset in milliseconds."
+        },
+        "answersMap": {
+          "type": "object",
+          "description": "Map from questionId to selected option letter (A, B, C, or D)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether all questions in this exam paper have been completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "examLevel",
+        "paperTitle",
+        "answeredCount",
+        "correctCount",
+        "totalQuestions",
+        "lastQuestionIndex",
+        "lastSectionTitle",
+        "lastAudioPositionMs",
+        "answersMap",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WrongAnswerRecord": {
+      "title": "WrongAnswerRecord",
+      "description": "Stores an incorrectly answered listening question along with cached AI wrong-answer analysis and mastery status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "paperId": {
+          "type": "string",
+          "description": "Identifier of the exam paper."
+        },
+        "paperTitle": {
+          "type": "string",
+          "description": "Display title of the exam paper."
+        },
+        "examLevel": {
+          "type": "string",
+          "enum": ["CET4", "CET6"],
+          "description": "Exam tier: CET4 or CET6."
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Identifier of the question within the paper."
+        },
+        "questionNumber": {
+          "type": "integer",
+          "description": "1-based question number."
+        },
+        "sectionTitle": {
+          "type": "string",
+          "description": "Listening section title."
+        },
+        "selectedOption": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D"],
+          "description": "Option chosen by the learner."
+        },
+        "correctOption": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D"],
+          "description": "Official correct option."
+        },
+        "errorCategory": {
+          "type": "string",
+          "description": "AI-diagnosed error category (e.g., 同义替换, 细节漏听, 干扰项陷阱)."
+        },
+        "aiAnalysis": {
+          "type": "string",
+          "description": "Detailed AI explanation comparing selected distractor vs. audio evidence."
+        },
+        "aiKeyTrap": {
+          "type": "string",
+          "description": "Concise summary of the exam distractor trap."
+        },
+        "aiListeningTip": {
+          "type": "string",
+          "description": "Actionable listening strategy for similar CET questions."
+        },
+        "mastered": {
+          "type": "boolean",
+          "description": "Whether the learner has reviewed and mastered this mistake."
+        },
+        "attemptCount": {
+          "type": "integer",
+          "description": "How many times this question was answered incorrectly."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "paperId",
+        "paperTitle",
+        "examLevel",
+        "questionId",
+        "questionNumber",
+        "sectionTitle",
+        "selectedOption",
+        "correctOption",
+        "mastered",
+        "attemptCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VocabEntry": {
+      "title": "VocabEntry",
+      "description": "Saved English word looked up via tap-to-translate during listening practice.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "word": {
+          "type": "string",
+          "description": "English headword."
+        },
+        "phonetic": {
+          "type": "string",
+          "description": "IPA phonetic transcription."
+        },
+        "partOfSpeech": {
+          "type": "string",
+          "description": "Part of speech label."
+        },
+        "meaningZh": {
+          "type": "string",
+          "description": "Chinese definition and exam nuance."
+        },
+        "exampleEn": {
+          "type": "string",
+          "description": "English example sentence."
+        },
+        "exampleZh": {
+          "type": "string",
+          "description": "Chinese translation of example sentence."
+        },
+        "sourcePaperTitle": {
+          "type": "string",
+          "description": "Exam paper where this word was encountered."
+        },
+        "mastered": {
+          "type": "boolean",
+          "description": "Whether the user has mastered this word."
+        },
+        "lookupCount": {
+          "type": "integer",
+          "description": "Number of times the user tapped to look up this word."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "word",
+        "phonetic",
+        "partOfSpeech",
+        "meaningZh",
+        "mastered",
+        "lookupCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/examProgress/{paperId}": {
+      "schema": { "$ref": "#/entities/ExamProgress" },
+      "description": "Per-user completion progress and last practiced position for each CET-4/6 listening paper."
+    },
+    "/users/{userId}/wrongAnswers/{recordId}": {
+      "schema": { "$ref": "#/entities/WrongAnswerRecord" },
+      "description": "Per-user wrong listening questions with AI wrong-answer analysis."
+    },
+    "/users/{userId}/vocabBook/{wordKey}": {
+      "schema": { "$ref": "#/entities/VocabEntry" },
+      "description": "Per-user saved vocabulary words from tap-to-lookup dictionary."
+    }
+  }
+}

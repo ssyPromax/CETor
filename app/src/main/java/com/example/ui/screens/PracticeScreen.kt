@@ -87,6 +87,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.audio.AudioPlaybackState
 import com.example.audio.OfficialAudioPlayer
+import com.example.model.AudioSourceType
 import com.example.model.AudioTrack
 import com.example.model.ExamPaper
 import com.example.model.ExamProgress
@@ -1044,7 +1045,7 @@ private fun BottomOfficialAudioConsole(
                             shape = RoundedCornerShape(6.dp)
                         ) {
                             Text(
-                                text = "高清原声",
+                                text = if (audioState.sourceType == AudioSourceType.BUNDLED_ASSET) "内置离线" else "高清原声",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = Color(0xFF6EE7B7),
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)

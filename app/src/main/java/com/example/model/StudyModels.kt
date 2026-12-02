@@ -133,6 +133,7 @@ data class ExamPaper(
 // --- OFFICIAL AUDIO BINDING MODEL ---
 
 enum class AudioSourceType {
+    BUNDLED_ASSET,
     LOCAL_URI,
     REMOTE_URL
 }

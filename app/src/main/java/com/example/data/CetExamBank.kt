@@ -2,6 +2,7 @@ package com.example.data
 
 import android.content.Context
 import android.util.Log
+import com.example.model.AudioSourceType
 import com.example.model.AudioTrack
 import com.example.model.ExamLevel
 import com.example.model.ExamPaper
@@ -9,6 +10,7 @@ import com.example.model.ExamSection
 import com.example.model.ListeningQuestion
 import com.example.model.QuestionOption
 import com.example.model.SectionKind
+import com.example.model.TrackAudioSource
 import com.example.model.TranscriptLine
 import org.json.JSONArray
 import org.json.JSONObject
@@ -29,6 +31,9 @@ object CetExamBank {
 
     @Volatile
     private var cachedPapers: List<ExamPaper> = emptyList()
+
+    @Volatile
+    private var cachedBundledAudio: Map<String, TrackAudioSource> = emptyMap()
 
     @Volatile
     private var isLoaded: Boolean = false
@@ -53,12 +58,33 @@ object CetExamBank {
                     .thenBy { it.level.ordinal }
                     .thenBy { it.setNumber }
             )
+            val audioFiles = runCatching { assets.list("audio")?.toSet() ?: emptySet() }
+                .getOrDefault(emptySet())
+            val bundled = LinkedHashMap<String, TrackAudioSource>()
+            for (paper in cachedPapers) {
+                for (track in paper.allTracks) {
+                    val fileName = "${track.id}.mp3"
+                    if (fileName in audioFiles) {
+                        bundled[track.id] = TrackAudioSource(
+                            trackId = track.id,
+                            paperId = paper.id,
+                            sourceUri = "audio/$fileName",
+                            sourceType = AudioSourceType.BUNDLED_ASSET,
+                            displayName = "${track.title} · 内置离线音频"
+                        )
+                    }
+                }
+            }
+            cachedBundledAudio = bundled
             isLoaded = true
         }
     }
 
     val allPapers: List<ExamPaper>
         get() = cachedPapers
+
+    val bundledAudioSources: Map<String, TrackAudioSource>
+        get() = cachedBundledAudio
 
     fun papersByLevel(level: ExamLevel): List<ExamPaper> =
         cachedPapers.filter { it.level == level }

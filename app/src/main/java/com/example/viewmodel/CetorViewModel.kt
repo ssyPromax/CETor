@@ -115,15 +115,18 @@ class CetorViewModel(
 
     val trackAudioSourcesState: StateFlow<Map<String, TrackAudioSource>> =
         repository.observeTrackAudioSources()
+            .map { userSources ->
+                CetExamBank.bundledAudioSources + userSources
+            }
             .catch { error ->
                 if (error is CancellationException) throw error
                 Log.w(TAG, "Error observing track audio sources", error)
-                emit(emptyMap())
+                emit(CetExamBank.bundledAudioSources)
             }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
-                initialValue = emptyMap()
+                initialValue = CetExamBank.bundledAudioSources
             )
 
     private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Hidden)

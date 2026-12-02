@@ -131,6 +131,11 @@ class OfficialAudioPlayer(private val appContext: Context) {
                     .build()
             )
             when (source.sourceType) {
+                AudioSourceType.BUNDLED_ASSET -> {
+                    appContext.assets.openFd(source.sourceUri).use { afd ->
+                        player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                    }
+                }
                 AudioSourceType.LOCAL_URI -> {
                     player.setDataSource(appContext, Uri.parse(source.sourceUri))
                 }
@@ -185,6 +190,7 @@ class OfficialAudioPlayer(private val appContext: Context) {
                         isPrepared = false,
                         isPlaying = false,
                         errorMessage = when (source.sourceType) {
+                            AudioSourceType.BUNDLED_ASSET -> "内置离线听力音频加载失败，请重试"
                             AudioSourceType.LOCAL_URI -> "音频文件无法读取或已被移动，请重新导入官方音频"
                             AudioSourceType.REMOTE_URL -> "网络音频加载失败，请检查链接是否可直连 MP3/M4A"
                         }

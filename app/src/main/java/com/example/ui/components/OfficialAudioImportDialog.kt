@@ -145,10 +145,10 @@ fun OfficialAudioImportDialog(
                             Spacer(Modifier.width(8.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = if (currentSource.sourceType == AudioSourceType.LOCAL_URI) {
-                                        "当前已绑定本地官方音频"
-                                    } else {
-                                        "当前已绑定在线高清音频"
+                                    text = when (currentSource.sourceType) {
+                                        AudioSourceType.BUNDLED_ASSET -> "当前已使用内置离线音频"
+                                        AudioSourceType.LOCAL_URI -> "当前已绑定本地自定义音频"
+                                        AudioSourceType.REMOTE_URL -> "当前已绑定在线高清音频"
                                     },
                                     style = MaterialTheme.typography.labelSmall,
                                     color = EmeraldSuccess
@@ -239,7 +239,7 @@ fun OfficialAudioImportDialog(
                     Text("保存高清音频链接")
                 }
 
-                if (currentSource != null) {
+                if (currentSource != null && currentSource.sourceType != AudioSourceType.BUNDLED_ASSET) {
                     TextButton(
                         onClick = {
                             onRemoveAudio()
@@ -256,7 +256,7 @@ fun OfficialAudioImportDialog(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(Modifier.width(4.dp))
-                        Text("解除音频绑定", color = MaterialTheme.colorScheme.error)
+                        Text("恢复内置离线音频", color = MaterialTheme.colorScheme.error)
                     }
                 }
             }

@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.model.AudioSourceType
 import com.example.model.AudioTrack
 import com.example.model.ExamLevel
 import com.example.model.ExamPaper
@@ -555,10 +556,10 @@ private fun SeparatedAudioTrackCard(
                         )
                         Spacer(Modifier.width(5.dp))
                         Text(
-                            text = if (audioSource != null) {
-                                "官方音频就绪"
-                            } else {
-                                "导入官方音频"
+                            text = when (audioSource?.sourceType) {
+                                AudioSourceType.BUNDLED_ASSET -> "内置音频就绪"
+                                AudioSourceType.LOCAL_URI, AudioSourceType.REMOTE_URL -> "自定义音频就绪"
+                                null -> "导入官方音频"
                             },
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                             color = if (audioSource != null) EmeraldSuccess else MaterialTheme.colorScheme.primary

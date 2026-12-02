@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.CetExamBank
+import com.example.model.AudioTrack
 import com.example.model.ExamPaper
 import com.example.model.WrongAnswerRecord
 import com.example.ui.components.ClickableWordText
@@ -73,7 +74,7 @@ fun MistakesScreen(
     onGenerateOverallDiagnosis: (List<WrongAnswerRecord>) -> Unit,
     onToggleMastered: (recordId: String, mastered: Boolean) -> Unit,
     onDeleteRecord: (recordId: String) -> Unit,
-    onJumpToQuestion: (paper: ExamPaper, questionIndex: Int) -> Unit,
+    onJumpToQuestion: (paper: ExamPaper, track: AudioTrack, questionId: String) -> Unit,
     onWordClick: (word: String, contextSentence: String) -> Unit
 ) {
     var filter by remember { mutableStateOf(MistakeFilter.UNMASTERED) }
@@ -197,11 +198,9 @@ fun MistakesScreen(
                     onToggleMastered = { onToggleMastered(record.id, !record.mastered) },
                     onDelete = { onDeleteRecord(record.id) },
                     onJumpToQuestion = {
-                        val paper = CetExamBank.getPaperById(record.paperId)
-                        if (paper != null) {
-                            val idx = paper.allQuestions.indexOfFirst { it.id == record.questionId }
-                                .coerceAtLeast(0)
-                            onJumpToQuestion(paper, idx)
+                        val ctx = CetExamBank.findQuestionContext(record.paperId, record.questionId)
+                        if (ctx != null) {
+                            onJumpToQuestion(ctx.first, ctx.second, ctx.third.id)
                         }
                     },
                     onWordClick = onWordClick

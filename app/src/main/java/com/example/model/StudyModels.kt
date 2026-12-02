@@ -14,7 +14,12 @@ enum class SectionKind(val labelZh: String) {
     NEWS_REPORT("新闻报道"),
     LONG_CONVERSATION("长对话"),
     PASSAGE("听力篇章"),
-    LECTURE("讲座/讲话")
+    LECTURE("讲座/讲话");
+
+    companion object {
+        fun fromCode(raw: String?): SectionKind =
+            entries.firstOrNull { it.name.equals(raw, ignoreCase = true) } ?: PASSAGE
+    }
 }
 
 data class TranscriptLine(
@@ -27,11 +32,19 @@ data class TranscriptLine(
     val evidenceForQuestionId: String? = null
 )
 
+data class QuestionOption(
+    val letter: String,
+    val textEn: String,
+    val textZh: String
+)
+
 data class ListeningQuestion(
     val id: String,
     val number: Int,
     val sectionId: String,
-    val sectionTitle: String,
+    val sectionCode: String,
+    val trackId: String,
+    val trackTitle: String,
     val promptEn: String,
     val promptZh: String,
     val options: List<QuestionOption>,
@@ -41,22 +54,49 @@ data class ListeningQuestion(
     val evidenceLineId: String
 )
 
-data class QuestionOption(
-    val letter: String,
-    val textEn: String,
-    val textZh: String
-)
-
-data class ListeningSection(
+/**
+ * A single, independent listening recording inside a section
+ * (e.g., News Report 1, Conversation 2, Passage 3, Recording 1).
+ */
+data class AudioTrack(
     val id: String,
+    val paperId: String,
+    val sectionId: String,
+    val sectionCode: String,
+    val trackNumber: Int,
     val title: String,
-    val subtitle: String,
+    val topicTitle: String,
     val kind: SectionKind,
-    val instructionsEn: String,
     val durationMs: Long,
     val transcript: List<TranscriptLine>,
     val questions: List<ListeningQuestion>
-)
+) {
+    val questionRangeLabel: String
+        get() {
+            val first = questions.firstOrNull()?.number ?: return ""
+            val last = questions.lastOrNull()?.number ?: first
+            return if (first == last) "Q$first" else "Q$first - Q$last"
+        }
+}
+
+/**
+ * One distinct exam section: Section A, Section B, or Section C.
+ * Each section contains multiple separated [AudioTrack] recordings.
+ */
+data class ExamSection(
+    val id: String,
+    val code: String,
+    val titleZh: String,
+    val kind: SectionKind,
+    val instructionsEn: String,
+    val tracks: List<AudioTrack>
+) {
+    val allQuestions: List<ListeningQuestion>
+        get() = tracks.flatMap { it.questions }
+
+    val displayTitle: String
+        get() = "$code · $titleZh"
+}
 
 data class ExamPaper(
     val id: String,
@@ -69,17 +109,42 @@ data class ExamPaper(
     val totalDurationMin: Int,
     val difficultyLabel: String,
     val topics: List<String>,
-    val sections: List<ListeningSection>
+    val sections: List<ExamSection>
 ) {
+    val allTracks: List<AudioTrack>
+        get() = sections.flatMap { it.tracks }
+
     val allQuestions: List<ListeningQuestion>
-        get() = sections.flatMap { it.questions }
+        get() = allTracks.flatMap { it.questions }
 
     val totalQuestions: Int
         get() = allQuestions.size
 
-    fun findSectionForQuestion(questionId: String): ListeningSection? =
-        sections.firstOrNull { sec -> sec.questions.any { it.id == questionId } }
+    fun findTrackById(trackId: String): AudioTrack? =
+        allTracks.firstOrNull { it.id == trackId }
+
+    fun findSectionById(sectionId: String): ExamSection? =
+        sections.firstOrNull { it.id == sectionId }
+
+    fun findTrackForQuestion(questionId: String): AudioTrack? =
+        allTracks.firstOrNull { track -> track.questions.any { it.id == questionId } }
 }
+
+// --- OFFICIAL AUDIO BINDING MODEL ---
+
+enum class AudioSourceType {
+    LOCAL_URI,
+    REMOTE_URL
+}
+
+data class TrackAudioSource(
+    val trackId: String,
+    val paperId: String,
+    val sourceUri: String,
+    val sourceType: AudioSourceType,
+    val displayName: String,
+    val updatedAtMillis: Long = 0L
+)
 
 // --- LOCAL PERSISTED DOMAIN MODELS ---
 
@@ -92,6 +157,8 @@ data class ExamProgress(
     val totalQuestions: Int = 1,
     val lastQuestionIndex: Int = 0,
     val lastSectionTitle: String = "",
+    val lastTrackId: String = "",
+    val lastTrackTitle: String = "",
     val lastAudioPositionMs: Long = 0L,
     val answersMap: Map<String, String> = emptyMap(),
     val completed: Boolean = false,
@@ -116,6 +183,7 @@ data class WrongAnswerRecord(
     val questionId: String = "",
     val questionNumber: Int = 1,
     val sectionTitle: String = "",
+    val trackId: String = "",
     val selectedOption: String = "A",
     val correctOption: String = "A",
     val errorCategory: String? = null,
@@ -149,10 +217,10 @@ data class WordDefinition(
     val partOfSpeech: String,
     val meaningZh: String,
     val examTag: String,
-    val exampleEn: String,
-    val exampleZh: String,
+    val exampleEn: String = "",
+    val exampleZh: String = "",
     val collocations: List<String> = emptyList(),
-    val fromAi: Boolean = false
+    val matchedFrom: String? = null
 )
 
 data class AiWrongAnalysisResult(

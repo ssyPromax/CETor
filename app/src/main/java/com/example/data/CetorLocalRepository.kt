@@ -2,12 +2,16 @@ package com.example.data
 
 import com.example.data.local.CetorDao
 import com.example.data.local.ExamProgressEntity
+import com.example.data.local.TrackAudioSourceEntity
 import com.example.data.local.VocabEntryEntity
 import com.example.data.local.WrongAnswerEntity
 import com.example.model.AiWrongAnalysisResult
+import com.example.model.AudioSourceType
+import com.example.model.AudioTrack
 import com.example.model.ExamPaper
 import com.example.model.ExamProgress
 import com.example.model.ListeningQuestion
+import com.example.model.TrackAudioSource
 import com.example.model.VocabEntry
 import com.example.model.WordDefinition
 import com.example.model.WrongAnswerRecord
@@ -31,11 +35,68 @@ class CetorLocalRepository(private val dao: CetorDao) {
     fun observeVocabBook(): Flow<List<VocabEntry>> =
         dao.observeAllVocab().map { list -> list.map { it.toDomain() } }
 
+    fun observeTrackAudioSources(): Flow<Map<String, TrackAudioSource>> =
+        dao.observeAllAudioSources().map { list -> list.associate { it.trackId to it.toDomain() } }
+
+    suspend fun bindTrackAudioSource(
+        trackId: String,
+        paperId: String,
+        sourceUri: String,
+        sourceType: AudioSourceType,
+        displayName: String
+    ): Result<Unit> = try {
+        dao.upsertAudioSource(
+            TrackAudioSourceEntity(
+                trackId = trackId,
+                paperId = paperId,
+                sourceUri = sourceUri,
+                sourceType = sourceType.name,
+                displayName = displayName.ifBlank { "官方听力音频" },
+                updatedAtMillis = System.currentTimeMillis()
+            )
+        )
+        Result.success(Unit)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
+    suspend fun bindTrackAudioSourcesBatch(sources: List<TrackAudioSource>): Result<Unit> = try {
+        val now = System.currentTimeMillis()
+        dao.upsertAudioSources(
+            sources.map { src ->
+                TrackAudioSourceEntity(
+                    trackId = src.trackId,
+                    paperId = src.paperId,
+                    sourceUri = src.sourceUri,
+                    sourceType = src.sourceType.name,
+                    displayName = src.displayName.ifBlank { "官方听力音频" },
+                    updatedAtMillis = now
+                )
+            }
+        )
+        Result.success(Unit)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
+    suspend fun clearTrackAudioSource(trackId: String): Result<Unit> = try {
+        dao.deleteAudioSource(trackId)
+        Result.success(Unit)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
     suspend fun saveExamProgress(
         paper: ExamPaper,
+        track: AudioTrack,
         answersMap: Map<String, String>,
         lastQuestionIndex: Int,
-        lastSectionTitle: String,
         lastAudioPositionMs: Long
     ): Result<Unit> = try {
         val now = System.currentTimeMillis()
@@ -59,7 +120,9 @@ class CetorLocalRepository(private val dao: CetorDao) {
             correctCount = correctCount,
             totalQuestions = safeTotal,
             lastQuestionIndex = lastQuestionIndex.coerceIn(0, safeTotal - 1),
-            lastSectionTitle = lastSectionTitle.ifBlank { "Section A" },
+            lastSectionTitle = track.sectionCode,
+            lastTrackId = track.id,
+            lastTrackTitle = "${track.sectionCode} · ${track.title}",
             lastAudioPositionMs = lastAudioPositionMs.coerceAtLeast(0L),
             answersJson = ExamProgressEntity.encodeAnswersMap(safeAnswers),
             completed = answeredCount >= safeTotal,
@@ -85,6 +148,7 @@ class CetorLocalRepository(private val dao: CetorDao) {
 
     suspend fun recordWrongAnswer(
         paper: ExamPaper,
+        track: AudioTrack,
         question: ListeningQuestion,
         selectedOption: String
     ): Result<Unit> = try {
@@ -98,7 +162,8 @@ class CetorLocalRepository(private val dao: CetorDao) {
             examLevel = paper.level.code,
             questionId = question.id,
             questionNumber = question.number,
-            sectionTitle = question.sectionTitle,
+            sectionTitle = "${track.sectionCode} · ${track.title}",
+            trackId = track.id,
             selectedOption = selectedOption,
             correctOption = question.correctOption,
             errorCategory = existing?.errorCategory,

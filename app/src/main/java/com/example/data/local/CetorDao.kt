@@ -66,4 +66,17 @@ interface CetorDao {
 
     @Query("DELETE FROM vocab_book WHERE wordKey = :wordKey")
     suspend fun deleteVocabByKey(wordKey: String)
+
+    // --- Official Track Audio Sources ---
+    @Query("SELECT * FROM track_audio_sources ORDER BY updatedAtMillis DESC")
+    fun observeAllAudioSources(): Flow<List<TrackAudioSourceEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAudioSource(entity: TrackAudioSourceEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAudioSources(entities: List<TrackAudioSourceEntity>)
+
+    @Query("DELETE FROM track_audio_sources WHERE trackId = :trackId")
+    suspend fun deleteAudioSource(trackId: String)
 }

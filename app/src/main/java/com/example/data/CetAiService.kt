@@ -3,10 +3,9 @@ package com.example.data
 import android.util.Log
 import com.example.model.AiOverallDiagnosis
 import com.example.model.AiWrongAnalysisResult
+import com.example.model.AudioTrack
 import com.example.model.ExamPaper
 import com.example.model.ListeningQuestion
-import com.example.model.ListeningSection
-import com.example.model.WordDefinition
 import com.example.model.WrongAnswerRecord
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
@@ -20,6 +19,10 @@ import org.json.JSONObject
 private const val TAG = "CetAiService"
 private const val AI_TIMEOUT_MS = 60_000L
 
+/**
+ * Gemini-powered intelligent wrong-answer analysis & overall weakness diagnosis.
+ * Note: Word lookup is 100% offline via [CetDictionary] and does not use AI.
+ */
 class CetAiService {
 
     private val wrongAnalysisSchema = Schema.obj(
@@ -39,22 +42,6 @@ class CetAiService {
             "keyWords" to Schema.array(
                 items = Schema.string(),
                 description = "本题涉及的2至4个核心英语考点词或短语"
-            )
-        )
-    )
-
-    private val dictionarySchema = Schema.obj(
-        properties = mapOf(
-            "word" to Schema.string(description = "单词原形或标准拼写"),
-            "phonetic" to Schema.string(description = "国际音标，如 /səˈsteɪnəbl/"),
-            "partOfSpeech" to Schema.string(description = "词性简写，如 n. / v. / adj."),
-            "meaningZh" to Schema.string(description = "简明准确的中文释义，优先突出四六级听力语境义"),
-            "examTag" to Schema.string(description = "考纲标签，如 CET-4 核心 / CET-6 高频 / 听力高频词"),
-            "exampleEn" to Schema.string(description = "简短地道的四六级风格英文例句"),
-            "exampleZh" to Schema.string(description = "英文例句对应的中文翻译"),
-            "collocations" to Schema.array(
-                items = Schema.string(),
-                description = "2至3个高频英文固定搭配"
             )
         )
     )
@@ -81,16 +68,6 @@ class CetAiService {
         )
     }
 
-    private val dictionaryModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = "gemini-3.8-flash",
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                responseSchema = dictionarySchema
-            }
-        )
-    }
-
     private val diagnosisModel by lazy {
         Firebase.ai.generativeModel(
             modelName = "gemini-3.8-flash",
@@ -103,21 +80,21 @@ class CetAiService {
 
     suspend fun analyzeWrongAnswer(
         paper: ExamPaper,
-        section: ListeningSection,
+        track: AudioTrack,
         question: ListeningQuestion,
         selectedOption: String
     ): Result<AiWrongAnalysisResult> {
         val optionsBlock = question.options.joinToString("\n") { opt ->
             "${opt.letter}. ${opt.textEn} (${opt.textZh})"
         }
-        val transcriptBlock = section.transcript.joinToString("\n") { line ->
+        val transcriptBlock = track.transcript.joinToString("\n") { line ->
             "${line.speaker}: ${line.textEn}"
         }
         val prompt = """
             你是一位资深的大学英语四六级（CET-4/CET-6）听力辅导专家。请用精准、易懂的中文为考生做智能错题诊断：
 
             【试卷】${paper.title}（${paper.level.badgeText}）
-            【题型】${section.title} - ${section.subtitle}
+            【板块与音频】${track.sectionCode} · ${track.title}（${track.topicTitle}）
             【题号】第 ${question.number} 题
             【题干】${question.promptEn}（${question.promptZh}）
             【选项】
@@ -168,65 +145,6 @@ class CetAiService {
         }
     }
 
-    suspend fun lookupWordInContext(
-        word: String,
-        contextSentence: String? = null
-    ): Result<WordDefinition> {
-        val cleanWord = CetDictionary.normalizeWord(word)
-        if (cleanWord.isBlank()) {
-            return Result.failure(IllegalArgumentException("无效的单词"))
-        }
-        val contextHint = if (!contextSentence.isNullOrBlank()) {
-            "\n所在听力原句：$contextSentence"
-        } else {
-            ""
-        }
-        val prompt = """
-            请作为大学英语四六级（CET-4/CET-6）词典助手，快速准确地解析以下英文单词：
-            单词：$cleanWord$contextHint
-            要求：返回准确音标、词性、贴合语境的简洁中文释义、四六级考纲标签、一条简短例句及中文翻译，以及2-3个高频搭配。
-        """.trimIndent()
-
-        return try {
-            val response = withTimeout(AI_TIMEOUT_MS) {
-                dictionaryModel.generateContent(prompt)
-            }
-            val jsonText = response.text
-                ?: return Result.failure(IllegalStateException("词典查询未返回结果"))
-            val json = JSONObject(jsonText)
-            val collocationsArr = json.optJSONArray("collocations")
-            val collocations = buildList {
-                if (collocationsArr != null) {
-                    for (i in 0 until collocationsArr.length()) {
-                        val item = collocationsArr.optString(i).trim()
-                        if (item.isNotBlank()) add(item)
-                    }
-                }
-            }
-            Result.success(
-                WordDefinition(
-                    word = json.optString("word", cleanWord).ifBlank { cleanWord },
-                    phonetic = json.optString("phonetic", ""),
-                    partOfSpeech = json.optString("partOfSpeech", "n./v."),
-                    meaningZh = json.optString("meaningZh", "暂无释义"),
-                    examTag = json.optString("examTag", "CET 词汇"),
-                    exampleEn = json.optString("exampleEn", ""),
-                    exampleZh = json.optString("exampleZh", ""),
-                    collocations = collocations,
-                    fromAi = true
-                )
-            )
-        } catch (e: TimeoutCancellationException) {
-            Log.e(TAG, "AI word lookup timed out", e)
-            Result.failure(Exception("查词超时，请重试"))
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.e(TAG, "AI word lookup failed", e)
-            Result.failure(Exception(e.localizedMessage ?: "在线查词失败，请稍后重试"))
-        }
-    }
-
     suspend fun analyzeOverallWeakness(
         records: List<WrongAnswerRecord>
     ): Result<AiOverallDiagnosis> {
@@ -266,7 +184,7 @@ class CetAiService {
                     focusAreas = focusAreas.ifEmpty {
                         listOf("听前圈画选项动词差异", "强化转折词后信息定位", "跟读复述高频核心词")
                     },
-                    dailyPlan = json.optString("dailyPlan", "每日精听1篇错题原文：盲听1遍 → 对照原文点词查义 → 1.2x速跟读复听。")
+                    dailyPlan = json.optString("dailyPlan", "每日精听1段错题录音：盲听1遍 → 对照原文点词离线查义 → 1.25x速复听巩固。")
                 )
             )
         } catch (e: TimeoutCancellationException) {

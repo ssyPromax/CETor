@@ -8,10 +8,13 @@ import com.example.data.CetDictionary
 import com.example.data.CetExamBank
 import com.example.data.CetorLocalRepository
 import com.example.model.AiOverallDiagnosis
+import com.example.model.AudioSourceType
+import com.example.model.AudioTrack
 import com.example.model.ExamPaper
 import com.example.model.ExamProgress
+import com.example.model.ExamSection
 import com.example.model.ListeningQuestion
-import com.example.model.ListeningSection
+import com.example.model.TrackAudioSource
 import com.example.model.VocabEntry
 import com.example.model.WordDefinition
 import com.example.model.WrongAnswerRecord
@@ -37,16 +40,14 @@ sealed interface UiState<out T> {
 
 sealed interface WordLookupUiState {
     data object Hidden : WordLookupUiState
-    data class Loading(val word: String, val contextSentence: String?) : WordLookupUiState
     data class Ready(
         val definition: WordDefinition,
         val contextSentence: String?,
-        val sourcePaperTitle: String?,
-        val isEnhancingWithAi: Boolean = false
+        val sourcePaperTitle: String?
     ) : WordLookupUiState
-    data class Error(
+
+    data class NotFound(
         val word: String,
-        val message: String,
         val contextSentence: String?,
         val sourcePaperTitle: String?
     ) : WordLookupUiState
@@ -112,6 +113,19 @@ class CetorViewModel(
                 initialValue = UiState.Loading
             )
 
+    val trackAudioSourcesState: StateFlow<Map<String, TrackAudioSource>> =
+        repository.observeTrackAudioSources()
+            .catch { error ->
+                if (error is CancellationException) throw error
+                Log.w(TAG, "Error observing track audio sources", error)
+                emit(emptyMap())
+            }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = emptyMap()
+            )
+
     private val _wordLookupState = MutableStateFlow<WordLookupUiState>(WordLookupUiState.Hidden)
     val wordLookupState: StateFlow<WordLookupUiState> = _wordLookupState.asStateFlow()
 
@@ -130,21 +144,122 @@ class CetorViewModel(
         _snackbarMessage.value = null
     }
 
+    fun showMessage(message: String) {
+        _snackbarMessage.value = message
+    }
+
+    // --- Official Audio Source Binding ---
+
+    fun bindTrackAudioLocal(
+        track: AudioTrack,
+        uriString: String,
+        displayName: String
+    ) {
+        viewModelScope.launch {
+            val res = repository.bindTrackAudioSource(
+                trackId = track.id,
+                paperId = track.paperId,
+                sourceUri = uriString,
+                sourceType = AudioSourceType.LOCAL_URI,
+                displayName = displayName
+            )
+            _snackbarMessage.value = if (res.isSuccess) {
+                "已导入「${track.title}」官方音频"
+            } else {
+                "导入音频失败，请重试"
+            }
+        }
+    }
+
+    fun bindTrackAudioUrl(
+        track: AudioTrack,
+        rawUrl: String
+    ) {
+        val trimmed = rawUrl.trim()
+        if (!trimmed.startsWith("https://", ignoreCase = true) &&
+            !trimmed.startsWith("http://", ignoreCase = true)
+        ) {
+            _snackbarMessage.value = "请输入以 http:// 或 https:// 开头的直连音频链接"
+            return
+        }
+        val cleanName = trimmed.substringAfterLast('/').substringBefore('?').ifBlank { "在线高清音频" }
+        viewModelScope.launch {
+            val res = repository.bindTrackAudioSource(
+                trackId = track.id,
+                paperId = track.paperId,
+                sourceUri = trimmed,
+                sourceType = AudioSourceType.REMOTE_URL,
+                displayName = cleanName
+            )
+            _snackbarMessage.value = if (res.isSuccess) {
+                "已绑定「${track.title}」高清音频链接"
+            } else {
+                "绑定链接失败，请重试"
+            }
+        }
+    }
+
+    fun batchBindSectionAudio(
+        paper: ExamPaper,
+        section: ExamSection,
+        pickedFiles: List<Pair<String, String>>
+    ) {
+        if (pickedFiles.isEmpty()) return
+        val sorted = pickedFiles.sortedBy { it.second.lowercase() }
+        val count = minOf(sorted.size, section.tracks.size)
+        val bindings = buildList {
+            for (i in 0 until count) {
+                val track = section.tracks[i]
+                val (uriStr, fileName) = sorted[i]
+                add(
+                    TrackAudioSource(
+                        trackId = track.id,
+                        paperId = paper.id,
+                        sourceUri = uriStr,
+                        sourceType = AudioSourceType.LOCAL_URI,
+                        displayName = fileName
+                    )
+                )
+            }
+        }
+        viewModelScope.launch {
+            val res = repository.bindTrackAudioSourcesBatch(bindings)
+            _snackbarMessage.value = if (res.isSuccess) {
+                "已为 ${section.code} 批量绑定 $count 段官方音频"
+            } else {
+                "批量导入音频失败，请重试"
+            }
+        }
+    }
+
+    fun removeTrackAudio(track: AudioTrack) {
+        viewModelScope.launch {
+            val res = repository.clearTrackAudioSource(track.id)
+            _snackbarMessage.value = if (res.isSuccess) {
+                "已解除「${track.title}」音频绑定"
+            } else {
+                "解除绑定失败"
+            }
+        }
+    }
+
+    // --- Answer & Resume Persistence ---
+
     fun submitAnswer(
         paper: ExamPaper,
-        section: ListeningSection,
+        track: AudioTrack,
         question: ListeningQuestion,
         selectedOption: String,
         updatedAnswersMap: Map<String, String>,
-        questionIndex: Int,
+        globalQuestionIndex: Int,
         audioPositionMs: Long
     ) {
         viewModelScope.launch {
             val saveRes = repository.saveExamProgress(
                 paper = paper,
+                track = track,
                 answersMap = updatedAnswersMap,
-                lastQuestionIndex = questionIndex,
-                lastSectionTitle = section.title,
+                lastQuestionIndex = globalQuestionIndex,
                 lastAudioPositionMs = audioPositionMs
             )
             if (saveRes.isFailure) {
@@ -154,6 +269,7 @@ class CetorViewModel(
             if (selectedOption != question.correctOption) {
                 val wrongRes = repository.recordWrongAnswer(
                     paper = paper,
+                    track = track,
                     question = question,
                     selectedOption = selectedOption
                 )
@@ -166,17 +282,17 @@ class CetorViewModel(
 
     fun saveResumeCursor(
         paper: ExamPaper,
+        track: AudioTrack,
         answersMap: Map<String, String>,
-        questionIndex: Int,
-        sectionTitle: String,
+        globalQuestionIndex: Int,
         audioPositionMs: Long
     ) {
         viewModelScope.launch {
             repository.saveExamProgress(
                 paper = paper,
+                track = track,
                 answersMap = answersMap,
-                lastQuestionIndex = questionIndex,
-                lastSectionTitle = sectionTitle,
+                lastQuestionIndex = globalQuestionIndex,
                 lastAudioPositionMs = audioPositionMs
             )
         }
@@ -193,9 +309,11 @@ class CetorViewModel(
         }
     }
 
+    // --- AI Wrong Answer Analysis ---
+
     fun analyzeWrongAnswer(
         paper: ExamPaper,
-        section: ListeningSection,
+        track: AudioTrack,
         question: ListeningQuestion,
         selectedOption: String
     ) {
@@ -205,11 +323,11 @@ class CetorViewModel(
         viewModelScope.launch {
             _analyzingRecordIds.update { it + recordId }
             try {
-                repository.recordWrongAnswer(paper, question, selectedOption)
+                repository.recordWrongAnswer(paper, track, question, selectedOption)
 
                 val aiResult = aiService.analyzeWrongAnswer(
                     paper = paper,
-                    section = section,
+                    track = track,
                     question = question,
                     selectedOption = selectedOption
                 )
@@ -236,7 +354,7 @@ class CetorViewModel(
             _snackbarMessage.value = "未找到对应真题原文"
             return
         }
-        val (paper, section, question) = context
+        val (paper, track, question) = context
         val recordId = record.id.ifBlank { "${record.paperId}_${record.questionId}".lowercase() }
         if (_analyzingRecordIds.value.contains(recordId)) return
 
@@ -245,7 +363,7 @@ class CetorViewModel(
             try {
                 val aiResult = aiService.analyzeWrongAnswer(
                     paper = paper,
-                    section = section,
+                    track = track,
                     question = question,
                     selectedOption = record.selectedOption
                 )
@@ -304,6 +422,8 @@ class CetorViewModel(
         }
     }
 
+    // --- 100% Offline Dictionary Lookup ---
+
     fun lookupWord(
         rawWord: String,
         contextSentence: String? = null,
@@ -312,63 +432,18 @@ class CetorViewModel(
         val clean = CetDictionary.normalizeWord(rawWord)
         if (clean.length < 2) return
 
-        val localHit = CetDictionary.lookupLocal(clean)
+        val localHit = CetDictionary.lookupLocal(rawWord)
         if (localHit != null) {
             _wordLookupState.value = WordLookupUiState.Ready(
                 definition = localHit,
                 contextSentence = contextSentence,
-                sourcePaperTitle = sourcePaperTitle,
-                isEnhancingWithAi = false
+                sourcePaperTitle = sourcePaperTitle
             )
-            return
-        }
-
-        viewModelScope.launch {
-            _wordLookupState.value = WordLookupUiState.Loading(clean, contextSentence)
-            val result = aiService.lookupWordInContext(clean, contextSentence)
-            result.fold(
-                onSuccess = { def ->
-                    _wordLookupState.value = WordLookupUiState.Ready(
-                        definition = def,
-                        contextSentence = contextSentence,
-                        sourcePaperTitle = sourcePaperTitle,
-                        isEnhancingWithAi = false
-                    )
-                },
-                onFailure = { err ->
-                    _wordLookupState.value = WordLookupUiState.Error(
-                        word = clean,
-                        message = err.message ?: "暂未查询到该词释义",
-                        contextSentence = contextSentence,
-                        sourcePaperTitle = sourcePaperTitle
-                    )
-                }
-            )
-        }
-    }
-
-    fun enhanceCurrentWordWithAi() {
-        val current = _wordLookupState.value as? WordLookupUiState.Ready ?: return
-        if (current.isEnhancingWithAi) return
-        viewModelScope.launch {
-            _wordLookupState.value = current.copy(isEnhancingWithAi = true)
-            val result = aiService.lookupWordInContext(
-                word = current.definition.word,
-                contextSentence = current.contextSentence
-            )
-            result.fold(
-                onSuccess = { enhanced ->
-                    _wordLookupState.value = WordLookupUiState.Ready(
-                        definition = enhanced,
-                        contextSentence = current.contextSentence,
-                        sourcePaperTitle = current.sourcePaperTitle,
-                        isEnhancingWithAi = false
-                    )
-                },
-                onFailure = { err ->
-                    _wordLookupState.value = current.copy(isEnhancingWithAi = false)
-                    _snackbarMessage.value = err.message ?: "AI 语境精讲失败"
-                }
+        } else {
+            _wordLookupState.value = WordLookupUiState.NotFound(
+                word = clean,
+                contextSentence = contextSentence,
+                sourcePaperTitle = sourcePaperTitle
             )
         }
     }

@@ -52,10 +52,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.R
-import com.example.audio.ListeningAudioPlayer
+import com.example.audio.OfficialAudioPlayer
 import com.example.data.CetAiService
+import com.example.data.CetDictionary
+import com.example.data.CetExamBank
 import com.example.data.CetorLocalRepository
 import com.example.data.local.CetorDatabase
+import com.example.model.AudioTrack
 import com.example.model.ExamLevel
 import com.example.model.ExamPaper
 import com.example.ui.components.WordLookupBottomSheet
@@ -68,16 +71,24 @@ private enum class CetorTab(val labelRes: Int) {
     VOCAB(R.string.tab_vocab)
 }
 
-private data class ActivePracticeSession(
+private data class ActiveTrackSession(
     val paper: ExamPaper,
-    val initialQuestionIndex: Int,
-    val initialAudioMs: Long
+    val track: AudioTrack,
+    val initialQuestionId: String? = null,
+    val initialAudioMs: Long = 0L
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CetorApp() {
     val context = LocalContext.current
+
+    // Synchronously ensure local 4-year exam bank & offline English-Chinese dictionary are loaded
+    remember(context) {
+        CetExamBank.ensureLoaded(context)
+        CetDictionary.ensureLoaded(context)
+        true
+    }
 
     val viewModel: CetorViewModel = viewModel(
         factory = viewModelFactory {
@@ -94,7 +105,7 @@ fun CetorApp() {
         }
     )
 
-    val audioPlayer = remember(context) { ListeningAudioPlayer(context) }
+    val audioPlayer = remember(context) { OfficialAudioPlayer(context.applicationContext) }
     DisposableEffect(audioPlayer) {
         onDispose {
             audioPlayer.release()
@@ -104,6 +115,7 @@ fun CetorApp() {
     val progressState by viewModel.examProgressState.collectAsStateWithLifecycle()
     val wrongAnswersState by viewModel.wrongAnswersState.collectAsStateWithLifecycle()
     val vocabBookState by viewModel.vocabBookState.collectAsStateWithLifecycle()
+    val audioSourcesMap by viewModel.trackAudioSourcesState.collectAsStateWithLifecycle()
     val wordLookupState by viewModel.wordLookupState.collectAsStateWithLifecycle()
     val analyzingRecordIds by viewModel.analyzingRecordIds.collectAsStateWithLifecycle()
     val overallDiagnosisState by viewModel.overallDiagnosisState.collectAsStateWithLifecycle()
@@ -120,7 +132,8 @@ fun CetorApp() {
 
     var activeTab by remember { mutableStateOf(CetorTab.LIBRARY) }
     var selectedExamLevel by remember { mutableStateOf<ExamLevel?>(null) }
-    var activeSession by remember { mutableStateOf<ActivePracticeSession?>(null) }
+    var selectedPaper by remember { mutableStateOf<ExamPaper?>(null) }
+    var activeSession by remember { mutableStateOf<ActiveTrackSession?>(null) }
 
     val progressMap = (progressState as? UiState.Success)?.data ?: emptyMap()
     val wrongList = (wrongAnswersState as? UiState.Success)?.data ?: emptyList()
@@ -131,213 +144,293 @@ fun CetorApp() {
 
     Box(modifier = Modifier.fillMaxSize()) {
         val session = activeSession
-        if (session != null) {
-            PracticeScreen(
-                paper = session.paper,
-                initialQuestionIndex = session.initialQuestionIndex,
-                initialAudioPositionMs = session.initialAudioMs,
-                savedProgress = progressMap[session.paper.id],
-                wrongRecordsMap = wrongMap,
-                analyzingRecordIds = analyzingRecordIds,
-                audioPlayer = audioPlayer,
-                onWordClick = { word, sentence ->
-                    viewModel.lookupWord(word, sentence, session.paper.title)
-                },
-                onSubmitAnswer = { section, question, selectedOption, answersMap, qIdx, audioMs ->
-                    viewModel.submitAnswer(
-                        paper = session.paper,
-                        section = section,
-                        question = question,
-                        selectedOption = selectedOption,
-                        updatedAnswersMap = answersMap,
-                        questionIndex = qIdx,
-                        audioPositionMs = audioMs
-                    )
-                },
-                onSaveResumeCursor = { answersMap, qIdx, sectionTitle, audioMs ->
-                    viewModel.saveResumeCursor(
-                        paper = session.paper,
-                        answersMap = answersMap,
-                        questionIndex = qIdx,
-                        sectionTitle = sectionTitle,
-                        audioPositionMs = audioMs
-                    )
-                },
-                onRequestAiAnalysis = { section, question, selectedOption ->
-                    viewModel.analyzeWrongAnswer(
-                        paper = session.paper,
-                        section = section,
-                        question = question,
-                        selectedOption = selectedOption
-                    )
-                },
-                onResetPaper = { viewModel.resetExamProgress(session.paper.id) },
-                onNavigateBack = { activeSession = null }
-            )
-        } else {
-            Scaffold(
-                snackbarHost = { SnackbarHost(snackbarHostState) },
-                topBar = {
-                    TopAppBar(
-                        title = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.ic_cetor_icon_art),
-                                    contentDescription = stringResource(R.string.cd_app_logo),
-                                    modifier = Modifier
-                                        .size(34.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                )
-                                Spacer(Modifier.width(10.dp))
-                                Text(
-                                    text = stringResource(R.string.app_name),
-                                    style = MaterialTheme.typography.headlineSmall
-                                )
-                            }
-                        },
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.background
-                        )
-                    )
-                },
-                bottomBar = {
-                    NavigationBar(
-                        windowInsets = WindowInsets.navigationBars,
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ) {
-                        NavigationBarItem(
-                            selected = activeTab == CetorTab.LIBRARY,
-                            onClick = {
-                                if (activeTab == CetorTab.LIBRARY) {
-                                    selectedExamLevel = null
-                                } else {
-                                    activeTab = CetorTab.LIBRARY
-                                }
-                            },
-                            icon = {
-                                Icon(
-                                    imageVector = if (activeTab == CetorTab.LIBRARY) {
-                                        Icons.Filled.Headphones
-                                    } else {
-                                        Icons.Outlined.Headphones
-                                    },
-                                    contentDescription = stringResource(R.string.tab_library)
-                                )
-                            },
-                            label = { Text(stringResource(R.string.tab_library)) },
-                            modifier = Modifier.testTag("nav_tab_library")
-                        )
+        val detailPaper = selectedPaper
 
-                        NavigationBarItem(
-                            selected = activeTab == CetorTab.MISTAKES,
-                            onClick = { activeTab = CetorTab.MISTAKES },
-                            icon = {
-                                BadgedBox(
-                                    badge = {
-                                        if (unmasteredWrongCount > 0) {
-                                            Badge { Text("$unmasteredWrongCount") }
-                                        }
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = if (activeTab == CetorTab.MISTAKES) {
-                                            Icons.Filled.Psychology
-                                        } else {
-                                            Icons.Outlined.Psychology
-                                        },
-                                        contentDescription = stringResource(R.string.tab_mistakes)
+        when {
+            session != null -> {
+                PracticeScreen(
+                    paper = session.paper,
+                    track = session.track,
+                    initialQuestionId = session.initialQuestionId,
+                    initialAudioPositionMs = session.initialAudioMs,
+                    savedProgress = progressMap[session.paper.id],
+                    audioSource = audioSourcesMap[session.track.id],
+                    wrongRecordsMap = wrongMap,
+                    analyzingRecordIds = analyzingRecordIds,
+                    audioPlayer = audioPlayer,
+                    onWordClick = { word, sentence ->
+                        viewModel.lookupWord(word, sentence, session.paper.title)
+                    },
+                    onSubmitAnswer = { track, question, selectedOption, answersMap, globalQIdx, audioMs ->
+                        viewModel.submitAnswer(
+                            paper = session.paper,
+                            track = track,
+                            question = question,
+                            selectedOption = selectedOption,
+                            updatedAnswersMap = answersMap,
+                            globalQuestionIndex = globalQIdx,
+                            audioPositionMs = audioMs
+                        )
+                    },
+                    onSaveResumeCursor = { track, answersMap, globalQIdx, audioMs ->
+                        viewModel.saveResumeCursor(
+                            paper = session.paper,
+                            track = track,
+                            answersMap = answersMap,
+                            globalQuestionIndex = globalQIdx,
+                            audioPositionMs = audioMs
+                        )
+                    },
+                    onRequestAiAnalysis = { track, question, selectedOption ->
+                        viewModel.analyzeWrongAnswer(
+                            paper = session.paper,
+                            track = track,
+                            question = question,
+                            selectedOption = selectedOption
+                        )
+                    },
+                    onBindTrackLocalAudio = { track, uriStr, name ->
+                        viewModel.bindTrackAudioLocal(track, uriStr, name)
+                    },
+                    onBindTrackAudioUrl = { track, url ->
+                        viewModel.bindTrackAudioUrl(track, url)
+                    },
+                    onRemoveTrackAudio = { track ->
+                        viewModel.removeTrackAudio(track)
+                    },
+                    onSwitchTrack = { newTrack ->
+                        activeSession = ActiveTrackSession(
+                            paper = session.paper,
+                            track = newTrack,
+                            initialQuestionId = null,
+                            initialAudioMs = 0L
+                        )
+                    },
+                    onNavigateBack = {
+                        activeSession = null
+                    }
+                )
+            }
+
+            detailPaper != null -> {
+                ExamPaperDetailScreen(
+                    paper = detailPaper,
+                    savedProgress = progressMap[detailPaper.id],
+                    audioSourcesMap = audioSourcesMap,
+                    onOpenTrack = { track ->
+                        activeSession = ActiveTrackSession(
+                            paper = detailPaper,
+                            track = track,
+                            initialQuestionId = null,
+                            initialAudioMs = 0L
+                        )
+                    },
+                    onBindTrackLocalAudio = { track, uriStr, name ->
+                        viewModel.bindTrackAudioLocal(track, uriStr, name)
+                    },
+                    onBindTrackAudioUrl = { track, url ->
+                        viewModel.bindTrackAudioUrl(track, url)
+                    },
+                    onBatchBindSectionAudio = { section, pickedFiles ->
+                        viewModel.batchBindSectionAudio(detailPaper, section, pickedFiles)
+                    },
+                    onRemoveTrackAudio = { track ->
+                        viewModel.removeTrackAudio(track)
+                    },
+                    onResetPaper = {
+                        viewModel.resetExamProgress(detailPaper.id)
+                    },
+                    onNavigateBack = {
+                        selectedPaper = null
+                    }
+                )
+            }
+
+            else -> {
+                Scaffold(
+                    snackbarHost = { SnackbarHost(snackbarHostState) },
+                    topBar = {
+                        TopAppBar(
+                            title = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Image(
+                                        painter = painterResource(id = R.drawable.ic_cetor_icon_art),
+                                        contentDescription = stringResource(R.string.cd_app_logo),
+                                        modifier = Modifier
+                                            .size(34.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                    )
+                                    Spacer(Modifier.width(10.dp))
+                                    Text(
+                                        text = stringResource(R.string.app_name),
+                                        style = MaterialTheme.typography.headlineSmall
                                     )
                                 }
                             },
-                            label = { Text(stringResource(R.string.tab_mistakes)) },
-                            modifier = Modifier.testTag("nav_tab_mistakes")
+                            colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = MaterialTheme.colorScheme.background
+                            )
                         )
-
-                        NavigationBarItem(
-                            selected = activeTab == CetorTab.VOCAB,
-                            onClick = { activeTab = CetorTab.VOCAB },
-                            icon = {
-                                Icon(
-                                    imageVector = if (activeTab == CetorTab.VOCAB) {
-                                        Icons.Filled.Bookmark
+                    },
+                    bottomBar = {
+                        NavigationBar(
+                            windowInsets = WindowInsets.navigationBars,
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ) {
+                            NavigationBarItem(
+                                selected = activeTab == CetorTab.LIBRARY,
+                                onClick = {
+                                    if (activeTab == CetorTab.LIBRARY) {
+                                        selectedExamLevel = null
+                                        selectedPaper = null
                                     } else {
-                                        Icons.Outlined.BookmarkBorder
-                                    },
-                                    contentDescription = stringResource(R.string.tab_vocab)
-                                )
-                            },
-                            label = { Text(stringResource(R.string.tab_vocab)) },
-                            modifier = Modifier.testTag("nav_tab_vocab")
-                        )
+                                        activeTab = CetorTab.LIBRARY
+                                    }
+                                },
+                                icon = {
+                                    Icon(
+                                        imageVector = if (activeTab == CetorTab.LIBRARY) {
+                                            Icons.Filled.Headphones
+                                        } else {
+                                            Icons.Outlined.Headphones
+                                        },
+                                        contentDescription = stringResource(R.string.tab_library)
+                                    )
+                                },
+                                label = { Text(stringResource(R.string.tab_library)) },
+                                modifier = Modifier.testTag("nav_tab_library")
+                            )
+
+                            NavigationBarItem(
+                                selected = activeTab == CetorTab.MISTAKES,
+                                onClick = { activeTab = CetorTab.MISTAKES },
+                                icon = {
+                                    BadgedBox(
+                                        badge = {
+                                            if (unmasteredWrongCount > 0) {
+                                                Badge { Text("$unmasteredWrongCount") }
+                                            }
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = if (activeTab == CetorTab.MISTAKES) {
+                                                Icons.Filled.Psychology
+                                            } else {
+                                                Icons.Outlined.Psychology
+                                            },
+                                            contentDescription = stringResource(R.string.tab_mistakes)
+                                        )
+                                    }
+                                },
+                                label = { Text(stringResource(R.string.tab_mistakes)) },
+                                modifier = Modifier.testTag("nav_tab_mistakes")
+                            )
+
+                            NavigationBarItem(
+                                selected = activeTab == CetorTab.VOCAB,
+                                onClick = { activeTab = CetorTab.VOCAB },
+                                icon = {
+                                    Icon(
+                                        imageVector = if (activeTab == CetorTab.VOCAB) {
+                                            Icons.Filled.Bookmark
+                                        } else {
+                                            Icons.Outlined.BookmarkBorder
+                                        },
+                                        contentDescription = stringResource(R.string.tab_vocab)
+                                    )
+                                },
+                                label = { Text(stringResource(R.string.tab_vocab)) },
+                                modifier = Modifier.testTag("nav_tab_vocab")
+                            )
+                        }
+                    }
+                ) { innerPadding ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) {
+                        when (activeTab) {
+                            CetorTab.LIBRARY -> ExamLibraryScreen(
+                                selectedLevel = selectedExamLevel,
+                                onSelectLevel = { selectedExamLevel = it },
+                                progressState = progressState,
+                                audioSourcesMap = audioSourcesMap,
+                                unmasteredMistakeCount = unmasteredWrongCount,
+                                vocabCount = vocabList.size,
+                                onOpenPaperDetail = { paper ->
+                                    selectedPaper = paper
+                                },
+                                onResumeTrack = { paper, track, questionId, resumeMs ->
+                                    selectedPaper = paper
+                                    activeSession = ActiveTrackSession(
+                                        paper = paper,
+                                        track = track,
+                                        initialQuestionId = questionId,
+                                        initialAudioMs = resumeMs
+                                    )
+                                }
+                            )
+
+                            CetorTab.MISTAKES -> MistakesScreen(
+                                wrongAnswersState = wrongAnswersState,
+                                analyzingRecordIds = analyzingRecordIds,
+                                overallDiagnosisState = overallDiagnosisState,
+                                onAnalyzeSingle = { record ->
+                                    viewModel.analyzeWrongRecordById(record)
+                                },
+                                onGenerateOverallDiagnosis = { list ->
+                                    viewModel.generateOverallDiagnosis(list)
+                                },
+                                onToggleMastered = { id, mastered ->
+                                    viewModel.toggleWrongAnswerMastered(id, mastered)
+                                },
+                                onDeleteRecord = { id ->
+                                    viewModel.deleteWrongAnswer(id)
+                                },
+                                onJumpToQuestion = { paper, track, questionId ->
+                                    selectedPaper = paper
+                                    activeSession = ActiveTrackSession(
+                                        paper = paper,
+                                        track = track,
+                                        initialQuestionId = questionId,
+                                        initialAudioMs = 0L
+                                    )
+                                },
+                                onWordClick = { word, sentence ->
+                                    viewModel.lookupWord(word, sentence, "错题复盘")
+                                }
+                            )
+
+                            CetorTab.VOCAB -> VocabScreen(
+                                vocabState = vocabBookState,
+                                onLookupWord = { word ->
+                                    viewModel.lookupWord(word, null, "离线词典查词")
+                                },
+                                onSaveDefinition = { definition ->
+                                    viewModel.saveWordToVocabBook(definition, "离线词典检索")
+                                },
+                                onToggleMastered = { id, mastered ->
+                                    viewModel.toggleVocabMastered(id, mastered)
+                                },
+                                onDeleteWord = { id ->
+                                    viewModel.deleteVocabEntry(id)
+                                }
+                            )
+                        }
                     }
                 }
-            ) { innerPadding ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                ) {
-                    when (activeTab) {
-                        CetorTab.LIBRARY -> ExamLibraryScreen(
-                            selectedLevel = selectedExamLevel,
-                            onSelectLevel = { selectedExamLevel = it },
-                            progressState = progressState,
-                            unmasteredMistakeCount = unmasteredWrongCount,
-                            vocabCount = vocabList.size,
-                            onOpenPaper = { paper, resumeIdx, resumeMs ->
-                                activeSession = ActivePracticeSession(
-                                    paper = paper,
-                                    initialQuestionIndex = resumeIdx,
-                                    initialAudioMs = resumeMs
-                                )
-                            }
-                        )
+            }
+        }
 
-                        CetorTab.MISTAKES -> MistakesScreen(
-                            wrongAnswersState = wrongAnswersState,
-                            analyzingRecordIds = analyzingRecordIds,
-                            overallDiagnosisState = overallDiagnosisState,
-                            onAnalyzeSingle = { record ->
-                                viewModel.analyzeWrongRecordById(record)
-                            },
-                            onGenerateOverallDiagnosis = { list ->
-                                viewModel.generateOverallDiagnosis(list)
-                            },
-                            onToggleMastered = { id, mastered ->
-                                viewModel.toggleWrongAnswerMastered(id, mastered)
-                            },
-                            onDeleteRecord = { id ->
-                                viewModel.deleteWrongAnswer(id)
-                            },
-                            onJumpToQuestion = { paper, qIdx ->
-                                activeSession = ActivePracticeSession(
-                                    paper = paper,
-                                    initialQuestionIndex = qIdx,
-                                    initialAudioMs = 0L
-                                )
-                            },
-                            onWordClick = { word, sentence ->
-                                viewModel.lookupWord(word, sentence, "错题复盘")
-                            }
-                        )
-
-                        CetorTab.VOCAB -> VocabScreen(
-                            vocabState = vocabBookState,
-                            onLookupWord = { word ->
-                                viewModel.lookupWord(word, null, "生词本查词")
-                            },
-                            onPronounceWord = { word ->
-                                audioPlayer.speakWord(word)
-                            },
-                            onToggleMastered = { id, mastered ->
-                                viewModel.toggleVocabMastered(id, mastered)
-                            },
-                            onDeleteWord = { id ->
-                                viewModel.deleteVocabEntry(id)
-                            }
-                        )
-                    }
-                }
+        // Snackbar overlay when inside PracticeScreen or ExamPaperDetailScreen
+        if (session != null || detailPaper != null) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 64.dp, start = 16.dp, end = 16.dp)
+            ) {
+                SnackbarHost(hostState = snackbarHostState)
             }
         }
 
@@ -345,12 +438,7 @@ fun CetorApp() {
             state = wordLookupState,
             savedWordsLower = savedWordsLower,
             onDismiss = { viewModel.dismissWordLookup() },
-            onPronounce = { word -> audioPlayer.speakWord(word) },
-            onSaveToVocab = { def, source -> viewModel.saveWordToVocabBook(def, source) },
-            onEnhanceWithAi = { viewModel.enhanceCurrentWordWithAi() },
-            onRetryLookup = { word, sentence, source ->
-                viewModel.lookupWord(word, sentence, source)
-            }
+            onSaveToVocab = { def, source -> viewModel.saveWordToVocabBook(def, source) }
         )
     }
 }

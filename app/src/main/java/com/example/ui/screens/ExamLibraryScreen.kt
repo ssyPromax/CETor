@@ -18,11 +18,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.AudioFile
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Headphones
@@ -32,6 +34,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -39,7 +42,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,9 +61,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.CetExamBank
+import com.example.model.AudioTrack
 import com.example.model.ExamLevel
 import com.example.model.ExamPaper
 import com.example.model.ExamProgress
+import com.example.model.TrackAudioSource
 import com.example.ui.theme.AmberGold
 import com.example.ui.theme.CobaltAccent
 import com.example.ui.theme.EmeraldSuccess
@@ -69,9 +78,11 @@ fun ExamLibraryScreen(
     selectedLevel: ExamLevel?,
     onSelectLevel: (ExamLevel?) -> Unit,
     progressState: UiState<Map<String, ExamProgress>>,
+    audioSourcesMap: Map<String, TrackAudioSource>,
     unmasteredMistakeCount: Int,
     vocabCount: Int,
-    onOpenPaper: (paper: ExamPaper, resumeQuestionIndex: Int, resumeAudioMs: Long) -> Unit
+    onOpenPaperDetail: (ExamPaper) -> Unit,
+    onResumeTrack: (paper: ExamPaper, track: AudioTrack, questionId: String?, audioPositionMs: Long) -> Unit
 ) {
     val progressMap = (progressState as? UiState.Success)?.data ?: emptyMap()
 
@@ -80,17 +91,20 @@ fun ExamLibraryScreen(
         ExamLevelListView(
             level = selectedLevel,
             progressMap = progressMap,
+            audioSourcesMap = audioSourcesMap,
             onBackToHub = { onSelectLevel(null) },
-            onOpenPaper = onOpenPaper
+            onOpenPaperDetail = onOpenPaperDetail
         )
     } else {
         ExamHubView(
             progressState = progressState,
             progressMap = progressMap,
+            audioSourcesMap = audioSourcesMap,
             unmasteredMistakeCount = unmasteredMistakeCount,
             vocabCount = vocabCount,
             onEnterLevel = { onSelectLevel(it) },
-            onOpenPaper = onOpenPaper
+            onOpenPaperDetail = onOpenPaperDetail,
+            onResumeTrack = onResumeTrack
         )
     }
 }
@@ -99,17 +113,19 @@ fun ExamLibraryScreen(
 private fun ExamHubView(
     progressState: UiState<Map<String, ExamProgress>>,
     progressMap: Map<String, ExamProgress>,
+    audioSourcesMap: Map<String, TrackAudioSource>,
     unmasteredMistakeCount: Int,
     vocabCount: Int,
     onEnterLevel: (ExamLevel) -> Unit,
-    onOpenPaper: (paper: ExamPaper, resumeQuestionIndex: Int, resumeAudioMs: Long) -> Unit
+    onOpenPaperDetail: (ExamPaper) -> Unit,
+    onResumeTrack: (paper: ExamPaper, track: AudioTrack, questionId: String?, audioPositionMs: Long) -> Unit
 ) {
     val cet4Papers = remember { CetExamBank.papersByLevel(ExamLevel.CET4) }
     val cet6Papers = remember { CetExamBank.papersByLevel(ExamLevel.CET6) }
 
     val latestProgress = remember(progressMap) {
         progressMap.values
-            .filter { it.answeredCount > 0 || it.lastAudioPositionMs > 0L }
+            .filter { it.answeredCount > 0 || it.lastAudioPositionMs > 0L || it.lastTrackId.isNotBlank() }
             .maxByOrNull { it.updatedAtMillis }
     }
     val latestPaper = remember(latestProgress) {
@@ -118,7 +134,7 @@ private fun ExamHubView(
 
     val recentPapers = remember(progressMap) {
         progressMap.values
-            .filter { it.answeredCount > 0 || it.lastAudioPositionMs > 0L }
+            .filter { it.answeredCount > 0 || it.lastAudioPositionMs > 0L || it.lastTrackId.isNotBlank() }
             .sortedByDescending { it.updatedAtMillis }
             .mapNotNull { prog ->
                 CetExamBank.getPaperById(prog.id)?.let { paper -> paper to prog }
@@ -157,11 +173,24 @@ private fun ExamHubView(
                     paper = latestPaper,
                     progress = latestProgress,
                     onContinue = {
-                        onOpenPaper(
-                            latestPaper,
-                            latestProgress.lastQuestionIndex,
-                            latestProgress.lastAudioPositionMs
-                        )
+                        val targetTrack = latestProgress.lastTrackId
+                            .takeIf { it.isNotBlank() }
+                            ?.let { latestPaper.findTrackById(it) }
+                            ?: latestPaper.allQuestions.getOrNull(latestProgress.lastQuestionIndex)
+                                ?.let { latestPaper.findTrackForQuestion(it.id) }
+                            ?: latestPaper.allTracks.firstOrNull()
+                        if (targetTrack != null) {
+                            val targetQId = latestPaper.allQuestions
+                                .getOrNull(latestProgress.lastQuestionIndex)?.id
+                            onResumeTrack(
+                                latestPaper,
+                                targetTrack,
+                                targetQId,
+                                latestProgress.lastAudioPositionMs
+                            )
+                        } else {
+                            onOpenPaperDetail(latestPaper)
+                        }
                     }
                 )
             }
@@ -171,7 +200,7 @@ private fun ExamHubView(
         item(key = "separated_entries") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "选择备考级别",
+                    text = "选择备考级别 (2022–2025 真题)",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -273,16 +302,12 @@ private fun ExamHubView(
                 )
             }
             items(recentPapers, key = { "recent_${it.first.id}" }) { (paper, progress) ->
+                val importedCount = paper.allTracks.count { audioSourcesMap.containsKey(it.id) }
                 ExamPaperCard(
                     paper = paper,
                     progress = progress,
-                    onClick = {
-                        onOpenPaper(
-                            paper,
-                            progress.lastQuestionIndex,
-                            progress.lastAudioPositionMs
-                        )
-                    }
+                    importedAudioCount = importedCount,
+                    onClick = { onOpenPaperDetail(paper) }
                 )
             }
         }
@@ -295,17 +320,24 @@ private fun ExamHubView(
 private fun ExamLevelListView(
     level: ExamLevel,
     progressMap: Map<String, ExamProgress>,
+    audioSourcesMap: Map<String, TrackAudioSource>,
     onBackToHub: () -> Unit,
-    onOpenPaper: (paper: ExamPaper, resumeQuestionIndex: Int, resumeAudioMs: Long) -> Unit
+    onOpenPaperDetail: (ExamPaper) -> Unit
 ) {
-    val papers = remember(level) { CetExamBank.papersByLevel(level) }
+    val allLevelPapers = remember(level) { CetExamBank.papersByLevel(level) }
+    val years = remember(level) { CetExamBank.availableYears(level) }
+    var selectedYear by rememberSaveable(level.code) { mutableStateOf<Int?>(null) }
+
+    val filteredPapers = remember(allLevelPapers, selectedYear) {
+        if (selectedYear == null) allLevelPapers else allLevelPapers.filter { it.year == selectedYear }
+    }
+
     val isCet6 = level == ExamLevel.CET6
     val headerBg = if (isCet6) Color(0xFF451A03) else OxfordIndigo
-    val accentColor = if (isCet6) AmberGold else CobaltAccent
 
-    val totalQuestions = remember(papers) { papers.sumOf { it.totalQuestions } }
-    val answeredQuestions = remember(papers, progressMap) {
-        papers.sumOf { progressMap[it.id]?.answeredCount ?: 0 }
+    val totalQuestions = remember(allLevelPapers) { allLevelPapers.sumOf { it.totalQuestions } }
+    val answeredQuestions = remember(allLevelPapers, progressMap) {
+        allLevelPapers.sumOf { progressMap[it.id]?.answeredCount ?: 0 }
     }
     val levelFraction = if (totalQuestions > 0) {
         (answeredQuestions.toFloat() / totalQuestions.toFloat()).coerceIn(0f, 1f)
@@ -314,7 +346,7 @@ private fun ExamLevelListView(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item(key = "level_header") {
             Card(
@@ -347,9 +379,9 @@ private fun ExamLevelListView(
                                 color = Color.White
                             )
                             Text(
-                                text = "共 ${papers.size} 套真题 · $answeredQuestions/$totalQuestions 题已完成",
+                                text = "收录 2022–2025 共 ${allLevelPapers.size} 套真题 · $answeredQuestions/$totalQuestions 题已完成",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color.White.copy(alpha = 0.8f)
+                                color = Color.White.copy(alpha = 0.85f)
                             )
                         }
                     }
@@ -369,16 +401,37 @@ private fun ExamLevelListView(
             }
         }
 
-        items(papers, key = { it.id }) { paper ->
+        // Year filter row
+        item(key = "year_filters") {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    FilterChip(
+                        selected = selectedYear == null,
+                        onClick = { selectedYear = null },
+                        label = { Text("全部年份 (${allLevelPapers.size})") },
+                        modifier = Modifier.testTag("year_filter_all")
+                    )
+                }
+                items(years) { yr ->
+                    val count = allLevelPapers.count { it.year == yr }
+                    FilterChip(
+                        selected = selectedYear == yr,
+                        onClick = { selectedYear = yr },
+                        label = { Text("${yr}年 ($count)") },
+                        modifier = Modifier.testTag("year_filter_$yr")
+                    )
+                }
+            }
+        }
+
+        items(filteredPapers, key = { it.id }) { paper ->
             val progress = progressMap[paper.id]
+            val importedCount = paper.allTracks.count { audioSourcesMap.containsKey(it.id) }
             ExamPaperCard(
                 paper = paper,
                 progress = progress,
-                onClick = {
-                    val resumeIdx = progress?.lastQuestionIndex ?: 0
-                    val resumeAudio = progress?.lastAudioPositionMs ?: 0L
-                    onOpenPaper(paper, resumeIdx, resumeAudio)
-                }
+                importedAudioCount = importedCount,
+                onClick = { onOpenPaperDetail(paper) }
             )
         }
 
@@ -512,6 +565,19 @@ private fun ResumeLastPracticeCard(
     progress: ExamProgress,
     onContinue: () -> Unit
 ) {
+    val whereText = buildString {
+        append("做到第 ${progress.lastQuestionIndex + 1} 题")
+        val loc = progress.lastTrackTitle.ifBlank { progress.lastSectionTitle }
+        if (loc.isNotBlank()) {
+            append(" · ")
+            append(loc)
+        }
+        if (progress.lastAudioPositionMs > 0L) {
+            append(" · ")
+            append(formatDurationMs(progress.lastAudioPositionMs))
+        }
+    }
+
     Card(
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = OxfordIndigo),
@@ -582,9 +648,11 @@ private fun ResumeLastPracticeCard(
                 Spacer(Modifier.height(4.dp))
 
                 Text(
-                    text = "做到第 ${progress.lastQuestionIndex + 1} 题 · ${progress.lastSectionTitle} · ${formatDurationMs(progress.lastAudioPositionMs)}",
+                    text = whereText,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFFDBEAFE)
+                    color = Color(0xFFDBEAFE),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
 
                 Spacer(Modifier.height(12.dp))
@@ -665,6 +733,7 @@ private fun MiniStatCard(
 private fun ExamPaperCard(
     paper: ExamPaper,
     progress: ExamProgress?,
+    importedAudioCount: Int,
     onClick: () -> Unit
 ) {
     val isCet6 = paper.level == ExamLevel.CET6
@@ -682,10 +751,11 @@ private fun ExamPaperCard(
 
     val answered = progress?.answeredCount ?: 0
     val total = paper.totalQuestions
+    val totalTracks = paper.allTracks.size
     val fraction = progress?.completionFraction ?: 0f
     val percent = progress?.completionPercent ?: 0
     val isCompleted = progress?.completed == true
-    val hasStarted = progress != null && (answered > 0 || progress.lastAudioPositionMs > 0L)
+    val hasStarted = progress != null && (answered > 0 || progress.lastAudioPositionMs > 0L || progress.lastTrackId.isNotBlank())
 
     Card(
         shape = RoundedCornerShape(20.dp),
@@ -729,7 +799,7 @@ private fun ExamPaperCard(
                             )
                         }
                         Text(
-                            text = "${paper.totalDurationMin} 分钟 · $total 题",
+                            text = "${paper.sections.size}板块 · ${totalTracks}段音频 · ${total}题",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -757,11 +827,20 @@ private fun ExamPaperCard(
                             color = MaterialTheme.colorScheme.primary
                         )
                     } else {
-                        Text(
-                            text = paper.difficultyLabel,
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Default.AudioFile,
+                                contentDescription = null,
+                                tint = if (importedAudioCount > 0) EmeraldSuccess else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(Modifier.width(3.dp))
+                            Text(
+                                text = "音频 $importedAudioCount/$totalTracks",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (importedAudioCount > 0) EmeraldSuccess else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
 
@@ -785,6 +864,7 @@ private fun ExamPaperCard(
 
                 if (hasStarted && progress != null) {
                     Spacer(Modifier.height(10.dp))
+                    val loc = progress.lastTrackTitle.ifBlank { progress.lastSectionTitle }
                     Surface(
                         color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
                         shape = RoundedCornerShape(10.dp),
@@ -802,7 +882,7 @@ private fun ExamPaperCard(
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = "上次做到：第 ${progress.lastQuestionIndex + 1} 题 · ${progress.lastSectionTitle} (${formatDurationMs(progress.lastAudioPositionMs)})",
+                                text = "上次做到：第 ${progress.lastQuestionIndex + 1} 题 · $loc",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 maxLines = 1,
@@ -863,11 +943,7 @@ private fun ExamPaperCard(
                             )
                             Spacer(Modifier.width(4.dp))
                             Text(
-                                text = when {
-                                    isCompleted -> "复听回顾"
-                                    hasStarted -> "继续练习"
-                                    else -> "开始精听"
-                                },
+                                text = "分板块练习",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                                 color = if (hasStarted) Color.White else MaterialTheme.colorScheme.onPrimaryContainer
                             )

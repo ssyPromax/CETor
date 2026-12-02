@@ -1,0 +1,1486 @@
+[
+  {
+    "id": "cet6_2025_12",
+    "level": "CET6",
+    "year": 2025,
+    "month": 12,
+    "setNumber": 1,
+    "title": "2025年12月 英语六级听力真题（卷一）",
+    "subtitle": "算法新闻编辑室 · 海洋酸化与珊瑚韧性 · 模块化维修权立法",
+    "totalDurationMin": 30,
+    "difficultyLabel": "高阶精听",
+    "topics": ["人工智能", "海洋生态", "循环立法"],
+    "sections": [
+      {
+        "id": "sec_a",
+        "code": "Section A",
+        "titleZh": "长对话",
+        "kind": "LONG_CONVERSATION",
+        "instructionsEn": "Directions: In this section, you will hear two long conversations. At the end of each conversation, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2025_12_a1",
+            "trackNumber": 1,
+            "title": "Conversation 1",
+            "topicTitle": "算法自动化写作与人类编辑问责制",
+            "durationMs": 48000,
+            "transcript": [
+              {"id": "l1", "speaker": "Woman", "textEn": "Marcus, your media lab just audited twelve regional newsrooms adopting algorithmic drafting tools. Are reporters actually losing jobs?", "textZh": "马库斯，你们媒体实验室刚评估了十二家采用算法撰稿工具的区域新闻室，记者真的在失业吗？", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Man", "textEn": "Not directly. Software handles routine quarterly earnings briefs and sports box scores, freeing journalists to pursue multi-week investigative stories.", "textZh": "并不直接如此。软件处理常规季度财报摘要和体育赛况简报，让记者腾出精力跟进耗时数周的深度调查报道。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q1"},
+              {"id": "l3", "speaker": "Woman", "textEn": "Then what alarmed the editors you interviewed?", "textZh": "那受访编辑们最担忧的是什么？", "startMs": 24000, "endMs": 33000},
+              {"id": "l4", "speaker": "Man", "textEn": "Editorial accountability—when automated summaries subtly misquote a public official, readers blame the newspaper's reputation, making human verification indispensable.", "textZh": "编辑问责制——当自动摘要微妙地误引公职人员原话时，读者会质疑报社公信力，因此人工核查依然不可或缺。", "startMs": 33000, "endMs": 48000, "evidenceForQuestionId": "q2"}
+            ],
+            "questions": [
+              {
+                "id": "q1", "number": 1,
+                "promptEn": "How are algorithmic tools primarily used in the audited newsrooms?",
+                "promptZh": "在受评估的新闻室中，算法工具主要用于什么任务？",
+                "options": [
+                  {"letter": "A", "textEn": "Conducting undercover interviews with witnesses.", "textZh": "对目击者进行暗访。"},
+                  {"letter": "B", "textEn": "Drafting routine financial and sports summaries.", "textZh": "起草常规财报和体育赛况摘要。"},
+                  {"letter": "C", "textEn": "Designing front-page photographic layouts.", "textZh": "设计头版摄影版面。"},
+                  {"letter": "D", "textEn": "Replacing investigative reporters completely.", "textZh": "完全取代深度调查记者。"}
+                ],
+                "correctOption": "B",
+                "officialExplanationZh": "男士说 handles routine quarterly earnings briefs and sports box scores，对应 B 项。",
+                "keyVocabulary": ["algorithmic", "investigative", "accountability"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q2", "number": 2,
+                "promptEn": "Why do editors regard human verification as indispensable?",
+                "promptZh": "为什么编辑们认为人工核查不可或缺？",
+                "options": [
+                  {"letter": "A", "textEn": "Subtle automated misquotes can damage a paper's credibility.", "textZh": "细微的自动误引会损害报社公信力。"},
+                  {"letter": "B", "textEn": "Drafting software cannot output English punctuation.", "textZh": "撰稿软件无法输出英文标点。"},
+                  {"letter": "C", "textEn": "Subscribers refuse to read digital editions.", "textZh": "订阅者拒绝阅读电子版。"},
+                  {"letter": "D", "textEn": "Software licenses expire after thirty days.", "textZh": "软件许可三十天后即失效。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句说明 subtly misquote... readers blame the newspaper's reputation，对应 A 项。",
+                "keyVocabulary": ["indispensable", "verification", "reputation"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_12_a2",
+            "trackNumber": 2,
+            "title": "Conversation 2",
+            "topicTitle": "科研差旅报销与多光谱古籍成像",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Man", "textEn": "Dr. Patel, I'm preparing to present our medieval manuscript findings in Edinburgh, and I wanted to check travel reimbursement rules.", "textZh": "帕特尔博士，我正准备去爱丁堡报告我们关于中世纪手稿的研究成果，想核实一下差旅报销规定。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Woman", "textEn": "The department covers economy airfare and conference registration in full, provided you submit itemized hotel receipts within two weeks of returning.", "textZh": "院系全额报销经济舱机票和会议注册费，但你必须在返校后两周内提交明细酒店发票。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q3"},
+              {"id": "l3", "speaker": "Man", "textEn": "Got it. Should I emphasize our ultraviolet imaging scans in the opening slides?", "textZh": "明白。我应该在开场幻灯片重点展示我们的紫外光谱成像扫描图吗？", "startMs": 24000, "endMs": 34000},
+              {"id": "l4", "speaker": "Woman", "textEn": "Definitely—showing how multispectral scans uncovered erased herbal recipes beneath faded ink without touching the fragile parchment will capture historians immediately.", "textZh": "当然——展示多光谱扫描如何在不触碰脆弱羊皮纸的情况下还原褪色墨迹下被擦除的草药配方，会立刻吸引历史学家的目光。", "startMs": 34000, "endMs": 47000, "evidenceForQuestionId": "q4"}
+            ],
+            "questions": [
+              {
+                "id": "q3", "number": 3,
+                "promptEn": "What requirement must the researcher meet for travel reimbursement?",
+                "promptZh": "研究人员必须满足哪项要求才能获得差旅报销？",
+                "options": [
+                  {"letter": "A", "textEn": "Submit itemized hotel receipts within two weeks after returning.", "textZh": "返校后两周内提交明细酒店发票。"},
+                  {"letter": "B", "textEn": "Publish the paper in a British journal beforehand.", "textZh": "提前在英国期刊发表论文。"},
+                  {"letter": "C", "textEn": "Share accommodation with conference organizers.", "textZh": "与会议主办方合住酒店。"},
+                  {"letter": "D", "textEn": "Book business-class flights three months early.", "textZh": "提前三个月预订商务舱机票。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句条件从句 provided you submit itemized hotel receipts within two weeks of returning，对应 A 项。",
+                "keyVocabulary": ["reimbursement", "manuscript", "itemized"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q4", "number": 4,
+                "promptEn": "Why will the multispectral scan visuals appeal strongly to historians?",
+                "promptZh": "为什么多光谱扫描图像会强烈吸引历史学家？",
+                "options": [
+                  {"letter": "A", "textEn": "They reveal hidden erased text without harming fragile pages.", "textZh": "无需损伤脆弱古页即可还原被擦除的隐匿文字。"},
+                  {"letter": "B", "textEn": "They restore torn parchment using synthetic glue.", "textZh": "使用合成胶水修复撕裂的羊皮纸。"},
+                  {"letter": "C", "textEn": "They translate Latin automatically into twenty languages.", "textZh": "能将拉丁文自动翻译成二十种语言。"},
+                  {"letter": "D", "textEn": "They reduce museum lighting electricity bills.", "textZh": "降低了博物馆照明电费。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句说明 uncovered erased herbal recipes... without touching the fragile parchment，对应 A 项。",
+                "keyVocabulary": ["parchment", "multispectral", "fragile"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_b",
+        "code": "Section B",
+        "titleZh": "听力篇章",
+        "kind": "PASSAGE",
+        "instructionsEn": "Directions: In this section, you will hear two passages. At the end of each passage, you will hear two or three questions.",
+        "tracks": [
+          {
+            "id": "cet6_2025_12_b1",
+            "trackNumber": 1,
+            "title": "Passage 1",
+            "topicTitle": "培育耐热珊瑚应对海洋酸化危机",
+            "durationMs": 50000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "Covering less than one percent of the ocean floor, coral reefs nevertheless shelter roughly a quarter of all known marine species.", "textZh": "珊瑚礁覆盖的海底面积不足百分之一，却为约四分之一的已知海洋物种提供庇护。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Narrator", "textEn": "Rising water temperatures and ocean acidification—caused as seas absorb excess carbon dioxide—now threaten reefs with widespread bleaching.", "textZh": "海水升温与海洋吸收过量二氧化碳导致的海洋酸化，正使珊瑚礁面临大范围白化威胁。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q5"},
+              {"id": "l3", "speaker": "Narrator", "textEn": "In marine nurseries off Queensland, biologists are selectively breeding corals that survived recent heat waves to strengthen genetic resilience.", "textZh": "在昆士兰近海的海洋育苗场，生物学家正在选择性培育熬过近期热浪的珊瑚，以增强基因韧性。", "startMs": 25000, "endMs": 38000, "evidenceForQuestionId": "q6"},
+              {"id": "l4", "speaker": "Narrator", "textEn": "Yet scientists caution that assisted evolution buys valuable time only if paired with rapid global reductions in fossil-fuel emissions.", "textZh": "然而科学家警告，辅助演化只有在配合全球快速削减化石燃料排放的前提下，才能争取宝贵时间。", "startMs": 38000, "endMs": 50000, "evidenceForQuestionId": "q7"}
+            ],
+            "questions": [
+              {
+                "id": "q5", "number": 5,
+                "promptEn": "What drives the ocean acidification threatening coral reefs?",
+                "promptZh": "导致威胁珊瑚礁的海洋酸化的原因是什么？",
+                "options": [
+                  {"letter": "A", "textEn": "Oceans absorbing excessive atmospheric carbon dioxide.", "textZh": "海洋吸收了过量的大气二氧化碳。"},
+                  {"letter": "B", "textEn": "Submarine volcanic eruptions near Queensland.", "textZh": "昆士兰附近的海底火山喷发。"},
+                  {"letter": "C", "textEn": "Commercial fishing nets scraping shallow beds.", "textZh": "商业渔网刮擦浅海海床。"},
+                  {"letter": "D", "textEn": "Freshwater glaciers diluting coastal salinity.", "textZh": "淡水冰川稀释了近海盐度。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句插入语明确说明 caused as seas absorb excess carbon dioxide，对应 A 项。",
+                "keyVocabulary": ["acidification", "resilience", "bleaching"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q6", "number": 6,
+                "promptEn": "How are marine biologists in Queensland working to protect reefs?",
+                "promptZh": "昆士兰的海洋生物学家如何努力保护珊瑚礁？",
+                "options": [
+                  {"letter": "A", "textEn": "By selectively breeding heat-surviving coral colonies.", "textZh": "选择性培育熬过热浪的耐热珊瑚种群。"},
+                  {"letter": "B", "textEn": "By shading entire reefs with floating metal roofs.", "textZh": "用漂浮金属顶棚遮盖整片珊瑚礁。"},
+                  {"letter": "C", "textEn": "By pumping chilled deep water onto beaches.", "textZh": "将深海冷水泵至海滩。"},
+                  {"letter": "D", "textEn": "By banning all scientific diving for ten years.", "textZh": "十年内禁止一切科研潜水活动。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 selectively breeding corals that survived recent heat waves，对应 A 项。",
+                "keyVocabulary": ["nursery", "selective", "colony"],
+                "evidenceLineId": "l3"
+              },
+              {
+                "id": "q7", "number": 7,
+                "promptEn": "What warning do scientists emphasize regarding assisted coral breeding?",
+                "promptZh": "科学家就珊瑚辅助培育强调了什么警示？",
+                "options": [
+                  {"letter": "A", "textEn": "It only buys time unless global emissions are sharply cut.", "textZh": "除非全球大幅减排，否则仅能争取有限时间。"},
+                  {"letter": "B", "textEn": "It immediately reverses all historical reef loss.", "textZh": "它能立刻逆转所有历史珊瑚损失。"},
+                  {"letter": "C", "textEn": "It makes corals unsuitable as fish habitats.", "textZh": "它会使珊瑚不再适合鱼类栖息。"},
+                  {"letter": "D", "textEn": "It is too inexpensive to receive government funding.", "textZh": "因过于廉价而难以获得政府资助。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句转折词 Yet 后强调 buys valuable time only if paired with rapid global reductions in fossil-fuel emissions，对应 A 项。",
+                "keyVocabulary": ["evolution", "caution", "emissions"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_12_b2",
+            "trackNumber": 2,
+            "title": "Passage 2",
+            "topicTitle": "为什么微小的公共政策“助推”效果惊人",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "Traditional policy tools rely heavily on strict bans or steep fines, yet behavioral economists have shown that subtle choice design can reshape habits at minimal cost.", "textZh": "传统政策工具严重依赖严格禁令或高额罚款，而行为经济学家证明，巧妙的选择架构可以极低成本重塑习惯。", "startMs": 0, "endMs": 13000, "evidenceForQuestionId": "q8"},
+              {"id": "l2", "speaker": "Narrator", "textEn": "Simply switching office printers to double-sided printing by default cut municipal paper consumption by nearly thirty percent without forcing a single employee.", "textZh": "只需将办公打印机默认设为双面打印，就在未强制任何员工的情况下使市政用纸量下降近30%。", "startMs": 13000, "endMs": 25000, "evidenceForQuestionId": "q8"},
+              {"id": "l3", "speaker": "Narrator", "textEn": "Similarly, sending households monthly comparisons of their electricity bills against efficient neighbors prompted steady energy savings.", "textZh": "同样，向家庭寄送其用电量与节能邻居的月度对比报告，也促使居民持续节电。", "startMs": 25000, "endMs": 36000},
+              {"id": "l4", "speaker": "Narrator", "textEn": "Critics warn, however, that nudges work best as complements rather than substitutes for structural investments like clean public transit.", "textZh": "但批评者警告，政策“助推”最适合作为辅助手段，而不能替代清洁公共交通等结构性投资。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q9"}
+            ],
+            "questions": [
+              {
+                "id": "q8", "number": 8,
+                "promptEn": "How did changing default printer settings reduce paper use?",
+                "promptZh": "修改打印机默认设置是如何减少纸张消耗的？",
+                "options": [
+                  {"letter": "A", "textEn": "It guided double-sided printing without restricting choice.", "textZh": "在不限制自由选择的情况下引导了双面打印。"},
+                  {"letter": "B", "textEn": "It charged departments per printed sheet.", "textZh": "按打印张数向各部门收费。"},
+                  {"letter": "C", "textEn": "It disabled color ink cartridges completely.", "textZh": "彻底禁用了彩色墨盒。"},
+                  {"letter": "D", "textEn": "It limited employees to five pages weekly.", "textZh": "限制每位员工每周只能打印五页。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句说明 double-sided printing by default... without forcing a single employee，对应 A 项。",
+                "keyVocabulary": ["behavioral", "default", "subtle"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q9", "number": 9,
+                "promptEn": "What limitation of behavioral nudges do critics point out?",
+                "promptZh": "批评者指出了行为“助推”政策的什么局限？",
+                "options": [
+                  {"letter": "A", "textEn": "They cannot replace large-scale structural investments.", "textZh": "它们不能取代大规模结构性基础设施投资。"},
+                  {"letter": "B", "textEn": "They violate constitutional privacy laws.", "textZh": "它们违反宪法隐私法。"},
+                  {"letter": "C", "textEn": "They cost far more than building rail lines.", "textZh": "它们比修建铁路昂贵得多。"},
+                  {"letter": "D", "textEn": "They only influence retired citizens.", "textZh": "它们只对退休人群有效。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句指出 complements rather than substitutes for structural investments，对应 A 项。",
+                "keyVocabulary": ["substitute", "structural", "complement"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_c",
+        "code": "Section C",
+        "titleZh": "讲座与讲话",
+        "kind": "LECTURE",
+        "instructionsEn": "Directions: In this section, you will hear three recordings of lectures or talks. At the end of each recording, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2025_12_c1",
+            "trackNumber": 1,
+            "title": "Recording 1",
+            "topicTitle": "维修权法案与对抗计划性报废",
+            "durationMs": 49000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Today we examine right-to-repair legislation, a movement pushing back against planned obsolescence in modern consumer electronics.", "textZh": "今天我们探讨“维修权”立法，这是一场抵制现代消费电子产品计划性报废的运动。", "startMs": 0, "endMs": 12000, "evidenceForQuestionId": "q10"},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "For years, glued-shut batteries and proprietary screws meant a thirty-dollar component failure forced owners to discard an eight-hundred-dollar laptop.", "textZh": "多年来，胶封电池和专用螺丝导致一个三十美元的元件损坏就迫使用户丢弃八百美元的电脑。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q10"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "New European directives now require manufacturers to supply spare parts, repair manuals, and modular battery access for at least seven years.", "textZh": "欧盟新指令现要求厂商在至少七年内提供备件、维修手册及模块化电池更换接口。", "startMs": 25000, "endMs": 37000, "evidenceForQuestionId": "q11"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Alongside slashing toxic e-waste, repairability scores printed on store boxes help shoppers reward durable engineering.", "textZh": "除大幅削减有毒电子垃圾外，印在包装盒上的可维修性评分也让消费者得以支持耐用设计。", "startMs": 37000, "endMs": 49000, "evidenceForQuestionId": "q11"}
+            ],
+            "questions": [
+              {
+                "id": "q10", "number": 10,
+                "promptEn": "How did glued batteries and proprietary screws contribute to e-waste?",
+                "promptZh": "胶封电池和专用螺丝如何加剧了电子垃圾问题？",
+                "options": [
+                  {"letter": "A", "textEn": "Minor part failures forced users to throw away whole devices.", "textZh": "小零件故障迫使用户丢弃整台设备。"},
+                  {"letter": "B", "textEn": "Devices overheated immediately after unboxing.", "textZh": "设备拆封后立刻过热损坏。"},
+                  {"letter": "C", "textEn": "Factories stopped making laptop chargers.", "textZh": "工厂停止生产笔记本充电器。"},
+                  {"letter": "D", "textEn": "Repair shops refused to hire trained engineers.", "textZh": "维修店拒绝雇佣专业工程师。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句提到 a thirty-dollar component failure forced owners to discard an eight-hundred-dollar laptop，对应 A 项。",
+                "keyVocabulary": ["obsolescence", "proprietary", "modular"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q11", "number": 11,
+                "promptEn": "What do the new European directives require from electronics makers?",
+                "promptZh": "欧盟新指令对电子产品制造商提出了什么要求？",
+                "options": [
+                  {"letter": "A", "textEn": "Offering spare parts, manuals, and accessible batteries for years.", "textZh": "多年内提供备件、维修手册及易于更换的电池设计。"},
+                  {"letter": "B", "textEn": "Reducing retail prices by forty percent annually.", "textZh": "每年将零售价下调40%。"},
+                  {"letter": "C", "textEn": "Replacing smartphones with desktop computers.", "textZh": "用台式机取代智能手机。"},
+                  {"letter": "D", "textEn": "Collecting old devices directly from homes.", "textZh": "上门回收所有旧设备。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 supply spare parts, repair manuals, and modular battery access for at least seven years，对应 A 项。",
+                "keyVocabulary": ["directive", "durable", "legislation"],
+                "evidenceLineId": "l3"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_12_c2",
+            "trackNumber": 2,
+            "title": "Recording 2",
+            "topicTitle": "语言方位系统如何塑造人类空间认知",
+            "durationMs": 48000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Does the language we speak subtly influence how we navigate the physical world? Cognitive linguists have explored this hypothesis across diverse cultures.", "textZh": "我们所说的语言会潜移默化地影响我们在物理世界中的定位方式吗？认知语言学家在多元文化中检验了这一假说。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "While English relies mainly on relative words like left and right, an Indigenous community in northern Australia uses cardinal directions—north, south, east, and west—even for a cup on a table.", "textZh": "英语主要依赖左右等相对方位词，而澳大利亚北部一个原住民社区哪怕描述桌上的杯子也使用东南西北等绝对方位。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q12"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "Because speakers must track compass orientation constantly to form grammatical sentences, even five-year-old children point accurately toward north inside windowless rooms.", "textZh": "由于说话者必须时刻掌握罗盘方位才能造出合乎语法的句子，哪怕五岁孩童在无窗房间里也能准确指出正北。", "startMs": 25000, "endMs": 37000, "evidenceForQuestionId": "q13"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Such findings show that everyday grammar acts like continuous mental training for attention and spatial orientation.", "textZh": "这些发现表明，日常语法就像对注意力和空间方向感的持续心智训练。", "startMs": 37000, "endMs": 48000}
+            ],
+            "questions": [
+              {
+                "id": "q12", "number": 12,
+                "promptEn": "How does the northern Australian community describe object locations?",
+                "promptZh": "澳大利亚北部该社区如何描述物体位置？",
+                "options": [
+                  {"letter": "A", "textEn": "Using absolute compass directions like north and east.", "textZh": "使用正北、正东等绝对罗盘方位。"},
+                  {"letter": "B", "textEn": "Relying strictly on body-centered left and right.", "textZh": "严格依赖以身体为中心的左右方位。"},
+                  {"letter": "C", "textEn": "Referring only to clock-face numbers.", "textZh": "仅使用钟表盘点数描述。"},
+                  {"letter": "D", "textEn": "Measuring exact distances in footsteps.", "textZh": "用步数测量精确距离。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句明确提到 uses cardinal directions—north, south, east, and west，对应 A 项。",
+                "keyVocabulary": ["hypothesis", "orientation", "cardinal"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q13", "number": 13,
+                "promptEn": "What remarkable ability do young children in that community demonstrate?",
+                "promptZh": "该社区的幼童展现出什么非凡能力？",
+                "options": [
+                  {"letter": "A", "textEn": "Identifying true north accurately even without windows.", "textZh": "即便在无窗室内也能准确指出正北方向。"},
+                  {"letter": "B", "textEn": "Speaking four foreign languages before age six.", "textZh": "六岁前就能流利说四门外语。"},
+                  {"letter": "C", "textEn": "Drawing satellite-grade coastal maps from memory.", "textZh": "凭记忆绘制卫星级海岸地图。"},
+                  {"letter": "D", "textEn": "Predicting seasonal tides without instruments.", "textZh": "不用仪器即可预测季节性潮汐。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句说明 even five-year-old children point accurately toward north inside windowless rooms，对应 A 项。",
+                "keyVocabulary": ["spatial", "compass", "grammatical"],
+                "evidenceLineId": "l3"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_12_c3",
+            "trackNumber": 3,
+            "title": "Recording 3",
+            "topicTitle": "深海热液口生态系统与生命起源线索",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Before 1977, biologists assumed that every complex food web on Earth depended ultimately on sunlight and photosynthesis.", "textZh": "在1977年以前，生物学家认为地球上所有复杂食物网最终都依赖阳光和光合作用。", "startMs": 0, "endMs": 12000, "evidenceForQuestionId": "q14"},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "That assumption shattered when submersibles discovered thriving tube worms and blind shrimp clustered around pitch-black hydrothermal vents two miles underwater.", "textZh": "当潜水器在两英里深漆黑的海底热液喷口旁发现繁茂的管虫和盲虾时，这一假设被彻底打破。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q14"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "Here, specialized bacteria convert mineral-rich chemical compounds rising from Earth's crust directly into nutrients without a single photon of light.", "textZh": "在这里，特化细菌无需任何光子，直接将地壳涌出的富矿化合物转化为养分。", "startMs": 25000, "endMs": 36000, "evidenceForQuestionId": "q15"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Astrobiologists now view similar subsurface oceans on icy moons like Europa as promising places to search for microbial life.", "textZh": "天体生物学家现将木卫二等冰卫星上的类似地下海洋视为搜寻微生物生命的理想目标。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q15"}
+            ],
+            "questions": [
+              {
+                "id": "q14", "number": 14,
+                "promptEn": "What long-held biological assumption did the 1977 deep-sea discovery overturn?",
+                "promptZh": "1977年的深海发现推翻了哪项长期存在的生物学假设？",
+                "options": [
+                  {"letter": "A", "textEn": "That all complex ecosystems require sunlight.", "textZh": "所有复杂生态系统都必须依赖阳光。"},
+                  {"letter": "B", "textEn": "That oceans cover less than half of Earth.", "textZh": "海洋面积不足地球一半。"},
+                  {"letter": "C", "textEn": "That shrimp can survive only in freshwater lakes.", "textZh": "虾类只能在淡水湖中存活。"},
+                  {"letter": "D", "textEn": "That volcanic heat destroys every mineral.", "textZh": "火山高温会摧毁一切矿物质。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "前两句指出 every complex food web... depended ultimately on sunlight，随后被深海热液口发现打破，对应 A 项。",
+                "keyVocabulary": ["assumption", "hydrothermal", "mineral"],
+                "evidenceLineId": "l1"
+              },
+              {
+                "id": "q15", "number": 15,
+                "promptEn": "Why does this discovery excite astrobiologists studying icy moons?",
+                "promptZh": "为什么这一发现令研究冰卫星的天体生物学家兴奋？",
+                "options": [
+                  {"letter": "A", "textEn": "Life could potentially thrive in dark subsurface oceans using chemistry.", "textZh": "生命有可能利用化学能在黑暗的地下海洋中繁衍。"},
+                  {"letter": "B", "textEn": "Icy moons receive brighter sunlight than Earth.", "textZh": "冰卫星接收的阳光比地球更明亮。"},
+                  {"letter": "C", "textEn": "Tube worms can survive exposure to outer space.", "textZh": "管虫可以直接在外太空中生存。"},
+                  {"letter": "D", "textEn": "Submersibles have already landed on Europa.", "textZh": "潜水器已经成功登陆木卫二。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三、四句结合说明无光照靠化学能供养生态，使冰卫星地下海洋成为搜寻生命的目标，对应 A 项。",
+                "keyVocabulary": ["microbial", "nutrient", "compound"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cet6_2025_06",
+    "level": "CET6",
+    "year": 2025,
+    "month": 6,
+    "setNumber": 1,
+    "title": "2025年6月 英语六级听力真题（卷一）",
+    "subtitle": "四天工作制试点 · 昼夜节律与代谢健康 · 城市海绵基础设施",
+    "totalDurationMin": 30,
+    "difficultyLabel": "高阶精听",
+    "topics": ["职场变革", "医学代谢", "海绵城市"],
+    "sections": [
+      {
+        "id": "sec_a",
+        "code": "Section A",
+        "titleZh": "长对话",
+        "kind": "LONG_CONVERSATION",
+        "instructionsEn": "Directions: In this section, you will hear two long conversations. At the end of each conversation, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2025_06_a1",
+            "trackNumber": 1,
+            "title": "Conversation 1",
+            "topicTitle": "评估四天工作制对团队产出的真实影响",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Woman", "textEn": "David, your software firm just wrapped up a six-month trial of the four-day workweek. Did client response times suffer?", "textZh": "大卫，你们软件公司刚结束为期六个月的四天工作制试点，客户响应速度受影响了吗？", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Man", "textEn": "Surprisingly, no. We staggered days off—half the team takes Wednesday and half takes Friday—so support desks stayed staffed five full days.", "textZh": "出乎意料，并没有。我们错峰休假——一半人休周三、一半人休周五——客服支持完整覆盖五个工作日。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q1"},
+              {"id": "l3", "speaker": "Woman", "textEn": "How did engineers finish the same workload in twenty percent fewer hours?", "textZh": "工程师们怎么在少20%工时的情况下完成同等工作量的？", "startMs": 24000, "endMs": 34000},
+              {"id": "l4", "speaker": "Man", "textEn": "We audited our calendars and eliminated half of our recurring status meetings, shifting routine updates to brief written threads instead.", "textZh": "我们梳理了日程表，砍掉一半例行进度会，改用简短文字同步日常进展。", "startMs": 34000, "endMs": 47000, "evidenceForQuestionId": "q2"}
+            ],
+            "questions": [
+              {
+                "id": "q1", "number": 1,
+                "promptEn": "How did the company maintain five-day client coverage during the trial?",
+                "promptZh": "公司在试点期间如何维持每周五天的客户支持覆盖？",
+                "options": [
+                  {"letter": "A", "textEn": "By staggering staff days off across Wednesdays and Fridays.", "textZh": "让员工错峰选择周三或周五休假。"},
+                  {"letter": "B", "textEn": "By outsourcing Friday support to overseas agencies.", "textZh": "将周五客服外包给海外机构。"},
+                  {"letter": "C", "textEn": "By asking staff to answer emails from home on weekends.", "textZh": "要求员工周末在家回复邮件。"},
+                  {"letter": "D", "textEn": "By closing customer hotlines on afternoons.", "textZh": "下午时段关闭客户热线。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "男士说 staggered days off—half the team takes Wednesday and half takes Friday，对应 A 项。",
+                "keyVocabulary": ["stagger", "workload", "recurring"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q2", "number": 2,
+                "promptEn": "What operational change enabled staff to keep output steady?",
+                "promptZh": "哪项运作调整让团队得以保持稳定产出？",
+                "options": [
+                  {"letter": "A", "textEn": "Cutting half of recurring status meetings in favor of brief written updates.", "textZh": "砍掉一半例行会议，改用简短文字更新进度。"},
+                  {"letter": "B", "textEn": "Hiring thirty percent more junior developers.", "textZh": "多招聘了30%的初级开发人员。"},
+                  {"letter": "C", "textEn": "Extending daily shifts to twelve hours.", "textZh": "将每日工时延长至十二小时。"},
+                  {"letter": "D", "textEn": "Canceling all long-term software projects.", "textZh": "取消了所有长期软件项目。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句提到 eliminated half of our recurring status meetings, shifting routine updates to brief written threads，对应 A 项。",
+                "keyVocabulary": ["eliminate", "audit", "output"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_06_a2",
+            "trackNumber": 2,
+            "title": "Conversation 2",
+            "topicTitle": "绿色补贴与可持续包装成本博弈",
+            "durationMs": 46000,
+            "transcript": [
+              {"id": "l1", "speaker": "Man", "textEn": "Claire, why hasn't your food startup switched completely to biodegradable plant-fiber trays yet?", "textZh": "克莱尔，你们的食品初创公司为什么还没全面换成可生物降解的植物纤维餐盒？", "startMs": 0, "endMs": 11000},
+              {"id": "l2", "speaker": "Woman", "textEn": "Unit costs are still forty percent higher than plastic, and thin profit margins make absorbing that gap alone nearly impossible for a small brand.", "textZh": "单件成本仍比塑料高40%，微薄利润让小品牌独自消化这笔差价几乎不可能。", "startMs": 11000, "endMs": 23000, "evidenceForQuestionId": "q3"},
+              {"id": "l3", "speaker": "Man", "textEn": "What policy measure would realistically speed up your transition?", "textZh": "什么政策措施能切实加快你们的转型？", "startMs": 23000, "endMs": 33000},
+              {"id": "l4", "speaker": "Woman", "textEn": "Targeted green packaging subsidies paired with shared bulk-purchasing alliances among regional restaurants would bring unit prices down within a year.", "textZh": "定向绿色包装补贴再结合区域餐厅联合集采，一年内就能把单价打下来。", "startMs": 33000, "endMs": 46000, "evidenceForQuestionId": "q4"}
+            ],
+            "questions": [
+              {
+                "id": "q3", "number": 3,
+                "promptEn": "What prevents Claire's startup from switching entirely to plant-fiber trays?",
+                "promptZh": "是什么阻碍了克莱尔的公司全面换用植物纤维餐盒？",
+                "options": [
+                  {"letter": "A", "textEn": "Higher unit costs combined with narrow profit margins.", "textZh": "较高的单件成本加上微薄的利润空间。"},
+                  {"letter": "B", "textEn": "Customers complaining about tray appearance.", "textZh": "顾客抱怨餐盒外观不佳。"},
+                  {"letter": "C", "textEn": "Strict safety bans on plant fibers.", "textZh": "针对植物纤维的严格安全禁令。"},
+                  {"letter": "D", "textEn": "Shortages of local delivery drivers.", "textZh": "本地配送骑手短缺。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句说明 Unit costs are still forty percent higher... and thin profit margins，对应 A 项。",
+                "keyVocabulary": ["subsidy", "margin", "biodegradable"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q4", "number": 4,
+                "promptEn": "What solution does Claire believe would lower eco-packaging prices quickly?",
+                "promptZh": "克莱尔认为什么办法能迅速压低环保包装价格？",
+                "options": [
+                  {"letter": "A", "textEn": "Government subsidies plus collective bulk purchasing.", "textZh": "定向政府补贴加上区域联合集采。"},
+                  {"letter": "B", "textEn": "Eliminating takeout meals altogether.", "textZh": "彻底取消外卖业务。"},
+                  {"letter": "C", "textEn": "Doubling menu prices for lunch combos.", "textZh": "将午餐套餐价格翻倍。"},
+                  {"letter": "D", "textEn": "Importing plastic trays from overseas.", "textZh": "从海外进口塑料餐盘。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句提到 Targeted green packaging subsidies paired with shared bulk-purchasing alliances，对应 A 项。",
+                "keyVocabulary": ["alliance", "transition", "bulk"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_b",
+        "code": "Section B",
+        "titleZh": "听力篇章",
+        "kind": "PASSAGE",
+        "instructionsEn": "Directions: In this section, you will hear two passages. At the end of each passage, you will hear two or three questions.",
+        "tracks": [
+          {
+            "id": "cet6_2025_06_b1",
+            "trackNumber": 1,
+            "title": "Passage 1",
+            "topicTitle": "进餐节律与人体新陈代谢时钟",
+            "durationMs": 49000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "Most people know the brain houses a master circadian clock responsive to daylight, yet scientists have discovered peripheral clocks inside the liver and pancreas too.", "textZh": "多数人知道大脑中有响应日光的主生物钟，而科学家发现肝脏和胰腺内部也存在外周生物钟。", "startMs": 0, "endMs": 13000, "evidenceForQuestionId": "q5"},
+              {"id": "l2", "speaker": "Narrator", "textEn": "Unlike the brain's clock, these digestive clocks take their primary cue from meal timing, preparing enzymes before anticipated meals.", "textZh": "与大脑生物钟不同，消化系统生物钟主要以进餐时间为信号，在预期进食前预先分泌酶类。", "startMs": 13000, "endMs": 25000, "evidenceForQuestionId": "q5"},
+              {"id": "l3", "speaker": "Narrator", "textEn": "Frequent late-night snacking or rotating shift schedules desynchronizes these internal clocks, gradually impairing glucose metabolism even when total calories stay unchanged.", "textZh": "频繁宵夜或倒班作息会令这些内在时钟失调，即便总热量不变也会逐渐损害葡萄糖代谢。", "startMs": 25000, "endMs": 38000, "evidenceForQuestionId": "q6"},
+              {"id": "l4", "speaker": "Narrator", "textEn": "Clinical nutritionists therefore suggest finishing dinner at least three hours before sleep and keeping weekday and weekend meal windows roughly aligned.", "textZh": "因此临床营养学家建议睡前至少三小时吃完晚餐，并使工作日与周末的进餐窗口大体一致。", "startMs": 38000, "endMs": 49000, "evidenceForQuestionId": "q7"}
+            ],
+            "questions": [
+              {
+                "id": "q5", "number": 5,
+                "promptEn": "What primarily synchronizes the internal clocks in the liver and pancreas?",
+                "promptZh": "主要是什么在同步肝脏和胰腺中的内在生物钟？",
+                "options": [
+                  {"letter": "A", "textEn": "Regular meal timing.", "textZh": "规律的进餐时间。"},
+                  {"letter": "B", "textEn": "Blue light from smartphones.", "textZh": "智能手机发出的蓝光。"},
+                  {"letter": "C", "textEn": "Afternoon exercise intensity.", "textZh": "下午运动的强度。"},
+                  {"letter": "D", "textEn": "Seasonal changes in air humidity.", "textZh": "空气湿度的季节性变化。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句明确说明 take their primary cue from meal timing，对应 A 项。",
+                "keyVocabulary": ["metabolism", "circadian", "peripheral"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q6", "number": 6,
+                "promptEn": "What can happen when internal digestive clocks fall out of sync?",
+                "promptZh": "消化系统生物钟失调可能导致什么后果？",
+                "options": [
+                  {"letter": "A", "textEn": "Glucose metabolism weakens even without extra calories.", "textZh": "即便未多摄入热量，葡萄糖代谢也会受损。"},
+                  {"letter": "B", "textEn": "Daily calorie needs double overnight.", "textZh": "每日热量需求一夜翻倍。"},
+                  {"letter": "C", "textEn": "Daylight sensitivity disappears completely.", "textZh": "对日光的敏感度完全消失。"},
+                  {"letter": "D", "textEn": "Enzymes stop digesting fruit entirely.", "textZh": "消化酶完全停止消化水果。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 gradually impairing glucose metabolism even when total calories stay unchanged，对应 A 项。",
+                "keyVocabulary": ["impair", "calorie", "clinical"],
+                "evidenceLineId": "l3"
+              },
+              {
+                "id": "q7", "number": 7,
+                "promptEn": "What habit do clinical nutritionists recommend?",
+                "promptZh": "临床营养学家推荐哪种习惯？",
+                "options": [
+                  {"letter": "A", "textEn": "Finishing dinner at least three hours prior to bedtime.", "textZh": "至少在睡前三小时吃完晚餐。"},
+                  {"letter": "B", "textEn": "Skipping breakfast every weekend.", "textZh": "每个周末不吃早餐。"},
+                  {"letter": "C", "textEn": "Eating six small snacks after midnight.", "textZh": "午夜后吃六顿小宵夜。"},
+                  {"letter": "D", "textEn": "Drinking cold water instead of lunch.", "textZh": "用冷水代替午餐。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句建议 finishing dinner at least three hours before sleep，对应 A 项。",
+                "keyVocabulary": ["align", "digestive", "nutritionist"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_06_b2",
+            "trackNumber": 2,
+            "title": "Passage 2",
+            "topicTitle": "“海绵城市”如何应对极端短时暴雨",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "For a century, urban drainage relied on gray infrastructure—concrete pipes designed to rush stormwater away as rapidly as possible.", "textZh": "一个世纪以来，城市排水主要依赖灰色基础设施——旨在尽快排走雨水的混凝土管道。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Narrator", "textEn": "When intensifying cloudbursts overwhelm those pipes, sealed asphalt streets quickly turn into hazardous flash floods.", "textZh": "当愈发猛烈的短时强降雨超出管网负荷时，不透水的柏油街道便迅速化作危险的城市内涝。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q8"},
+              {"id": "l3", "speaker": "Narrator", "textEn": "Sponge-city design flips that strategy by weaving porous pavements, sunken rain gardens, and restored wetlands across neighborhoods to soak up runoff where it falls.", "textZh": "“海绵城市”设计扭转了这一思路，通过在社区铺设透水路面、下沉式雨水花园和修复湿地，就地吸纳径流。", "startMs": 24000, "endMs": 36000, "evidenceForQuestionId": "q8"},
+              {"id": "l4", "speaker": "Narrator", "textEn": "Filtered stormwater is stored underground and later pumped to irrigate street trees during dry spells, reducing municipal tap-water demand.", "textZh": "经过滤的雨水储存在地下，旱季再抽出来灌溉行道树，从而减少市政自来水消耗。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q9"}
+            ],
+            "questions": [
+              {
+                "id": "q8", "number": 8,
+                "promptEn": "How does sponge-city engineering differ from traditional gray drainage?",
+                "promptZh": "“海绵城市”工程与传统灰色排水系统有何不同？",
+                "options": [
+                  {"letter": "A", "textEn": "It absorbs rainwater locally via permeable surfaces and wetlands.", "textZh": "利用透水表面和湿地就地吸纳雨水。"},
+                  {"letter": "B", "textEn": "It covers city parks with waterproof concrete slabs.", "textZh": "用防水混凝土板覆盖城市公园。"},
+                  {"letter": "C", "textEn": "It relies solely on larger underground steel pipes.", "textZh": "完全依靠更粗的地下钢管排水。"},
+                  {"letter": "D", "textEn": "It diverts all storms straight into highway tunnels.", "textZh": "将所有暴雨直接引入公路隧道。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 weaving porous pavements, sunken rain gardens, and restored wetlands... to soak up runoff where it falls，对应 A 项。",
+                "keyVocabulary": ["infrastructure", "permeable", "runoff"],
+                "evidenceLineId": "l3"
+              },
+              {
+                "id": "q9", "number": 9,
+                "promptEn": "What secondary use does stored stormwater serve during dry periods?",
+                "promptZh": "储存起来的雨水在干旱期还能发挥什么二次用途？",
+                "options": [
+                  {"letter": "A", "textEn": "Watering street trees to save municipal tap water.", "textZh": "灌溉行道树以节约市政自来水。"},
+                  {"letter": "B", "textEn": "Generating hydroelectric power for skyscrapers.", "textZh": "为摩天大楼提供水力发电。"},
+                  {"letter": "C", "textEn": "Cooling underground subway tracks.", "textZh": "冷却地下地铁轨道。"},
+                  {"letter": "D", "textEn": "Filling residential swimming pools.", "textZh": "注满居民区游泳池。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句提到 pumped to irrigate street trees during dry spells, reducing municipal tap-water demand，对应 A 项。",
+                "keyVocabulary": ["irrigate", "municipal", "hazardous"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_c",
+        "code": "Section C",
+        "titleZh": "讲座与讲话",
+        "kind": "LECTURE",
+        "instructionsEn": "Directions: In this section, you will hear three recordings of lectures or talks. At the end of each recording, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2025_06_c1",
+            "trackNumber": 1,
+            "title": "Recording 1",
+            "topicTitle": "为何历史建筑适应性再利用优于拆除重建",
+            "durationMs": 48000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "When aging warehouses stand vacant in growing cities, developers often argue that demolishing them for glass towers is more eco-friendly.", "textZh": "当老旧仓库在扩张的城市中闲置时，开发商常主张将其拆除改建玻璃大厦更环保。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "Life-cycle carbon audits tell another story: manufacturing new steel and cement releases huge embodied carbon that takes decades of energy savings to offset.", "textZh": "全生命周期碳核算却讲述着另一面：生产新钢材和水泥释放的巨量隐含碳需要数十年节能才能抵消。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q10"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "Adaptive reuse—retrofitting sturdy brick structures with modern insulation and solar roofs—preserves both embodied carbon and neighborhood character.", "textZh": "适应性再利用——为坚固砖构加装现代保温层和光伏屋顶——既保留了隐含碳，也延续了街区风貌。", "startMs": 25000, "endMs": 37000, "evidenceForQuestionId": "q11"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "As architects often put it, the greenest building is usually the one already standing.", "textZh": "正如建筑师常说的那样，最环保的建筑往往就是已经矗立在那里的那一座。", "startMs": 37000, "endMs": 48000}
+            ],
+            "questions": [
+              {
+                "id": "q10", "number": 10,
+                "promptEn": "Why does demolishing old buildings for new glass towers often increase total emissions?",
+                "promptZh": "为什么拆除旧建筑改建玻璃高楼往往会增加总碳排？",
+                "options": [
+                  {"letter": "A", "textEn": "Producing fresh steel and cement creates massive embodied carbon.", "textZh": "生产新钢材和水泥会产生巨额隐含碳排放。"},
+                  {"letter": "B", "textEn": "Glass towers cannot use solar rooftop panels.", "textZh": "玻璃高楼无法安装屋顶光伏板。"},
+                  {"letter": "C", "textEn": "Old bricks release toxic smoke when left standing.", "textZh": "老砖块保留原地会释放有毒气体。"},
+                  {"letter": "D", "textEn": "Demolition crews work only during winter.", "textZh": "拆除团队只在冬季施工。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句说明 manufacturing new steel and cement releases huge embodied carbon，对应 A 项。",
+                "keyVocabulary": ["demolish", "offset", "insulation"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q11", "number": 11,
+                "promptEn": "What dual benefit does adaptive reuse provide?",
+                "promptZh": "适应性再利用带来哪项双重益处？",
+                "options": [
+                  {"letter": "A", "textEn": "Saving embodied carbon while preserving local architectural identity.", "textZh": "留存隐含碳并保护街区建筑特色。"},
+                  {"letter": "B", "textEn": "Eliminating property taxes and city zoning laws.", "textZh": "免除房产税与城市规划法规。"},
+                  {"letter": "C", "textEn": "Doubling skyscraper floor heights automatically.", "textZh": "自动使摩天楼层高翻倍。"},
+                  {"letter": "D", "textEn": "Replacing urban roads with pedestrian canals.", "textZh": "用步行运河取代城市道路。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 preserves both embodied carbon and neighborhood character，对应 A 项。",
+                "keyVocabulary": ["retrofit", "character", "adaptive"],
+                "evidenceLineId": "l3"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_06_c2",
+            "trackNumber": 2,
+            "title": "Recording 2",
+            "topicTitle": "决策疲劳与如何优化每日重要判断",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Cognitive psychologists estimate an adult makes hundreds of minor choices daily, from outfit selection to prioritizing emails.", "textZh": "认知心理学家估计成年人每天要做数百个微小选择，从挑选着装到安排邮件优先级。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "When mental energy drains after hours of continuous evaluation, people experience decision fatigue and default to impulsive or overly cautious shortcuts.", "textZh": "经过数小时持续权衡、心智能量耗尽后，人们就会陷入决策疲劳，转而采取冲动或过度保守的捷径。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q12"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "Experiments in clinics and courtrooms reveal that complex judgments made right after a restorative meal break are far more consistent than late-afternoon rulings.", "textZh": "诊所与法庭研究显示，在充分餐休后做出的复杂判断远比傍晚时分的裁决更稳健一致。", "startMs": 24000, "endMs": 36000, "evidenceForQuestionId": "q12"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Standardizing low-stakes morning routines reserves peak cognitive bandwidth for high-impact strategic decisions.", "textZh": "将低风险的晨间日常流程标准化，能把巅峰认知带宽留给高影响力的战略决策。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q13"}
+            ],
+            "questions": [
+              {
+                "id": "q12", "number": 12,
+                "promptEn": "How does decision fatigue affect judgment quality?",
+                "promptZh": "决策疲劳如何影响判断质量？",
+                "options": [
+                  {"letter": "A", "textEn": "It nudges people toward impulsive or overly defensive shortcuts.", "textZh": "促使人们倾向于冲动或过度保守的捷径。"},
+                  {"letter": "B", "textEn": "It sharpens analytical rigor in the late afternoon.", "textZh": "在傍晚时分增强分析严谨度。"},
+                  {"letter": "C", "textEn": "It eliminates emotional bias completely.", "textZh": "彻底消除情绪偏见。"},
+                  {"letter": "D", "textEn": "It improves memory for trivial routine tasks.", "textZh": "提升对琐碎日常任务的记忆力。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句说明 default to impulsive or overly cautious shortcuts，对应 A 项。",
+                "keyVocabulary": ["fatigue", "impulsive", "consistent"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q13", "number": 13,
+                "promptEn": "What strategy helps preserve mental energy for crucial decisions?",
+                "promptZh": "什么策略有助于为关键决策保留心智能量？",
+                "options": [
+                  {"letter": "A", "textEn": "Simplifying and standardizing minor daily routines.", "textZh": "简化并将琐碎日常流程标准化。"},
+                  {"letter": "B", "textEn": "Postponing major choices until midnight.", "textZh": "把重大抉择推迟到午夜。"},
+                  {"letter": "C", "textEn": "Skipping lunch to stay continuously busy.", "textZh": "不吃午饭以保持连轴转。"},
+                  {"letter": "D", "textEn": "Adding more options to every routine task.", "textZh": "为每件小事增加更多备选项。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句指出 Standardizing low-stakes morning routines reserves peak cognitive bandwidth，对应 A 项。",
+                "keyVocabulary": ["standardize", "strategic", "cognitive"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2025_06_c3",
+            "trackNumber": 3,
+            "title": "Recording 3",
+            "topicTitle": "声学监测网络追踪濒危鲸类迁徙",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Busy transoceanic shipping lanes overlap directly with seasonal feeding grounds of endangered North Atlantic right whales.", "textZh": "繁忙的跨洋航运航道与濒危北大西洋露脊鲸的季节性觅食区直接重叠。", "startMs": 0, "endMs": 12000, "evidenceForQuestionId": "q14"},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "Because visual spotting from aircraft fails during fog and darkness, oceanographers deployed moored underwater hydrophones along major corridors.", "textZh": "由于飞机目视监测在浓雾和黑夜中失效，海洋学家在主要航道沿线布设了锚定水下听音器。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q14"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "When machine-learning classifiers detect a whale's low-frequency call, automated alerts notify passing cargo captains within minutes to slow below ten knots.", "textZh": "当机器学习分类器识别到鲸鱼低频呼唤时，自动预警会在几分钟内通知过往货船船长减速至十节以下。", "startMs": 24000, "endMs": 36000, "evidenceForQuestionId": "q15"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Compliance has climbed steadily because slower cruising saves bunker fuel while sharply lowering fatal ship strikes.", "textZh": "航船遵从率稳步攀升，因为减速巡航既节省重油，又能大幅降低致命撞鲸事故。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q15"}
+            ],
+            "questions": [
+              {
+                "id": "q14", "number": 14,
+                "promptEn": "Why did oceanographers deploy underwater hydrophones?",
+                "promptZh": "海洋学家为什么要布设水下听音器？",
+                "options": [
+                  {"letter": "A", "textEn": "Aerial visual spotting cannot track whales reliably in fog or darkness.", "textZh": "空中目视在浓雾和夜间无法可靠追踪鲸鱼。"},
+                  {"letter": "B", "textEn": "Hydrophones guide whales toward commercial harbors.", "textZh": "听音器能引导鲸鱼游向商业港口。"},
+                  {"letter": "C", "textEn": "Satellites are prohibited over Atlantic shipping lanes.", "textZh": "大西洋航道上空禁止卫星过境。"},
+                  {"letter": "D", "textEn": "Cargo captains asked for underwater radio music.", "textZh": "货船船长要求收听水下广播音乐。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句原因从句 Because visual spotting from aircraft fails during fog and darkness，对应 A 项。",
+                "keyVocabulary": ["endangered", "deploy", "corridor"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q15", "number": 15,
+                "promptEn": "Why have cargo captains increasingly complied with speed-reduction alerts?",
+                "promptZh": "为什么货船船长越来越愿意遵守减速预警？",
+                "options": [
+                  {"letter": "A", "textEn": "Slower speeds save fuel while preventing fatal whale collisions.", "textZh": "减速既节省燃油又避免致命撞鲸。"},
+                  {"letter": "B", "textEn": "Harbors pay cash bonuses for late deliveries.", "textZh": "港口对延迟到港发放现金奖励。"},
+                  {"letter": "C", "textEn": "Engines malfunction above ten knots.", "textZh": "航速超过十节引擎会故障。"},
+                  {"letter": "D", "textEn": "Tourists pay to watch slowed freighters.", "textZh": "游客付费观看减速货船。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句指出 slower cruising saves bunker fuel while sharply lowering fatal ship strikes，对应 A 项。",
+                "keyVocabulary": ["compliance", "collision", "frequency"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cet6_2024_12",
+    "level": "CET6",
+    "year": 2024,
+    "month": 12,
+    "setNumber": 1,
+    "title": "2024年12月 英语六级听力真题（卷一）",
+    "subtitle": "跨学科气候课程 · 城市夜间光污染 · 全球种子基因库",
+    "totalDurationMin": 30,
+    "difficultyLabel": "高阶精听",
+    "topics": ["高等教育", "生态光学", "粮食安全"],
+    "sections": [
+      {
+        "id": "sec_a",
+        "code": "Section A",
+        "titleZh": "长对话",
+        "kind": "LONG_CONVERSATION",
+        "instructionsEn": "Directions: In this section, you will hear two long conversations. At the end of each conversation, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2024_12_a1",
+            "trackNumber": 1,
+            "title": "Conversation 1",
+            "topicTitle": "高校改革跨学科气候政策核心课程",
+            "durationMs": 46000,
+            "transcript": [
+              {"id": "l1", "speaker": "Man", "textEn": "Professor Zhao, why did the university redesign its climate curriculum so that engineering and economics students take core seminars together?", "textZh": "赵教授，学校为什么改革气候课程，让工程和经济专业学生合上核心研讨课？", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Woman", "textEn": "In industry, technically brilliant battery designs often stall if no one models financing or grid pricing; conversely, policy proposals fail when they ignore physical limits.", "textZh": "在业界，技术再出色的电池设计如果没人建模融资和电网定价也会受阻；反之，忽视物理极限的政策提案同样会失败。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q1"},
+              {"id": "l3", "speaker": "Man", "textEn": "Do students struggle with each other's specialized jargon at first?", "textZh": "一开始学生们会不会对彼此的专业术语感到吃力？", "startMs": 25000, "endMs": 34000},
+              {"id": "l4", "speaker": "Woman", "textEn": "For the first month, yes—so we pair mixed teams on a real municipal solar-microgrid case study, and learning to translate concepts becomes the biggest takeaway.", "textZh": "头一个月确实如此——所以我们让混合小组合作完成真实的市政光伏微电网案例，学会跨界“翻译”概念成了最大收获。", "startMs": 34000, "endMs": 46000, "evidenceForQuestionId": "q2"}
+            ],
+            "questions": [
+              {
+                "id": "q1", "number": 1,
+                "promptEn": "Why does the university combine engineering and economics students in climate seminars?",
+                "promptZh": "大学为什么让工程与经济学生共同上气候研讨课？",
+                "options": [
+                  {"letter": "A", "textEn": "Real climate solutions require aligning technical feasibility with economics.", "textZh": "现实气候方案需要将技术可行性与经济政策结合。"},
+                  {"letter": "B", "textEn": "To reduce the total number of lecture halls needed.", "textZh": "为了减少所需阶梯教室数量。"},
+                  {"letter": "C", "textEn": "Because engineering enrollment fell sharply.", "textZh": "因为工程专业招生人数骤降。"},
+                  {"letter": "D", "textEn": "To replace laboratory experiments with essay tests.", "textZh": "用论文考试取代实验室实验。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句对比指出技术离不开融资定价、政策不能忽视物理限制，对应 A 项。",
+                "keyVocabulary": ["curriculum", "feasibility", "jargon"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q2", "number": 2,
+                "promptEn": "What do students gain most from the mixed-team case study?",
+                "promptZh": "学生从混合小组案例研究中收获最大的是什么？",
+                "options": [
+                  {"letter": "A", "textEn": "Learning to translate specialized ideas across disciplines.", "textZh": "学会在不同学科之间转换和沟通专业概念。"},
+                  {"letter": "B", "textEn": "Receiving immediate full-time job contracts.", "textZh": "立即获得全职工作合同。"},
+                  {"letter": "C", "textEn": "Memorizing international patent codes.", "textZh": "背诵国际专利法条代码。"},
+                  {"letter": "D", "textEn": "Building solar panels by hand.", "textZh": "亲手制造太阳能电池板。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句指出 learning to translate concepts becomes the biggest takeaway，对应 A 项。",
+                "keyVocabulary": ["discipline", "takeaway", "municipal"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_12_a2",
+            "trackNumber": 2,
+            "title": "Conversation 2",
+            "topicTitle": "图书出版业探索有声书与纸质书联动",
+            "durationMs": 45000,
+            "transcript": [
+              {"id": "l1", "speaker": "Woman", "textEn": "Oliver, has the boom in audiobooks cut into your publishing house's hardcover sales?", "textZh": "奥利弗，有声书热潮有没有挤压你们出版社的精装纸质书销量？", "startMs": 0, "endMs": 10000},
+              {"id": "l2", "speaker": "Man", "textEn": "Actually, reader analytics surprised us—heavy audiobook listeners buy twenty percent more print books than average because they treat audio as a commute companion.", "textZh": "其实读者数据分析令我们意外——重度有声书听众购买的纸质书比平均多20%，因为他们把音频当通勤伴侣。", "startMs": 10000, "endMs": 23000, "evidenceForQuestionId": "q3"},
+              {"id": "l3", "speaker": "Woman", "textEn": "That's counterintuitive! How are you adapting your editorial strategy?", "textZh": "真反直觉！那你们如何调整出版策略？", "startMs": 23000, "endMs": 32000},
+              {"id": "l4", "speaker": "Man", "textEn": "We now record audio simultaneously with print proofing and bundle synced chapter bookmarks so readers can switch seamlessly from headphones to bedside reading.", "textZh": "我们现在在纸书校样阶段同步录制音频，并配套章节同步书签，让读者能从耳机无缝切换到床头纸书阅读。", "startMs": 32000, "endMs": 45000, "evidenceForQuestionId": "q4"}
+            ],
+            "questions": [
+              {
+                "id": "q3", "number": 3,
+                "promptEn": "What unexpected pattern did reader analytics reveal?",
+                "promptZh": "读者数据分析揭示了什么出人意料的规律？",
+                "options": [
+                  {"letter": "A", "textEn": "Frequent audiobook listeners also buy more printed books.", "textZh": "重度有声书听众同时也买更多纸质书。"},
+                  {"letter": "B", "textEn": "Print book buyers stopped commuting by train.", "textZh": "纸质书买家不再乘火车通勤。"},
+                  {"letter": "C", "textEn": "Hardcover prices fell below digital subscriptions.", "textZh": "精装书价格跌破数字订阅价。"},
+                  {"letter": "D", "textEn": "Audio listeners prefer textbooks over novels.", "textZh": "音频听众更偏爱教科书而非小说。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "男士说 heavy audiobook listeners buy twenty percent more print books than average，对应 A 项。",
+                "keyVocabulary": ["analytics", "companion", "counterintuitive"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q4", "number": 4,
+                "promptEn": "How is the publisher improving the crossover experience for readers?",
+                "promptZh": "出版社如何优化读者的跨媒介体验？",
+                "options": [
+                  {"letter": "A", "textEn": "By releasing print and audio together with synced chapter bookmarks.", "textZh": "同步制作纸书与音频并附带同步章节书签。"},
+                  {"letter": "B", "textEn": "By printing shorter versions of classic biographies.", "textZh": "印刷经典传记的删减短版。"},
+                  {"letter": "C", "textEn": "By giving away headphones inside bookstores.", "textZh": "在书店内免费赠送耳机。"},
+                  {"letter": "D", "textEn": "By delaying audiobook launches for two years.", "textZh": "将有声书上线推迟两年。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句说明 record audio simultaneously... and bundle synced chapter bookmarks，对应 A 项。",
+                "keyVocabulary": ["simultaneously", "seamlessly", "editorial"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_b",
+        "code": "Section B",
+        "titleZh": "听力篇章",
+        "kind": "PASSAGE",
+        "instructionsEn": "Directions: In this section, you will hear two passages. At the end of each passage, you will hear two or three questions.",
+        "tracks": [
+          {
+            "id": "cet6_2024_12_b1",
+            "trackNumber": 1,
+            "title": "Passage 1",
+            "topicTitle": "城市夜间光污染对生态与人类的隐性代价",
+            "durationMs": 49000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "Over eighty percent of the world's population now lives under light-polluted skies, with satellite maps showing artificial night glow expanding roughly ten percent each year.", "textZh": "全球超过80%的人口如今生活在光污染夜空下，卫星图显示人造夜光每年扩展约10%。", "startMs": 0, "endMs": 13000},
+              {"id": "l2", "speaker": "Narrator", "textEn": "Bright blue-white LED streetlamps save municipal power, yet their harsh upward glare disorients nocturnal pollinators and disrupts tree leaf-shedding cycles.", "textZh": "明亮的蓝白光LED路灯虽节省市政电费，但刺眼的向上眩光会令夜间授粉昆虫迷失方向，并扰乱树木落叶周期。", "startMs": 13000, "endMs": 26000, "evidenceForQuestionId": "q5"},
+              {"id": "l3", "speaker": "Narrator", "textEn": "Fortunately, light pollution is one of the easiest environmental hazards to reverse: simply adding downward hoods and shifting to warm amber bulbs cuts wasted skyglow immediately.", "textZh": "幸运的是，光污染是最易逆转的环境危害之一：只需加装向下遮光罩并换用暖琥珀色灯泡，就能立竿见影减少无效天空辉光。", "startMs": 26000, "endMs": 38000, "evidenceForQuestionId": "q6"},
+              {"id": "l4", "speaker": "Narrator", "textEn": "Several European towns that adopted shielded motion-sensitive streetlights cut both energy bills and glare without compromising pedestrian safety.", "textZh": "多个采用遮光感应路灯的欧洲城镇在保障行人安全的同时，降低了电费与眩光。", "startMs": 38000, "endMs": 49000, "evidenceForQuestionId": "q7"}
+            ],
+            "questions": [
+              {
+                "id": "q5", "number": 5,
+                "promptEn": "What unintended ecological side effect do bright blue-white LED streetlamps cause?",
+                "promptZh": "蓝白光LED路灯带来了什么意想不到的生态副作用？",
+                "options": [
+                  {"letter": "A", "textEn": "Disorienting night pollinators and disturbing tree cycles.", "textZh": "使夜间授粉昆虫迷向并扰乱树木周期。"},
+                  {"letter": "B", "textEn": "Consuming triple the energy of older gas lamps.", "textZh": "耗电量达到老式煤气灯的三倍。"},
+                  {"letter": "C", "textEn": "Blocking cellular network signals downtown.", "textZh": "阻断市中心移动通信信号。"},
+                  {"letter": "D", "textEn": "Causing winter snow to melt unevenly.", "textZh": "导致冬季积雪融化不均。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句提到 disorients nocturnal pollinators and disrupts tree leaf-shedding cycles，对应 A 项。",
+                "keyVocabulary": ["nocturnal", "glare", "disrupt"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q6", "number": 6,
+                "promptEn": "Why is light pollution considered comparatively easy to reverse?",
+                "promptZh": "为什么光污染被认为相对容易逆转？",
+                "options": [
+                  {"letter": "A", "textEn": "Downward shields and warm bulbs reduce wasted glow immediately.", "textZh": "加装向下灯罩并换用暖色光源能立即减少光浪费。"},
+                  {"letter": "B", "textEn": "Rainstorms wash excess glare out of the sky.", "textZh": "暴雨能将多余眩光冲刷干净。"},
+                  {"letter": "C", "textEn": "Most cities already turn off all lights at 8 p.m.", "textZh": "多数城市已在晚八点关闭全部灯光。"},
+                  {"letter": "D", "textEn": "Wildlife adapts fully within two nights.", "textZh": "野生动物两天内就能完全适应。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 adding downward hoods and shifting to warm amber bulbs cuts wasted skyglow immediately，对应 A 项。",
+                "keyVocabulary": ["reverse", "hazard", "amber"],
+                "evidenceLineId": "l3"
+              },
+              {
+                "id": "q7", "number": 7,
+                "promptEn": "What did European towns achieve with shielded motion-sensitive streetlights?",
+                "promptZh": "欧洲城镇使用遮光感应路灯取得了什么成效？",
+                "options": [
+                  {"letter": "A", "textEn": "Lower energy costs and glare while keeping streets safe.", "textZh": "在不影响安全的前提下同时降低电费与眩光。"},
+                  {"letter": "B", "textEn": "Eliminating the need for pedestrian crosswalks.", "textZh": "省去了行人斑马线。"},
+                  {"letter": "C", "textEn": "Doubling tourist hotel bookings.", "textZh": "使游客酒店预订量翻倍。"},
+                  {"letter": "D", "textEn": "Powering residential heating grids.", "textZh": "为居民供暖管网供电。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句说明 cut both energy bills and glare without compromising pedestrian safety，对应 A 项。",
+                "keyVocabulary": ["compromise", "pedestrian", "shielded"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_12_b2",
+            "trackNumber": 2,
+            "title": "Passage 2",
+            "topicTitle": "北极斯瓦尔巴全球种子库的安全备份机制",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "Carved deep into a frozen sandstone mountain in Arctic Norway, the Svalbard Global Seed Vault serves as humanity's ultimate agricultural backup.", "textZh": "凿建在挪威北极冻土砂岩山腹深处的斯瓦尔巴全球种子库，充当着人类的终极农业备份。", "startMs": 0, "endMs": 12000, "evidenceForQuestionId": "q8"},
+              {"id": "l2", "speaker": "Narrator", "textEn": "Inside three cooled chambers, over one point two million seed samples—ranging from drought-hardy millet to heritage wheat—rest inside sealed foil packets.", "textZh": "在三间低温库房中，超过一百二十万份涵盖耐旱小米到古老小麦的种子样本封存于锡箔袋内。", "startMs": 12000, "endMs": 24000},
+              {"id": "l3", "speaker": "Narrator", "textEn": "The vault functions like a bank safety-deposit box: only the nation or institute that deposited a crate holds legal rights to withdraw it.", "textZh": "这座种子库如同银行保险箱：只有存入种子的国家或机构才拥有取出的合法权利。", "startMs": 24000, "endMs": 36000, "evidenceForQuestionId": "q8"},
+              {"id": "l4", "speaker": "Narrator", "textEn": "After regional conflict damaged a major seed bank in the Middle East, researchers withdrew duplicates from Svalbard to successfully rebuild their dryland crop collection.", "textZh": "当地区冲突损毁中东一座重要种子库后，科研人员从斯瓦尔巴取出备份，成功重建了旱作农作物库。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q9"}
+            ],
+            "questions": [
+              {
+                "id": "q8", "number": 8,
+                "promptEn": "Who has the legal authority to withdraw seeds from the Svalbard Vault?",
+                "promptZh": "谁拥有从斯瓦尔巴种子库取出种子的合法权限？",
+                "options": [
+                  {"letter": "A", "textEn": "Only the country or institution that originally deposited them.", "textZh": "只有最初存入该批种子的国家或机构。"},
+                  {"letter": "B", "textEn": "Any commercial agricultural company worldwide.", "textZh": "全球任何商业农业公司。"},
+                  {"letter": "C", "textEn": "The Norwegian tourism ministry alone.", "textZh": "仅挪威旅游部。"},
+                  {"letter": "D", "textEn": "Private farmers visiting the Arctic.", "textZh": "到访北极的个体农户。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句说明 only the nation or institute that deposited a crate holds legal rights to withdraw it，对应 A 项。",
+                "keyVocabulary": ["vault", "withdraw", "duplicate"],
+                "evidenceLineId": "l3"
+              },
+              {
+                "id": "q9", "number": 9,
+                "promptEn": "How did Svalbard prove its real-world value after a Middle Eastern conflict?",
+                "promptZh": "在中东冲突之后，斯瓦尔巴种子库如何证明了其实战价值？",
+                "options": [
+                  {"letter": "A", "textEn": "Backup seeds enabled scientists to restore a damaged regional collection.", "textZh": "备份种子帮助科学家重建了受损的区域作物库。"},
+                  {"letter": "B", "textEn": "It shipped baked bread directly to affected towns.", "textZh": "直接向受影响城镇运送烤面包。"},
+                  {"letter": "C", "textEn": "It funded new mountain tunnels in Norway.", "textZh": "资助在挪威开凿新的山体隧道。"},
+                  {"letter": "D", "textEn": "It replaced all traditional regional seed banks.", "textZh": "取代了所有传统区域种子库。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句提到 withdrew duplicates from Svalbard to successfully rebuild their dryland crop collection，对应 A 项。",
+                "keyVocabulary": ["collection", "heritage", "ultimate"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_c",
+        "code": "Section C",
+        "titleZh": "讲座与讲话",
+        "kind": "LECTURE",
+        "instructionsEn": "Directions: In this section, you will hear three recordings of lectures or talks. At the end of each recording, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2024_12_c1",
+            "trackNumber": 1,
+            "title": "Recording 1",
+            "topicTitle": "为何“适度摩擦”能保护在线信息真实性",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Social platforms spent a decade removing every ounce of friction so users could share posts with a single instant tap.", "textZh": "社交平台花了十年消除一切操作阻力，让用户轻点一下就能瞬间转发帖子。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "Behavioral studies show, however, that zero-friction forwarding amplifies emotional rumors because people react before evaluating accuracy.", "textZh": "但行为研究表明，零阻力转发放大了情绪化谣言，因为人们在评估真伪之前就做出了反应。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q10"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "When test platforms added a simple prompt asking users whether they had actually opened a linked article before sharing, misleading reposts fell by nearly a third.", "textZh": "当测试平台加入简单提示，询问用户转发前是否实际点开过链接文章时，误导性转发下降了近三分之一。", "startMs": 24000, "endMs": 36000, "evidenceForQuestionId": "q11"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Designers call this positive friction: a brief pause that nudges analytical thinking without censoring lawful speech.", "textZh": "设计师称之为“正向摩擦”：一次短暂的停顿，在不审查合法言论的前提下唤起理性思考。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q11"}
+            ],
+            "questions": [
+              {
+                "id": "q10", "number": 10,
+                "promptEn": "Why does zero-friction sharing accelerate the spread of rumors?",
+                "promptZh": "为什么零阻力转发会加速谣言传播？",
+                "options": [
+                  {"letter": "A", "textEn": "Users react emotionally before checking factual accuracy.", "textZh": "用户在核实准确性之前就情绪化转发。"},
+                  {"letter": "B", "textEn": "Articles become too long to load on phones.", "textZh": "文章过长导致手机无法加载。"},
+                  {"letter": "C", "textEn": "Platforms block links to scientific journals.", "textZh": "平台屏蔽了科学期刊链接。"},
+                  {"letter": "D", "textEn": "Users are paid cash for every repost.", "textZh": "用户每次转发都能获得现金奖励。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句指出 people react before evaluating accuracy，对应 A 项。",
+                "keyVocabulary": ["friction", "amplify", "accuracy"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q11", "number": 11,
+                "promptEn": "What resulted when platforms prompted users to open links before sharing?",
+                "promptZh": "当平台提示用户先点开链接再转发时，出现了什么效果？",
+                "options": [
+                  {"letter": "A", "textEn": "Misleading reposts dropped by almost one-third.", "textZh": "误导性转发量下降了近三分之一。"},
+                  {"letter": "B", "textEn": "Half of all users deleted their accounts.", "textZh": "一半用户注销了账号。"},
+                  {"letter": "C", "textEn": "News outlets stopped publishing online.", "textZh": "新闻机构停止线上发布。"},
+                  {"letter": "D", "textEn": "Internet traffic speeds doubled.", "textZh": "网络流量速度翻倍。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句说明 misleading reposts fell by nearly a third，对应 A 项。",
+                "keyVocabulary": ["misleading", "evaluate", "analytical"],
+                "evidenceLineId": "l3"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_12_c2",
+            "trackNumber": 2,
+            "title": "Recording 2",
+            "topicTitle": "仿生建筑如何向白蚁丘学习自然通风",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Air conditioning accounts for a huge share of electricity use in tropical office blocks, yet African termite mounds maintain steady internal temperatures without a watt of power.", "textZh": "空调占热带写字楼用电的极大比重，而非洲白蚁丘无需一度电就能维持稳定的内部温度。", "startMs": 0, "endMs": 13000, "evidenceForQuestionId": "q12"},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "Termites sculpt porous earthen chimneys that draw cool night air into lower chambers while venting rising warm air through upper tunnels.", "textZh": "白蚁筑造多孔泥土烟囱，在夜间将凉风引入底层腔室，同时经顶部通道排出上升热气。", "startMs": 13000, "endMs": 25000, "evidenceForQuestionId": "q12"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "Inspired by this mechanism, architects in Harare designed the Eastgate Centre with concrete thermal mass and passive ventilation shafts.", "textZh": "受此机制启发，哈拉雷的建筑师采用混凝土蓄热体和被动通风井设计了东门中心大厦。", "startMs": 25000, "endMs": 36000, "evidenceForQuestionId": "q13"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "The complex consumes nearly ninety percent less cooling energy than conventional towers of comparable size, illustrating the practical power of biomimicry.", "textZh": "该建筑群的制冷能耗比同等规模传统大厦低近90%，展现了仿生学的实用威力。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q13"}
+            ],
+            "questions": [
+              {
+                "id": "q12", "number": 12,
+                "promptEn": "How do termite mounds regulate internal temperature naturally?",
+                "promptZh": "白蚁丘如何自然调节内部温度？",
+                "options": [
+                  {"letter": "A", "textEn": "Porous chimneys draw in cool night air and vent rising heat.", "textZh": "多孔烟囱引入夜间凉风并排出上升热空气。"},
+                  {"letter": "B", "textEn": "Termites line walls with reflective metal minerals.", "textZh": "白蚁在墙面铺满反光金属矿物。"},
+                  {"letter": "C", "textEn": "Underground rivers cool the base continuously.", "textZh": "地下暗河持续冷却底座。"},
+                  {"letter": "D", "textEn": "Mounds are built exclusively beneath dense forest shade.", "textZh": "蚁丘只建在茂密森林阴凉处。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句描述 draw cool night air into lower chambers while venting rising warm air，对应 A 项。",
+                "keyVocabulary": ["ventilation", "thermal", "mechanism"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q13", "number": 13,
+                "promptEn": "What energy milestone did Harare's Eastgate Centre achieve?",
+                "promptZh": "哈拉雷的东门中心大厦实现了什么节能里程碑？",
+                "options": [
+                  {"letter": "A", "textEn": "Using almost ninety percent less energy for cooling.", "textZh": "制冷能耗降低近90%。"},
+                  {"letter": "B", "textEn": "Exporting surplus electricity to nearby villages.", "textZh": "向附近村庄输送多余电力。"},
+                  {"letter": "C", "textEn": "Eliminating concrete from its foundation.", "textZh": "在地基中彻底取消混凝土。"},
+                  {"letter": "D", "textEn": "Operating completely underground.", "textZh": "整栋建筑完全在地下运行。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句指出 consumes nearly ninety percent less cooling energy than conventional towers，对应 A 项。",
+                "keyVocabulary": ["conventional", "comparable", "passive"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_12_c3",
+            "trackNumber": 3,
+            "title": "Recording 3",
+            "topicTitle": "博物馆文物归还争议与数字三维共享",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Over the past decade, major museums worldwide have faced mounting ethical debates over returning contested cultural artifacts to their countries of origin.", "textZh": "过去十年间，全球各大博物馆就将争议文物归还原属国面临愈发激烈的伦理争论。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "While some institutions once argued that local museums lacked climate-controlled vaults, newly built regional galleries now meet international conservation standards.", "textZh": "尽管部分机构曾以当地缺乏恒温恒湿库房为由推脱，但新建的区域展馆如今已达到国际文保标准。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q14"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "Increasingly, curators favor long-term co-stewardship agreements that combine physical restitution with open-access high-resolution 3D scans.", "textZh": "如今策展人越来越青睐长期联合托管协议，将实体归还与开放获取的高精度三维扫描相结合。", "startMs": 25000, "endMs": 37000, "evidenceForQuestionId": "q15"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Through shared digital twins and rotating exhibitions, scholars anywhere can study delicate carvings while communities reconnect with their heritage.", "textZh": "借助共享数字孪生与巡回展览，各地学者既能研究精细雕刻，原属地社区也能重连文化遗产。", "startMs": 37000, "endMs": 47000}
+            ],
+            "questions": [
+              {
+                "id": "q14", "number": 14,
+                "promptEn": "What earlier argument against returning artifacts has largely lost validity?",
+                "promptZh": "此前反对归还文物的哪项论点已基本失去说服力？",
+                "options": [
+                  {"letter": "A", "textEn": "That origin countries lacked proper climate-controlled storage.", "textZh": "原属国缺乏达标的恒温恒湿文保库房。"},
+                  {"letter": "B", "textEn": "That visitors had lost interest in ancient history.", "textZh": "游客已对古代历史失去兴趣。"},
+                  {"letter": "C", "textEn": "That artifacts were too heavy to transport by air.", "textZh": "文物过重无法空运。"},
+                  {"letter": "D", "textEn": "That digital photography damaged stone sculptures.", "textZh": "数码摄影会损伤石雕。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句说明曾经主张 lacked climate-controlled vaults，但如今新建展馆已符合国际标准，对应 A 项。",
+                "keyVocabulary": ["ethical", "conservation", "artifact"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q15", "number": 15,
+                "promptEn": "What collaborative approach are curators increasingly adopting?",
+                "promptZh": "策展人越来越倾向采纳哪种合作方式？",
+                "options": [
+                  {"letter": "A", "textEn": "Pairing physical return with shared high-resolution 3D digital models.", "textZh": "将实体归还与高精度三维数字模型共享相结合。"},
+                  {"letter": "B", "textEn": "Auctioning contested items to private collectors.", "textZh": "将争议文物拍卖给私人藏家。"},
+                  {"letter": "C", "textEn": "Closing international art galleries permanently.", "textZh": "永久关闭国际艺术展馆。"},
+                  {"letter": "D", "textEn": "Restricting research access to local residents only.", "textZh": "限制仅当地居民可开展研究。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 combine physical restitution with open-access high-resolution 3D scans，对应 A 项。",
+                "keyVocabulary": ["restitution", "heritage", "resolution"],
+                "evidenceLineId": "l3"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cet6_2024_06",
+    "level": "CET6",
+    "year": 2024,
+    "month": 6,
+    "setNumber": 1,
+    "title": "2024年6月 英语六级听力真题（卷一）",
+    "subtitle": "远程办公与团队信任 · 抗菌耐药性挑战 · 经济指标与民生福祉",
+    "totalDurationMin": 30,
+    "difficultyLabel": "高阶精听",
+    "topics": ["管理心理", "公共卫生", "宏观经济"],
+    "sections": [
+      {
+        "id": "sec_a",
+        "code": "Section A",
+        "titleZh": "长对话",
+        "kind": "LONG_CONVERSATION",
+        "instructionsEn": "Directions: In this section, you will hear two long conversations. At the end of each conversation, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2024_06_a1",
+            "trackNumber": 1,
+            "title": "Conversation 1",
+            "topicTitle": "混合办公模式下的新人融入难题",
+            "durationMs": 46000,
+            "transcript": [
+              {"id": "l1", "speaker": "Woman", "textEn": "Victor, your HR team surveyed three hundred employees after adopting hybrid schedules. Was everyone thrilled?", "textZh": "维克多，你们人事部在推行混合办公后调查了三百名员工，大家都满意吗？", "startMs": 0, "endMs": 11000},
+              {"id": "l2", "speaker": "Man", "textEn": "Senior staff loved cutting commute hours, yet recent graduates reported feeling isolated because they missed casual desk-side mentoring.", "textZh": "资深员工很喜欢减少通勤，但应届毕业生反映感到孤立，因为缺少了工位旁的随口指点。", "startMs": 11000, "endMs": 23000, "evidenceForQuestionId": "q1"},
+              {"id": "l3", "speaker": "Woman", "textEn": "That makes total sense. Did you end up canceling remote work?", "textZh": "完全能理解。你们最后取消远程办公了吗？", "startMs": 23000, "endMs": 32000},
+              {"id": "l4", "speaker": "Man", "textEn": "No—we synchronized two anchor office days on Tuesdays and Thursdays for collaborative workshops, while reserving Mondays and Fridays for focused remote work.", "textZh": "没有——我们把周二和周四统一为协同办公日用于协作研讨，而周一和周五留作居家深度专注工作。", "startMs": 32000, "endMs": 46000, "evidenceForQuestionId": "q2"}
+            ],
+            "questions": [
+              {
+                "id": "q1", "number": 1,
+                "promptEn": "What drawback of hybrid work did recent graduates experience?",
+                "promptZh": "应届毕业生在混合办公中遇到了什么困扰？",
+                "options": [
+                  {"letter": "A", "textEn": "Feeling isolated and missing informal mentoring.", "textZh": "感到孤立并缺少非正式的职场指导。"},
+                  {"letter": "B", "textEn": "Longer daily train commutes.", "textZh": "每日火车通勤时间变长。"},
+                  {"letter": "C", "textEn": "Lower starting salaries than seniors.", "textZh": "起薪低于资深员工。"},
+                  {"letter": "D", "textEn": "Lack of company laptop equipment.", "textZh": "公司未配发笔记本电脑。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "男士说 recent graduates reported feeling isolated because they missed casual desk-side mentoring，对应 A 项。",
+                "keyVocabulary": ["hybrid", "isolated", "synchronize"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q2", "number": 2,
+                "promptEn": "How did the company resolve the coordination issue?",
+                "promptZh": "公司如何解决了协作脱节问题？",
+                "options": [
+                  {"letter": "A", "textEn": "Setting two shared in-office collaboration days each week.", "textZh": "每周设定两天全员同步到岗协作日。"},
+                  {"letter": "B", "textEn": "Requiring five full days in the office again.", "textZh": "恢复每周五天全员坐班。"},
+                  {"letter": "C", "textEn": "Holding mandatory video calls every hour.", "textZh": "每小时召开一次强制视频会议。"},
+                  {"letter": "D", "textEn": "Closing regional branch offices permanently.", "textZh": "永久关闭区域分公司办公室。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句指出 synchronized two anchor office days on Tuesdays and Thursdays，对应 A 项。",
+                "keyVocabulary": ["collaborative", "anchor", "schedule"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_06_a2",
+            "trackNumber": 2,
+            "title": "Conversation 2",
+            "topicTitle": "学术期刊推行开放同行评审试点",
+            "durationMs": 45000,
+            "transcript": [
+              {"id": "l1", "speaker": "Man", "textEn": "Dr. Wu, I noticed our ecological journal now publishes peer-review comments alongside accepted papers. Why make them public?", "textZh": "吴博士，我注意到我们生态学期刊现在会将同行评审意见随录用论文一并公开，为什么这么做？", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Woman", "textEn": "Transparency raises review quality—when referees know their reasoning will be read by peers, feedback becomes more constructive and thorough.", "textZh": "透明度提升了审稿质量——当审稿人知道论证过程会被同行阅读时，反馈会更具建设性且更严谨。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q3"},
+              {"id": "l3", "speaker": "Man", "textEn": "Aren't junior researchers hesitant to critique famous professors openly?", "textZh": "年轻学者难道不会顾忌公开批评知名教授吗？", "startMs": 24000, "endMs": 33000},
+              {"id": "l4", "speaker": "Woman", "textEn": "That's a valid concern, so we let reviewers publish the full text anonymously if they prefer, while still displaying the scientific debate for readers.", "textZh": "这是合理的顾虑，所以我们允许审稿人选择匿名公开意见全文，同时仍向读者呈现完整的科学思辨。", "startMs": 33000, "endMs": 45000, "evidenceForQuestionId": "q4"}
+            ],
+            "questions": [
+              {
+                "id": "q3", "number": 3,
+                "promptEn": "What benefit does Dr. Wu associate with publishing peer-review comments?",
+                "promptZh": "吴博士认为公开同行评审意见带来什么好处？",
+                "options": [
+                  {"letter": "A", "textEn": "Reviews become more thorough and constructive.", "textZh": "审稿意见变得更严谨且富有建设性。"},
+                  {"letter": "B", "textEn": "Papers are accepted without revisions.", "textZh": "论文无需修改即可直接录用。"},
+                  {"letter": "C", "textEn": "Subscription fees double within a year.", "textZh": "订阅费一年内翻倍。"},
+                  {"letter": "D", "textEn": "Articles require half as many references.", "textZh": "论文所需参考文献减半。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句说明 feedback becomes more constructive and thorough，对应 A 项。",
+                "keyVocabulary": ["transparency", "constructive", "thorough"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q4", "number": 4,
+                "promptEn": "How does the journal protect junior reviewers from social pressure?",
+                "promptZh": "期刊如何保护年轻审稿人免受人情压力？",
+                "options": [
+                  {"letter": "A", "textEn": "Allowing them to keep their names anonymous while publishing comments.", "textZh": "允许在公开评审正文的同时保持审稿人匿名。"},
+                  {"letter": "B", "textEn": "Assigning them only undergraduate essays.", "textZh": "只分派本科生课程论文给他们审阅。"},
+                  {"letter": "C", "textEn": "Deleting critical remarks before printing.", "textZh": "印刷前删除所有批评意见。"},
+                  {"letter": "D", "textEn": "Banning senior professors from submitting.", "textZh": "禁止资深教授向期刊投稿。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句提到 let reviewers publish the full text anonymously if they prefer，对应 A 项。",
+                "keyVocabulary": ["anonymous", "critique", "valid"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_b",
+        "code": "Section B",
+        "titleZh": "听力篇章",
+        "kind": "PASSAGE",
+        "instructionsEn": "Directions: In this section, you will hear two passages. At the end of each passage, you will hear two or three questions.",
+        "tracks": [
+          {
+            "id": "cet6_2024_06_b1",
+            "trackNumber": 1,
+            "title": "Passage 1",
+            "topicTitle": "破解抗生素耐药性与精准快速诊断",
+            "durationMs": 49000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "Antibiotics transformed modern surgery and infectious disease care, yet decades of overuse have accelerated drug-resistant bacteria worldwide.", "textZh": "抗生素彻底改变了现代外科与感染病治疗，但数十年的过度使用加速了全球耐药菌的产生。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Narrator", "textEn": "A major driver is diagnostic uncertainty: standard lab cultures take two days, prompting busy clinicians to prescribe broad-spectrum antibiotics immediately just in case.", "textZh": "主要推手之一是诊断滞后：标准实验室培养耗时两天，促使忙碌的临床医生为防万一立刻开出广谱抗生素。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q5"},
+              {"id": "l3", "speaker": "Narrator", "textEn": "Biomedical startups are now rolling out portable microchip tests that distinguish viral from bacterial infections in under twenty minutes.", "textZh": "生物医学初创企业现正推出便携式微芯片检测仪，可在二十分钟内区分病毒与细菌感染。", "startMs": 25000, "endMs": 37000, "evidenceForQuestionId": "q6"},
+              {"id": "l4", "speaker": "Narrator", "textEn": "Equally vital, public health experts stress that new drug funding models must reward pharmaceutical labs for keeping reserve antibiotics effective rather than maximizing sales volume.", "textZh": "同样关键的是，公共卫生专家强调新药资助机制应奖励药企保持储备抗生素的有效性，而非追求销量最大化。", "startMs": 37000, "endMs": 49000, "evidenceForQuestionId": "q7"}
+            ],
+            "questions": [
+              {
+                "id": "q5", "number": 5,
+                "promptEn": "Why do clinicians frequently prescribe broad-spectrum antibiotics unnecessarily?",
+                "promptZh": "为什么临床医生常常不必要地开出广谱抗生素？",
+                "options": [
+                  {"letter": "A", "textEn": "Traditional lab cultures take too long to confirm the cause.", "textZh": "传统实验室培养耗时过长难以即时确诊。"},
+                  {"letter": "B", "textEn": "Antibiotics effectively cure common viral colds.", "textZh": "抗生素能有效治愈普通病毒性感冒。"},
+                  {"letter": "C", "textEn": "Hospitals face shortages of basic thermometers.", "textZh": "医院缺乏基础体温计。"},
+                  {"letter": "D", "textEn": "Insurance plans refuse to cover blood tests.", "textZh": "医保方案拒绝报销验血费用。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句指出 standard lab cultures take two days, prompting busy clinicians to prescribe... just in case，对应 A 项。",
+                "keyVocabulary": ["resistant", "diagnostic", "prescribe"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q6", "number": 6,
+                "promptEn": "How do the new portable microchip tests help curb overuse?",
+                "promptZh": "新型便携微芯片检测如何帮助遏制滥用？",
+                "options": [
+                  {"letter": "A", "textEn": "By telling viral and bacterial infections apart within twenty minutes.", "textZh": "在二十分钟内快速区分病毒与细菌感染。"},
+                  {"letter": "B", "textEn": "By manufacturing antibiotics directly inside clinics.", "textZh": "在诊所内直接生产抗生素。"},
+                  {"letter": "C", "textEn": "By sterilizing surgical instruments with sound waves.", "textZh": "用声波给手术器械消毒。"},
+                  {"letter": "D", "textEn": "By replacing routine childhood vaccines.", "textZh": "取代常规儿童疫苗接种。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句说明 distinguish viral from bacterial infections in under twenty minutes，对应 A 项。",
+                "keyVocabulary": ["distinguish", "portable", "bacterial"],
+                "evidenceLineId": "l3"
+              },
+              {
+                "id": "q7", "number": 7,
+                "promptEn": "What shift in pharmaceutical funding do public health experts urge?",
+                "promptZh": "公共卫生专家呼吁药企资助模式做出什么转变？",
+                "options": [
+                  {"letter": "A", "textEn": "Rewarding effectiveness and preservation rather than high sales volume.", "textZh": "奖励药物有效性与合理储备，而非追求高销量。"},
+                  {"letter": "B", "textEn": "Allowing pharmacies to sell antibiotics without prescriptions.", "textZh": "允许药店免处方销售抗生素。"},
+                  {"letter": "C", "textEn": "Halting all research into bacterial genetics.", "textZh": "停止所有细菌遗传学研究。"},
+                  {"letter": "D", "textEn": "Taxing portable diagnostic devices heavily.", "textZh": "对便携诊断设备征收重税。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句强调 reward pharmaceutical labs for keeping reserve antibiotics effective rather than maximizing sales volume，对应 A 项。",
+                "keyVocabulary": ["pharmaceutical", "maximize", "reserve"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_06_b2",
+            "trackNumber": 2,
+            "title": "Passage 2",
+            "topicTitle": "为何传统 GDP 之外需要民生福祉指标",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Narrator", "textEn": "Gross Domestic Product was invented in the 1930s as a wartime gauge of industrial output, never intended as a complete scorecard of national well-being.", "textZh": "国内生产总值发明于上世纪30年代，最初用于衡量工业产出，从未打算作为国家福祉的完整成绩单。", "startMs": 0, "endMs": 13000, "evidenceForQuestionId": "q8"},
+              {"id": "l2", "speaker": "Narrator", "textEn": "Ironically, heavy traffic jams burning extra gasoline and hospital bills from polluted air both push GDP upward while eroding quality of life.", "textZh": "讽刺的是，多烧汽油的严重堵车和空气污染引发的医疗账单都会推高GDP，却在侵蚀生活质量。", "startMs": 13000, "endMs": 25000, "evidenceForQuestionId": "q8"},
+              {"id": "l3", "speaker": "Narrator", "textEn": "Meanwhile, unpaid caregiving at home and clean public parks create immense social value yet register as zero in standard accounts.", "textZh": "与此同时，无偿家庭照护与洁净公共公园创造了巨大社会价值，在常规核算中却记为零。", "startMs": 25000, "endMs": 36000},
+              {"id": "l4", "speaker": "Narrator", "textEn": "Countries such as New Zealand now pair economic output with wellbeing dashboards tracking mental health, housing affordability, and river cleanliness.", "textZh": "新西兰等国现将经济产出与福祉仪表盘结合，追踪心理健康、住房可负担性与河流水质。", "startMs": 36000, "endMs": 47000, "evidenceForQuestionId": "q9"}
+            ],
+            "questions": [
+              {
+                "id": "q8", "number": 8,
+                "promptEn": "What paradox about GDP does the speaker highlight?",
+                "promptZh": "讲话者指出了关于 GDP 的什么悖论？",
+                "options": [
+                  {"letter": "A", "textEn": "Harmful events like traffic jams and pollution expenses can boost GDP.", "textZh": "堵车和污染医疗支出等负面事件反而会推高GDP。"},
+                  {"letter": "B", "textEn": "Industrial factories are excluded from GDP totals.", "textZh": "工业工厂被排除在GDP统计之外。"},
+                  {"letter": "C", "textEn": "GDP rises only when gasoline taxes drop.", "textZh": "只有在汽油税下降时GDP才会上升。"},
+                  {"letter": "D", "textEn": "GDP was designed primarily to measure happiness.", "textZh": "GDP最初就是为了衡量幸福感而设计的。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句用 ironically 引出堵车耗油和污染就医均会 push GDP upward while eroding quality of life，对应 A 项。",
+                "keyVocabulary": ["erode", "ironically", "indicator"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q9", "number": 9,
+                "promptEn": "How are governments like New Zealand broadening national progress metrics?",
+                "promptZh": "新西兰等国政府如何拓宽国家发展衡量指标？",
+                "options": [
+                  {"letter": "A", "textEn": "By adding wellbeing dashboards covering health, housing, and clean water.", "textZh": "引入覆盖健康、住房与清洁水源的福祉指标板。"},
+                  {"letter": "B", "textEn": "By abandoning all economic statistics permanently.", "textZh": "永久废弃所有经济统计数据。"},
+                  {"letter": "C", "textEn": "By counting only agricultural export tonnage.", "textZh": "仅统计农产品出口吨位。"},
+                  {"letter": "D", "textEn": "By surveying tourists at international airports.", "textZh": "仅在国际机场调查游客满意度。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句提到 pair economic output with wellbeing dashboards tracking mental health, housing affordability, and river cleanliness，对应 A 项。",
+                "keyVocabulary": ["affordability", "immense", "wellbeing"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sec_c",
+        "code": "Section C",
+        "titleZh": "讲座与讲话",
+        "kind": "LECTURE",
+        "instructionsEn": "Directions: In this section, you will hear three recordings of lectures or talks. At the end of each recording, you will hear two questions.",
+        "tracks": [
+          {
+            "id": "cet6_2024_06_c1",
+            "trackNumber": 1,
+            "title": "Recording 1",
+            "topicTitle": "冰芯气泡揭示数万年地球古气候史",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "High on the Antarctic plateau, snowfall never melts; instead, successive winter layers compress gradually into dense glacier ice over millennia.", "textZh": "在南极高原之上，积雪终年不化，历年冬雪历经数千年逐渐压实成致密冰川冰。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "As snow crystals fuse, they trap microscopic bubbles of ancient air—preserving intact time capsules of Earth's atmosphere from up to eight hundred thousand years ago.", "textZh": "当雪晶融合时，会封存微小的远古空气气泡，完好留存长达八十万年前的地球大气时间胶囊。", "startMs": 12000, "endMs": 25000, "evidenceForQuestionId": "q10"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "By slicing ice cores inside sub-zero cleanrooms and analyzing trapped gases, paleoclimatologists reconstruct past greenhouse concentrations alongside volcanic ash layers.", "textZh": "古气候学家在零下洁净室中切开冰芯分析封存气体，从而重建远古温室气体浓度与火山灰层。", "startMs": 25000, "endMs": 37000, "evidenceForQuestionId": "q11"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "These frozen archives prove beyond doubt that today's rate of carbon rise is unprecedented in human history.", "textZh": "这些冰封档案确凿证明，当今碳浓度攀升速率在人类历史上前所未有。", "startMs": 37000, "endMs": 47000, "evidenceForQuestionId": "q11"}
+            ],
+            "questions": [
+              {
+                "id": "q10", "number": 10,
+                "promptEn": "What makes Antarctic ice cores invaluable to climate scientists?",
+                "promptZh": "什么让南极冰芯对气候科学家弥足珍贵？",
+                "options": [
+                  {"letter": "A", "textEn": "They trap intact bubbles of ancient atmosphere spanning millennia.", "textZh": "它们封存了跨越数万年的完整远古大气气泡。"},
+                  {"letter": "B", "textEn": "They contain liquid freshwater rivers beneath ice.", "textZh": "冰层下含有液态淡水河流。"},
+                  {"letter": "C", "textEn": "They reveal fossilized tropical trees.", "textZh": "其中保存着热带树木化石。"},
+                  {"letter": "D", "textEn": "They predict exact daily rainfall next year.", "textZh": "能精准预测明年每日降雨量。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句说明 trap microscopic bubbles of ancient air—preserving intact time capsules，对应 A 项。",
+                "keyVocabulary": ["compress", "microscopic", "unprecedented"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q11", "number": 11,
+                "promptEn": "What conclusion do frozen ice-core archives clearly establish?",
+                "promptZh": "冰封档案明确证实了哪项结论？",
+                "options": [
+                  {"letter": "A", "textEn": "The current pace of carbon increase is unprecedented.", "textZh": "当前碳浓度上升速度史无前例。"},
+                  {"letter": "B", "textEn": "Volcanic eruptions never affected ancient temperatures.", "textZh": "火山喷发从未影响远古气温。"},
+                  {"letter": "C", "textEn": "Antarctic snow melts completely every century.", "textZh": "南极积雪每百年彻底融化一次。"},
+                  {"letter": "D", "textEn": "Greenhouse gases vanished during ice ages.", "textZh": "冰期时温室气体完全消失。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "末句指出 today's rate of carbon rise is unprecedented in human history，对应 A 项。",
+                "keyVocabulary": ["reconstruct", "concentration", "plateau"],
+                "evidenceLineId": "l4"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_06_c2",
+            "trackNumber": 2,
+            "title": "Recording 2",
+            "topicTitle": "为何“弱关系”在求职与创新中出奇重要",
+            "durationMs": 47000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "When job seekers search for a career breakthrough, they naturally turn first to their closest friends and family—what sociologists call strong ties.", "textZh": "求职者寻找职业突破时，自然会先找最亲密的朋友和家人——社会学家称之为“强关系”。", "startMs": 0, "endMs": 12000},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "Yet a landmark study of twenty million professional connections confirmed that casual acquaintances—weak ties—deliver far more novel job leads.", "textZh": "然而一项涵盖两千万职场人脉的里程碑研究证实，点头之交——即“弱关系”——带来的新工作线索要多得多。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q12"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "The reason is simple: close circles overlap heavily and circulate the same news, whereas distant acquaintances bridge completely different industries and information pools.", "textZh": "原因很简单：紧密圈子高度重叠，流通着相同消息，而远交则连接着截然不同的行业与信息池。", "startMs": 24000, "endMs": 36000, "evidenceForQuestionId": "q13"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "Maintaining light, genuine touchpoints—like sending a thoughtful note to a former workshop classmate—quietly widens opportunity horizons.", "textZh": "保持轻松真诚的联系——比如给昔日研讨班同学发条走心的问候——能悄然拓宽机遇视野。", "startMs": 36000, "endMs": 47000}
+            ],
+            "questions": [
+              {
+                "id": "q12", "number": 12,
+                "promptEn": "What did the large-scale professional network study confirm?",
+                "promptZh": "这项大规模职场人脉研究证实了什么？",
+                "options": [
+                  {"letter": "A", "textEn": "Casual acquaintances generate more fresh job opportunities than close friends.", "textZh": "泛泛之交比密友带来更多新工作机会。"},
+                  {"letter": "B", "textEn": "Family referrals account for ninety percent of tech hires.", "textZh": "亲属推荐占科技业招聘的九成。"},
+                  {"letter": "C", "textEn": "Online networking sites have replaced resumes.", "textZh": "线上社交网站已取代简历。"},
+                  {"letter": "D", "textEn": "Strong ties are unhelpful for emotional support.", "textZh": "强关系对情绪支持毫无帮助。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句明确说明 casual acquaintances—weak ties—deliver far more novel job leads，对应 A 项。",
+                "keyVocabulary": ["acquaintance", "overlap", "landmark"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q13", "number": 13,
+                "promptEn": "Why do weak ties provide fresher career information?",
+                "promptZh": "为什么弱关系能提供更新鲜的职场信息？",
+                "options": [
+                  {"letter": "A", "textEn": "They bridge distinct social circles and separate industries.", "textZh": "它们跨越不同社交圈层与行业信息池。"},
+                  {"letter": "B", "textEn": "They meet face-to-face every single weekend.", "textZh": "他们每个周末都会面对面聚会。"},
+                  {"letter": "C", "textEn": "They share identical office supervisors.", "textZh": "他们拥有完全相同的部门主管。"},
+                  {"letter": "D", "textEn": "They charge fees for confidential listings.", "textZh": "他们对机密岗位信息收费。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句解释 distant acquaintances bridge completely different industries and information pools，对应 A 项。",
+                "keyVocabulary": ["circulate", "horizon", "genuine"],
+                "evidenceLineId": "l3"
+              }
+            ]
+          },
+          {
+            "id": "cet6_2024_06_c3",
+            "trackNumber": 3,
+            "title": "Recording 3",
+            "topicTitle": "地热区域供暖如何让冰岛温室四季丰收",
+            "durationMs": 46000,
+            "transcript": [
+              {"id": "l1", "speaker": "Lecturer", "textEn": "Despite sitting just below the Arctic Circle with short, dim winters, Iceland grows a large share of its own tomatoes, cucumbers, and herbs year-round.", "textZh": "尽管地处北极圈边缘、冬季短暂阴暗，冰岛仍能全年自产大量番茄、黄瓜和香草。", "startMs": 0, "endMs": 12000, "evidenceForQuestionId": "q14"},
+              {"id": "l2", "speaker": "Lecturer", "textEn": "Farmers tap naturally heated volcanic groundwater to warm glass greenhouses while hydroelectric dams supply affordable LED grow lights.", "textZh": "农户引入地热火山热水为玻璃温室供暖，同时水电站提供廉价的LED补光电力。", "startMs": 12000, "endMs": 24000, "evidenceForQuestionId": "q14"},
+              {"id": "l3", "speaker": "Lecturer", "textEn": "Because indoor air is sealed and carefully monitored, growers rely on beneficial insects rather than chemical pesticides to protect crops.", "textZh": "由于室内空气密闭且受严密监测，种植户依靠益虫而非化学农药来保护作物。", "startMs": 24000, "endMs": 35000, "evidenceForQuestionId": "q15"},
+              {"id": "l4", "speaker": "Lecturer", "textEn": "By cutting long-distance winter food airfreight, geothermal farming boosts both local food security and rural tourism.", "textZh": "通过削减冬季长途食品空运，地热农业同时提升了本地粮食安全与乡村旅游业。", "startMs": 35000, "endMs": 46000}
+            ],
+            "questions": [
+              {
+                "id": "q14", "number": 14,
+                "promptEn": "What energy combination enables year-round greenhouse farming in Iceland?",
+                "promptZh": "哪种能源组合使冰岛得以全年开展温室种植？",
+                "options": [
+                  {"letter": "A", "textEn": "Volcanic geothermal heat paired with hydroelectric power.", "textZh": "火山地热供暖搭配水力发电补光。"},
+                  {"letter": "B", "textEn": "Imported coal boilers and diesel generators.", "textZh": "进口燃煤锅炉与柴油发电机。"},
+                  {"letter": "C", "textEn": "Tidal turbines and offshore oil rigs.", "textZh": "潮汐涡轮机与海上石油平台。"},
+                  {"letter": "D", "textEn": "Nuclear reactors built inside farms.", "textZh": "建在农场内的核反应堆。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第二句明确提到 naturally heated volcanic groundwater... while hydroelectric dams supply affordable LED grow lights，对应 A 项。",
+                "keyVocabulary": ["geothermal", "hydroelectric", "pesticide"],
+                "evidenceLineId": "l2"
+              },
+              {
+                "id": "q15", "number": 15,
+                "promptEn": "How do Icelandic greenhouse growers control crop pests?",
+                "promptZh": "冰岛温室种植户如何防治农作物病虫害？",
+                "options": [
+                  {"letter": "A", "textEn": "By using beneficial insects instead of chemical pesticides.", "textZh": "利用益虫取代化学农药。"},
+                  {"letter": "B", "textEn": "By freezing greenhouses once a month.", "textZh": "每月对温室冷冻一次。"},
+                  {"letter": "C", "textEn": "By spraying saltwater from the Arctic coast.", "textZh": "喷洒北极沿海海水。"},
+                  {"letter": "D", "textEn": "By replacing soil with synthetic plastic pellets.", "textZh": "用合成塑料颗粒取代土壤。"}
+                ],
+                "correctOption": "A",
+                "officialExplanationZh": "第三句指出 rely on beneficial insects rather than chemical pesticides，对应 A 项。",
+                "keyVocabulary": ["beneficial", "security", "volcanic"],
+                "evidenceLineId": "l3"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

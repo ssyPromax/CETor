@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <gradient
-        android:angle="270"
-        android:startColor="#1D315E"
-        android:endColor="#101B36"
-        android:type="linear" />
-</shape>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="0"
+                android:endX="54"
+                android:endY="108"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#1D315E" />
+                <item android:offset="1.0" android:color="#101B36" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#4293C5FD"
+        android:pathData="M54.00,24.10 C37.05,24.10 23.23,37.54 22.62,54.34 L22.62,54.34 C22.10,55.06 21.80,55.95 21.80,56.90 L21.80,70.10 C21.80,72.53 23.77,74.50 26.20,74.50 L28.60,74.50 C31.03,74.50 33.00,72.53 33.00,70.10 L33.00,56.90 C33.00,54.47 31.03,52.50 28.60,52.50 L27.97,52.50 C29.46,39.44 40.54,29.30 54.00,29.30 C67.46,29.30 78.54,39.44 80.03,52.50 L79.40,52.50 C76.97,52.50 75.00,54.47 75.00,56.90 L75.00,70.10 C75.00,72.53 76.97,74.50 79.40,74.50 L81.80,74.50 C84.23,74.50 86.20,72.53 86.20,70.10 L86.20,56.90 C86.20,55.95 85.90,55.06 85.38,54.34 L85.38,54.34 C84.77,37.54 70.95,24.10 54.00,24.10 Z" />
+</vector>

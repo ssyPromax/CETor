@@ -176,7 +176,7 @@ fun VocabScreen(
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(10.dp))
-                    Text("正在同步云端生词本…", style = MaterialTheme.typography.bodyMedium)
+                    Text("正在加载本地生词本…", style = MaterialTheme.typography.bodyMedium)
                 }
             }
         } else if (filtered.isEmpty()) {

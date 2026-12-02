@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Psychology
@@ -23,7 +22,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -37,10 +35,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,7 +46,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.credentials.CredentialManager
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -59,16 +54,13 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.R
 import com.example.audio.ListeningAudioPlayer
 import com.example.data.CetAiService
-import com.example.data.CetorFirestoreRepository
-import com.example.firebase.authStateFlow
-import com.example.firebase.signOut
+import com.example.data.CetorLocalRepository
+import com.example.data.local.CetorDatabase
+import com.example.model.ExamLevel
 import com.example.model.ExamPaper
 import com.example.ui.components.WordLookupBottomSheet
 import com.example.viewmodel.CetorViewModel
 import com.example.viewmodel.UiState
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.FirebaseFirestore
 
 private enum class CetorTab(val labelRes: Int) {
     LIBRARY(R.string.tab_library),
@@ -82,48 +74,21 @@ private data class ActivePracticeSession(
     val initialAudioMs: Long
 )
 
-@Composable
-fun CetorApp() {
-    val auth = Firebase.auth
-    val currentUser by auth.authStateFlow()
-        .collectAsStateWithLifecycle(initialValue = auth.currentUser)
-
-    val user = currentUser
-    if (user == null) {
-        AuthScreen(onAuthSuccess = { /* authStateFlow updates automatically */ })
-    } else {
-        key(user.uid) {
-            AuthenticatedCetorShell(
-                currentUserId = user.uid,
-                userDisplayName = user.displayName ?: user.email ?: "CETor 考生"
-            )
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AuthenticatedCetorShell(
-    currentUserId: String,
-    userDisplayName: String
-) {
+fun CetorApp() {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
 
     val viewModel: CetorViewModel = viewModel(
-        key = currentUserId,
         factory = viewModelFactory {
             initializer {
                 val app = checkNotNull(this[APPLICATION_KEY]) {
                     "APPLICATION_KEY missing from CreationExtras"
                 }
-                val databaseId = app.getString(R.string.firestore_database_id)
-                val db = FirebaseFirestore.getInstance(databaseId)
+                val dao = CetorDatabase.getInstance(app).cetorDao()
                 CetorViewModel(
-                    repository = CetorFirestoreRepository(db),
-                    aiService = CetAiService(),
-                    currentUserId = currentUserId
+                    repository = CetorLocalRepository(dao),
+                    aiService = CetAiService()
                 )
             }
         }
@@ -154,6 +119,7 @@ private fun AuthenticatedCetorShell(
     }
 
     var activeTab by remember { mutableStateOf(CetorTab.LIBRARY) }
+    var selectedExamLevel by remember { mutableStateOf<ExamLevel?>(null) }
     var activeSession by remember { mutableStateOf<ActivePracticeSession?>(null) }
 
     val progressMap = (progressState as? UiState.Success)?.data ?: emptyMap()
@@ -229,20 +195,6 @@ private fun AuthenticatedCetorShell(
                                 )
                             }
                         },
-                        actions = {
-                            IconButton(
-                                onClick = {
-                                    audioPlayer.pause()
-                                    signOut(credentialManager, scope)
-                                },
-                                modifier = Modifier.testTag("sign_out_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.Logout,
-                                    contentDescription = "${stringResource(R.string.cd_sign_out)} ($userDisplayName)"
-                                )
-                            }
-                        },
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor = MaterialTheme.colorScheme.background
                         )
@@ -255,7 +207,13 @@ private fun AuthenticatedCetorShell(
                     ) {
                         NavigationBarItem(
                             selected = activeTab == CetorTab.LIBRARY,
-                            onClick = { activeTab = CetorTab.LIBRARY },
+                            onClick = {
+                                if (activeTab == CetorTab.LIBRARY) {
+                                    selectedExamLevel = null
+                                } else {
+                                    activeTab = CetorTab.LIBRARY
+                                }
+                            },
                             icon = {
                                 Icon(
                                     imageVector = if (activeTab == CetorTab.LIBRARY) {
@@ -321,6 +279,8 @@ private fun AuthenticatedCetorShell(
                 ) {
                     when (activeTab) {
                         CetorTab.LIBRARY -> ExamLibraryScreen(
+                            selectedLevel = selectedExamLevel,
+                            onSelectLevel = { selectedExamLevel = it },
                             progressState = progressState,
                             unmasteredMistakeCount = unmasteredWrongCount,
                             vocabCount = vocabList.size,
@@ -381,7 +341,6 @@ private fun AuthenticatedCetorShell(
             }
         }
 
-        // Shared Instant Tap-to-Lookup Dictionary Bottom Sheet (available on every screen)
         WordLookupBottomSheet(
             state = wordLookupState,
             savedWordsLower = savedWordsLower,

@@ -1,11 +1,5 @@
 package com.example.model
 
-import androidx.annotation.Keep
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.DocumentId
-import com.google.firebase.firestore.IgnoreExtraProperties
-import com.google.firebase.firestore.ServerTimestamp
-
 enum class ExamLevel(val code: String, val labelZh: String, val badgeText: String) {
     CET4("CET4", "英语四级", "CET-4"),
     CET6("CET6", "英语六级", "CET-6");
@@ -87,13 +81,10 @@ data class ExamPaper(
         sections.firstOrNull { sec -> sec.questions.any { it.id == questionId } }
 }
 
-// --- FIRESTORE PERSISTED MODELS ---
+// --- LOCAL PERSISTED DOMAIN MODELS ---
 
-@Keep
-@IgnoreExtraProperties
 data class ExamProgress(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "",
     val examLevel: String = "CET4",
     val paperTitle: String = "",
     val answeredCount: Int = 0,
@@ -104,8 +95,8 @@ data class ExamProgress(
     val lastAudioPositionMs: Long = 0L,
     val answersMap: Map<String, String> = emptyMap(),
     val completed: Boolean = false,
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = 0L,
+    val updatedAtMillis: Long = 0L
 ) {
     val completionFraction: Float
         get() = if (totalQuestions <= 0) 0f else (answeredCount.toFloat() / totalQuestions.toFloat()).coerceIn(0f, 1f)
@@ -117,11 +108,8 @@ data class ExamProgress(
         get() = if (answeredCount <= 0) 0 else ((correctCount.toFloat() / answeredCount.toFloat()) * 100f).toInt()
 }
 
-@Keep
-@IgnoreExtraProperties
 data class WrongAnswerRecord(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "",
     val paperId: String = "",
     val paperTitle: String = "",
     val examLevel: String = "CET4",
@@ -136,15 +124,12 @@ data class WrongAnswerRecord(
     val aiListeningTip: String? = null,
     val mastered: Boolean = false,
     val attemptCount: Int = 1,
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = 0L,
+    val updatedAtMillis: Long = 0L
 )
 
-@Keep
-@IgnoreExtraProperties
 data class VocabEntry(
-    @DocumentId val id: String = "",
-    val userId: String = "",
+    val id: String = "",
     val word: String = "",
     val phonetic: String = "",
     val partOfSpeech: String = "",
@@ -154,8 +139,8 @@ data class VocabEntry(
     val sourcePaperTitle: String? = null,
     val mastered: Boolean = false,
     val lookupCount: Int = 1,
-    @ServerTimestamp val createdAt: Timestamp? = null,
-    @ServerTimestamp val updatedAt: Timestamp? = null
+    val createdAtMillis: Long = 0L,
+    val updatedAtMillis: Long = 0L
 )
 
 data class WordDefinition(

@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.CetAiService
 import com.example.data.CetDictionary
 import com.example.data.CetExamBank
-import com.example.data.CetorFirestoreRepository
+import com.example.data.CetorLocalRepository
 import com.example.model.AiOverallDiagnosis
 import com.example.model.ExamPaper
 import com.example.model.ExamProgress
@@ -15,8 +15,6 @@ import com.example.model.ListeningSection
 import com.example.model.VocabEntry
 import com.example.model.WordDefinition
 import com.example.model.WrongAnswerRecord
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -62,24 +60,19 @@ sealed interface OverallDiagnosisUiState {
 }
 
 class CetorViewModel(
-    private val repository: CetorFirestoreRepository,
-    private val aiService: CetAiService,
-    private val currentUserId: String
+    private val repository: CetorLocalRepository,
+    private val aiService: CetAiService
 ) : ViewModel() {
 
     val examProgressState: StateFlow<UiState<Map<String, ExamProgress>>> =
-        repository.observeExamProgress(currentUserId)
+        repository.observeExamProgress()
             .map<List<ExamProgress>, UiState<Map<String, ExamProgress>>> { list ->
                 UiState.Success(list.associateBy { it.id })
             }
             .catch { error ->
-                val firestoreError = generateSequence(error) { it.cause }
-                    .filterIsInstance<FirebaseFirestoreException>()
-                    .firstOrNull()
-                if (firestoreError == null && error is CancellationException) throw error
-                val rootError = firestoreError ?: error
-                Log.w(TAG, "Error observing exam progress", rootError)
-                emit(UiState.Error(rootError.message ?: "无法加载真题进度"))
+                if (error is CancellationException) throw error
+                Log.w(TAG, "Error observing local exam progress", error)
+                emit(UiState.Error(error.message ?: "无法读取本地真题进度"))
             }
             .stateIn(
                 scope = viewModelScope,
@@ -88,21 +81,14 @@ class CetorViewModel(
             )
 
     val wrongAnswersState: StateFlow<UiState<List<WrongAnswerRecord>>> =
-        repository.observeWrongAnswers(currentUserId)
+        repository.observeWrongAnswers()
             .map<List<WrongAnswerRecord>, UiState<List<WrongAnswerRecord>>> { list ->
-                val sorted = list.sortedByDescending {
-                    it.updatedAt ?: it.createdAt ?: Timestamp(0, 0)
-                }
-                UiState.Success(sorted)
+                UiState.Success(list)
             }
             .catch { error ->
-                val firestoreError = generateSequence(error) { it.cause }
-                    .filterIsInstance<FirebaseFirestoreException>()
-                    .firstOrNull()
-                if (firestoreError == null && error is CancellationException) throw error
-                val rootError = firestoreError ?: error
-                Log.w(TAG, "Error observing wrong answers", rootError)
-                emit(UiState.Error(rootError.message ?: "无法加载错题记录"))
+                if (error is CancellationException) throw error
+                Log.w(TAG, "Error observing local wrong answers", error)
+                emit(UiState.Error(error.message ?: "无法读取本地错题记录"))
             }
             .stateIn(
                 scope = viewModelScope,
@@ -111,21 +97,14 @@ class CetorViewModel(
             )
 
     val vocabBookState: StateFlow<UiState<List<VocabEntry>>> =
-        repository.observeVocabBook(currentUserId)
+        repository.observeVocabBook()
             .map<List<VocabEntry>, UiState<List<VocabEntry>>> { list ->
-                val sorted = list.sortedByDescending {
-                    it.updatedAt ?: it.createdAt ?: Timestamp(0, 0)
-                }
-                UiState.Success(sorted)
+                UiState.Success(list)
             }
             .catch { error ->
-                val firestoreError = generateSequence(error) { it.cause }
-                    .filterIsInstance<FirebaseFirestoreException>()
-                    .firstOrNull()
-                if (firestoreError == null && error is CancellationException) throw error
-                val rootError = firestoreError ?: error
-                Log.w(TAG, "Error observing vocab book", rootError)
-                emit(UiState.Error(rootError.message ?: "无法加载生词本"))
+                if (error is CancellationException) throw error
+                Log.w(TAG, "Error observing local vocab book", error)
+                emit(UiState.Error(error.message ?: "无法读取本地生词本"))
             }
             .stateIn(
                 scope = viewModelScope,
@@ -169,7 +148,7 @@ class CetorViewModel(
                 lastAudioPositionMs = audioPositionMs
             )
             if (saveRes.isFailure) {
-                _snackbarMessage.value = "进度保存失败，请检查网络连接"
+                _snackbarMessage.value = "本地进度保存失败"
             }
 
             if (selectedOption != question.correctOption) {
@@ -179,7 +158,7 @@ class CetorViewModel(
                     selectedOption = selectedOption
                 )
                 if (wrongRes.isFailure) {
-                    _snackbarMessage.value = "错题同步失败，请稍后重试"
+                    _snackbarMessage.value = "错题记录保存失败"
                 }
             }
         }
@@ -226,7 +205,6 @@ class CetorViewModel(
         viewModelScope.launch {
             _analyzingRecordIds.update { it + recordId }
             try {
-                // Ensure record exists before attaching AI analysis
                 repository.recordWrongAnswer(paper, question, selectedOption)
 
                 val aiResult = aiService.analyzeWrongAnswer(
@@ -239,7 +217,7 @@ class CetorViewModel(
                     onSuccess = { analysis ->
                         val persistRes = repository.saveWrongAnswerAiAnalysis(recordId, analysis)
                         if (persistRes.isFailure) {
-                            _snackbarMessage.value = "AI 分析完成，但写入云端失败"
+                            _snackbarMessage.value = "AI 分析完成，但本地保存失败"
                         }
                     },
                     onFailure = { err ->
@@ -326,8 +304,6 @@ class CetorViewModel(
         }
     }
 
-    // --- TAP-TO-LOOKUP DICTIONARY ---
-
     fun lookupWord(
         rawWord: String,
         contextSentence: String? = null,
@@ -347,7 +323,6 @@ class CetorViewModel(
             return
         }
 
-        // Fallback to Firebase AI Logic instant contextual dictionary
         viewModelScope.launch {
             _wordLookupState.value = WordLookupUiState.Loading(clean, contextSentence)
             val result = aiService.lookupWordInContext(clean, contextSentence)

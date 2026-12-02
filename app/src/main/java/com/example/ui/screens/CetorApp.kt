@@ -53,6 +53,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.R
 import com.example.audio.OfficialAudioPlayer
+import com.example.data.AppPreferences
 import com.example.data.CetAiService
 import com.example.data.CetDictionary
 import com.example.data.CetExamBank
@@ -96,10 +97,16 @@ fun CetorApp() {
                 val app = checkNotNull(this[APPLICATION_KEY]) {
                     "APPLICATION_KEY missing from CreationExtras"
                 }
+                val prefs = AppPreferences(app)
                 val dao = CetorDatabase.getInstance(app).cetorDao()
                 CetorViewModel(
                     repository = CetorLocalRepository(dao),
-                    aiService = CetAiService()
+                    aiService = CetAiService(
+                        apiKeyProvider = { prefs.getDeepSeekApiKey() },
+                        modelProvider = { prefs.getDeepSeekModel() }
+                    ),
+                    appPreferences = prefs,
+                    appContext = app.applicationContext
                 )
             }
         }
@@ -120,6 +127,16 @@ fun CetorApp() {
     val analyzingRecordIds by viewModel.analyzingRecordIds.collectAsStateWithLifecycle()
     val overallDiagnosisState by viewModel.overallDiagnosisState.collectAsStateWithLifecycle()
     val snackbarMessage by viewModel.snackbarMessage.collectAsStateWithLifecycle()
+    val deepSeekApiKey by viewModel.deepSeekApiKeyState.collectAsStateWithLifecycle()
+    val deepSeekModel by viewModel.deepSeekModelState.collectAsStateWithLifecycle()
+    val isTestingDeepSeek by viewModel.isTestingDeepSeekState.collectAsStateWithLifecycle()
+    val autoUpdateEnabled by viewModel.autoUpdateEnabledState.collectAsStateWithLifecycle()
+    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
+
+    // Automatically check GitHub Releases on launch and download updates in background if enabled
+    LaunchedEffect(Unit) {
+        viewModel.checkForGitHubUpdates(silent = true)
+    }
 
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(snackbarMessage) {
@@ -358,6 +375,24 @@ fun CetorApp() {
                                 audioSourcesMap = audioSourcesMap,
                                 unmasteredMistakeCount = unmasteredWrongCount,
                                 vocabCount = vocabList.size,
+                                deepSeekApiKey = deepSeekApiKey,
+                                deepSeekModel = deepSeekModel,
+                                isTestingDeepSeek = isTestingDeepSeek,
+                                onSaveDeepSeekConfig = { key, model ->
+                                    viewModel.saveDeepSeekConfig(key, model)
+                                },
+                                onClearDeepSeekKey = { viewModel.clearDeepSeekApiKey() },
+                                onTestDeepSeek = { key, model ->
+                                    viewModel.testDeepSeekConnection(key, model)
+                                },
+                                autoUpdateEnabled = autoUpdateEnabled,
+                                updateState = updateState,
+                                onToggleAutoUpdate = { viewModel.setAutoUpdateEnabled(it) },
+                                onCheckUpdate = { viewModel.checkForGitHubUpdates(silent = false) },
+                                onDownloadUpdate = { release ->
+                                    viewModel.downloadUpdateInBackground(release, silent = false)
+                                },
+                                onInstallUpdate = { viewModel.installReadyUpdate(context) },
                                 onOpenPaperDetail = { paper ->
                                     selectedPaper = paper
                                 },

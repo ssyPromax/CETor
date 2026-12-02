@@ -1,8 +1,10 @@
 package com.example.viewmodel
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.AppPreferences
 import com.example.data.CetAiService
 import com.example.data.CetDictionary
 import com.example.data.CetExamBank
@@ -18,7 +20,12 @@ import com.example.model.TrackAudioSource
 import com.example.model.VocabEntry
 import com.example.model.WordDefinition
 import com.example.model.WrongAnswerRecord
+import com.example.update.GitHubAutoUpdater
+import com.example.update.GitHubReleaseInfo
+import com.example.update.UpdateUiState
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import java.io.File
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -62,7 +69,9 @@ sealed interface OverallDiagnosisUiState {
 
 class CetorViewModel(
     private val repository: CetorLocalRepository,
-    private val aiService: CetAiService
+    private val aiService: CetAiService,
+    private val appPreferences: AppPreferences? = null,
+    private val appContext: Context? = null
 ) : ViewModel() {
 
     val examProgressState: StateFlow<UiState<Map<String, ExamProgress>>> =
@@ -142,6 +151,177 @@ class CetorViewModel(
 
     private val _snackbarMessage = MutableStateFlow<String?>(null)
     val snackbarMessage: StateFlow<String?> = _snackbarMessage.asStateFlow()
+
+    // --- DeepSeek API Configuration State ---
+
+    private val _deepSeekApiKey = MutableStateFlow(appPreferences?.getDeepSeekApiKey().orEmpty())
+    val deepSeekApiKeyState: StateFlow<String> = _deepSeekApiKey.asStateFlow()
+
+    private val _deepSeekModel = MutableStateFlow(
+        appPreferences?.getDeepSeekModel() ?: AppPreferences.DEFAULT_DEEPSEEK_MODEL
+    )
+    val deepSeekModelState: StateFlow<String> = _deepSeekModel.asStateFlow()
+
+    private val _isTestingDeepSeek = MutableStateFlow(false)
+    val isTestingDeepSeekState: StateFlow<Boolean> = _isTestingDeepSeek.asStateFlow()
+
+    // --- GitHub Auto-Update State ---
+
+    private val _autoUpdateEnabled = MutableStateFlow(appPreferences?.isAutoUpdateEnabled() ?: true)
+    val autoUpdateEnabledState: StateFlow<Boolean> = _autoUpdateEnabled.asStateFlow()
+
+    private val _updateState = MutableStateFlow<UpdateUiState>(UpdateUiState.Idle)
+    val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
+
+    private var updateJob: Job? = null
+
+    fun saveDeepSeekConfig(apiKey: String, model: String) {
+        val cleanKey = apiKey.trim()
+        val cleanModel = model.trim().ifBlank { AppPreferences.DEFAULT_DEEPSEEK_MODEL }
+        appPreferences?.setDeepSeekApiKey(cleanKey)
+        appPreferences?.setDeepSeekModel(cleanModel)
+        _deepSeekApiKey.value = cleanKey
+        _deepSeekModel.value = cleanModel
+        _snackbarMessage.value = if (cleanKey.isNotBlank()) {
+            "已保存 DeepSeek API Key，AI 错题剖析已开启"
+        } else {
+            "已清除 DeepSeek API Key"
+        }
+    }
+
+    fun clearDeepSeekApiKey() {
+        appPreferences?.setDeepSeekApiKey("")
+        _deepSeekApiKey.value = ""
+        _snackbarMessage.value = "已清除 DeepSeek API Key"
+    }
+
+    fun testDeepSeekConnection(apiKey: String, model: String) {
+        if (_isTestingDeepSeek.value) return
+        val cleanKey = apiKey.trim()
+        val cleanModel = model.trim().ifBlank { AppPreferences.DEFAULT_DEEPSEEK_MODEL }
+        if (cleanKey.isBlank()) {
+            _snackbarMessage.value = "请先输入 DeepSeek API Key"
+            return
+        }
+        viewModelScope.launch {
+            _isTestingDeepSeek.value = true
+            try {
+                val res = aiService.testConnection(cleanKey, cleanModel)
+                res.fold(
+                    onSuccess = { msg ->
+                        appPreferences?.setDeepSeekApiKey(cleanKey)
+                        appPreferences?.setDeepSeekModel(cleanModel)
+                        _deepSeekApiKey.value = cleanKey
+                        _deepSeekModel.value = cleanModel
+                        _snackbarMessage.value = "$msg（已自动保存）"
+                    },
+                    onFailure = { err ->
+                        _snackbarMessage.value = err.message ?: "DeepSeek 连接测试失败"
+                    }
+                )
+            } finally {
+                _isTestingDeepSeek.value = false
+            }
+        }
+    }
+
+    fun setAutoUpdateEnabled(enabled: Boolean) {
+        appPreferences?.setAutoUpdateEnabled(enabled)
+        _autoUpdateEnabled.value = enabled
+        if (enabled) {
+            val cur = _updateState.value
+            if (cur is UpdateUiState.UpdateAvailable) {
+                downloadUpdateInBackground(cur.release)
+            }
+        }
+    }
+
+    fun checkForGitHubUpdates(silent: Boolean = false) {
+        val current = _updateState.value
+        if (current is UpdateUiState.Checking || current is UpdateUiState.Downloading) return
+        if (silent && current is UpdateUiState.ReadyToInstall) return
+
+        updateJob?.cancel()
+        updateJob = viewModelScope.launch {
+            if (!silent) {
+                _updateState.value = UpdateUiState.Checking
+            }
+            val result = GitHubAutoUpdater.checkLatestRelease()
+            result.fold(
+                onSuccess = { release ->
+                    if (release == null) {
+                        _updateState.value = UpdateUiState.UpToDate(GitHubAutoUpdater.currentVersionName)
+                        if (!silent) {
+                            _snackbarMessage.value = "当前已是最新版本 v${GitHubAutoUpdater.currentVersionName}"
+                        }
+                    } else {
+                        _updateState.value = UpdateUiState.UpdateAvailable(release)
+                        if (_autoUpdateEnabled.value) {
+                            downloadUpdateInBackground(release, silent = silent)
+                        } else if (!silent) {
+                            _snackbarMessage.value = "发现新版本 ${release.tagName}，可点击下载更新"
+                        }
+                    }
+                },
+                onFailure = { err ->
+                    if (!silent) {
+                        _updateState.value = UpdateUiState.Error(err.message ?: "检查更新失败")
+                        _snackbarMessage.value = err.message ?: "检查更新失败"
+                    }
+                }
+            )
+        }
+    }
+
+    fun downloadUpdateInBackground(release: GitHubReleaseInfo, silent: Boolean = false) {
+        val ctx = appContext ?: return
+        if (_updateState.value is UpdateUiState.Downloading) return
+
+        updateJob?.cancel()
+        updateJob = viewModelScope.launch {
+            _updateState.value = UpdateUiState.Downloading(
+                release = release,
+                progressPercent = 0,
+                downloadedBytes = 0L,
+                totalBytes = release.apkSizeBytes
+            )
+            val dlRes = GitHubAutoUpdater.downloadApkInBackground(ctx, release) { downloaded, total, pct ->
+                _updateState.value = UpdateUiState.Downloading(
+                    release = release,
+                    progressPercent = pct,
+                    downloadedBytes = downloaded,
+                    totalBytes = total
+                )
+            }
+            dlRes.fold(
+                onSuccess = { apkFile ->
+                    _updateState.value = UpdateUiState.ReadyToInstall(release, apkFile.absolutePath)
+                    _snackbarMessage.value = "新版本 ${release.tagName} 已在后台下载完成，点击首页即可安装"
+                },
+                onFailure = { err ->
+                    _updateState.value = UpdateUiState.UpdateAvailable(release)
+                    if (!silent) {
+                        _snackbarMessage.value = err.message ?: "后台下载更新失败"
+                    }
+                }
+            )
+        }
+    }
+
+    fun installReadyUpdate(context: Context) {
+        val ready = _updateState.value as? UpdateUiState.ReadyToInstall ?: return
+        val res = GitHubAutoUpdater.launchApkInstaller(context, File(ready.apkFilePath))
+        res.fold(
+            onSuccess = { launchedInstaller ->
+                if (!launchedInstaller) {
+                    _snackbarMessage.value = "请先在系统设置中开启“允许安装未知应用”，返回后再点一次安装"
+                }
+            },
+            onFailure = { err ->
+                _snackbarMessage.value = err.message ?: "调起安装器失败"
+            }
+        )
+    }
 
     fun consumeSnackbar() {
         _snackbarMessage.value = null

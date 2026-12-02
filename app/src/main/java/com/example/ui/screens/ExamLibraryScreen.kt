@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,22 +27,34 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AudioFile
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +71,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -71,6 +87,9 @@ import com.example.ui.theme.CobaltAccent
 import com.example.ui.theme.EmeraldSuccess
 import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.OxfordIndigo
+import com.example.update.GitHubAutoUpdater
+import com.example.update.GitHubReleaseInfo
+import com.example.update.UpdateUiState
 import com.example.viewmodel.UiState
 
 @Composable
@@ -81,6 +100,18 @@ fun ExamLibraryScreen(
     audioSourcesMap: Map<String, TrackAudioSource>,
     unmasteredMistakeCount: Int,
     vocabCount: Int,
+    deepSeekApiKey: String,
+    deepSeekModel: String,
+    isTestingDeepSeek: Boolean,
+    onSaveDeepSeekConfig: (apiKey: String, model: String) -> Unit,
+    onClearDeepSeekKey: () -> Unit,
+    onTestDeepSeek: (apiKey: String, model: String) -> Unit,
+    autoUpdateEnabled: Boolean,
+    updateState: UpdateUiState,
+    onToggleAutoUpdate: (Boolean) -> Unit,
+    onCheckUpdate: () -> Unit,
+    onDownloadUpdate: (GitHubReleaseInfo) -> Unit,
+    onInstallUpdate: () -> Unit,
     onOpenPaperDetail: (ExamPaper) -> Unit,
     onResumeTrack: (paper: ExamPaper, track: AudioTrack, questionId: String?, audioPositionMs: Long) -> Unit
 ) {
@@ -102,6 +133,18 @@ fun ExamLibraryScreen(
             audioSourcesMap = audioSourcesMap,
             unmasteredMistakeCount = unmasteredMistakeCount,
             vocabCount = vocabCount,
+            deepSeekApiKey = deepSeekApiKey,
+            deepSeekModel = deepSeekModel,
+            isTestingDeepSeek = isTestingDeepSeek,
+            onSaveDeepSeekConfig = onSaveDeepSeekConfig,
+            onClearDeepSeekKey = onClearDeepSeekKey,
+            onTestDeepSeek = onTestDeepSeek,
+            autoUpdateEnabled = autoUpdateEnabled,
+            updateState = updateState,
+            onToggleAutoUpdate = onToggleAutoUpdate,
+            onCheckUpdate = onCheckUpdate,
+            onDownloadUpdate = onDownloadUpdate,
+            onInstallUpdate = onInstallUpdate,
             onEnterLevel = { onSelectLevel(it) },
             onOpenPaperDetail = onOpenPaperDetail,
             onResumeTrack = onResumeTrack
@@ -116,6 +159,18 @@ private fun ExamHubView(
     audioSourcesMap: Map<String, TrackAudioSource>,
     unmasteredMistakeCount: Int,
     vocabCount: Int,
+    deepSeekApiKey: String,
+    deepSeekModel: String,
+    isTestingDeepSeek: Boolean,
+    onSaveDeepSeekConfig: (apiKey: String, model: String) -> Unit,
+    onClearDeepSeekKey: () -> Unit,
+    onTestDeepSeek: (apiKey: String, model: String) -> Unit,
+    autoUpdateEnabled: Boolean,
+    updateState: UpdateUiState,
+    onToggleAutoUpdate: (Boolean) -> Unit,
+    onCheckUpdate: () -> Unit,
+    onDownloadUpdate: (GitHubReleaseInfo) -> Unit,
+    onInstallUpdate: () -> Unit,
     onEnterLevel: (ExamLevel) -> Unit,
     onOpenPaperDetail: (ExamPaper) -> Unit,
     onResumeTrack: (paper: ExamPaper, track: AudioTrack, questionId: String?, audioPositionMs: Long) -> Unit
@@ -161,11 +216,29 @@ private fun ExamHubView(
         cet6Papers.count { progressMap[it.id]?.completed == true }
     }
 
+    val showUpdateAtTop = updateState is UpdateUiState.Downloading ||
+        updateState is UpdateUiState.ReadyToInstall ||
+        updateState is UpdateUiState.UpdateAvailable
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // 0. Prominent GitHub Update Banner when an update is available, downloading, or ready to install
+        if (showUpdateAtTop) {
+            item(key = "github_update_banner_top") {
+                GitHubUpdateCard(
+                    autoUpdateEnabled = autoUpdateEnabled,
+                    updateState = updateState,
+                    onToggleAutoUpdate = onToggleAutoUpdate,
+                    onCheckUpdate = onCheckUpdate,
+                    onDownloadUpdate = onDownloadUpdate,
+                    onInstallUpdate = onInstallUpdate
+                )
+            }
+        }
+
         // 1. Resume Last Practiced Card (only when user has progress)
         if (latestProgress != null && latestPaper != null) {
             item(key = "resume_card") {
@@ -275,6 +348,18 @@ private fun ExamHubView(
             }
         }
 
+        // 3.5 DeepSeek API Configuration Card (home screen direct input to enable AI analysis)
+        item(key = "deepseek_api_card") {
+            DeepSeekApiConfigCard(
+                savedApiKey = deepSeekApiKey,
+                savedModel = deepSeekModel,
+                isTesting = isTestingDeepSeek,
+                onSave = onSaveDeepSeekConfig,
+                onClear = onClearDeepSeekKey,
+                onTest = onTestDeepSeek
+            )
+        }
+
         if (progressState is UiState.Error) {
             item(key = "progress_error") {
                 Surface(
@@ -308,6 +393,20 @@ private fun ExamHubView(
                     progress = progress,
                     importedAudioCount = importedCount,
                     onClick = { onOpenPaperDetail(paper) }
+                )
+            }
+        }
+
+        // 5. GitHub Auto-Update Status & Controls (when not already promoted to top)
+        if (!showUpdateAtTop) {
+            item(key = "github_update_card_bottom") {
+                GitHubUpdateCard(
+                    autoUpdateEnabled = autoUpdateEnabled,
+                    updateState = updateState,
+                    onToggleAutoUpdate = onToggleAutoUpdate,
+                    onCheckUpdate = onCheckUpdate,
+                    onDownloadUpdate = onDownloadUpdate,
+                    onInstallUpdate = onInstallUpdate
                 )
             }
         }
@@ -950,6 +1049,452 @@ private fun ExamPaperCard(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeepSeekApiConfigCard(
+    savedApiKey: String,
+    savedModel: String,
+    isTesting: Boolean,
+    onSave: (apiKey: String, model: String) -> Unit,
+    onClear: () -> Unit,
+    onTest: (apiKey: String, model: String) -> Unit
+) {
+    val isConfigured = savedApiKey.isNotBlank()
+    var expanded by rememberSaveable(isConfigured) { mutableStateOf(!isConfigured) }
+    var keyInput by remember(savedApiKey) { mutableStateOf(savedApiKey) }
+    var selectedModel by remember(savedModel) { mutableStateOf(savedModel) }
+    var showKeyPlain by remember { mutableStateOf(false) }
+
+    val maskedKey = remember(savedApiKey) {
+        when {
+            savedApiKey.length <= 8 -> "••••••••"
+            else -> "${savedApiKey.take(5)}••••${savedApiKey.takeLast(4)}"
+        }
+    }
+
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (isConfigured) EmeraldSuccess.copy(alpha = 0.45f) else AmberGold.copy(alpha = 0.45f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("deepseek_api_config_card")
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = !expanded },
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Surface(
+                        color = if (isConfigured) EmeraldSuccess.copy(alpha = 0.14f) else AmberGold.copy(alpha = 0.16f),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = null,
+                            tint = if (isConfigured) EmeraldSuccess else AmberGold,
+                            modifier = Modifier
+                                .padding(7.dp)
+                                .size(18.dp)
+                        )
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Column {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "DeepSeek AI 剖析",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Surface(
+                                color = if (isConfigured) EmeraldSuccess.copy(alpha = 0.14f) else AmberGold.copy(alpha = 0.16f),
+                                shape = RoundedCornerShape(6.dp)
+                            ) {
+                                Text(
+                                    text = if (isConfigured) "已开启" else "未配置",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = if (isConfigured) EmeraldSuccess else AmberGold,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+                        Text(
+                            text = if (isConfigured) {
+                                "$maskedKey · $savedModel"
+                            } else {
+                                "输入 DeepSeek API Key 开启错题深度剖析与综合诊断"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                TextButton(
+                    onClick = { expanded = !expanded },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = if (expanded) "收起" else if (isConfigured) "修改" else "配置",
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
+            }
+
+            AnimatedVisibility(visible = expanded) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.padding(top = 12.dp)
+                ) {
+                    OutlinedTextField(
+                        value = keyInput,
+                        onValueChange = { keyInput = it },
+                        label = { Text("DeepSeek API Key") },
+                        placeholder = { Text("sk-...") },
+                        singleLine = true,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Key,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        },
+                        trailingIcon = {
+                            IconButton(onClick = { showKeyPlain = !showKeyPlain }) {
+                                Icon(
+                                    imageVector = if (showKeyPlain) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                    contentDescription = if (showKeyPlain) "隐藏 Key" else "显示 Key",
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        },
+                        visualTransformation = if (showKeyPlain) {
+                            VisualTransformation.None
+                        } else {
+                            PasswordVisualTransformation()
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("deepseek_api_key_input")
+                    )
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "模型：",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FilterChip(
+                            selected = selectedModel == "deepseek-chat",
+                            onClick = { selectedModel = "deepseek-chat" },
+                            label = { Text("deepseek-chat", style = MaterialTheme.typography.labelSmall) }
+                        )
+                        FilterChip(
+                            selected = selectedModel == "deepseek-reasoner",
+                            onClick = { selectedModel = "deepseek-reasoner" },
+                            label = { Text("deepseek-reasoner", style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Button(
+                            onClick = {
+                                onSave(keyInput, selectedModel)
+                                if (keyInput.trim().isNotBlank()) expanded = false
+                            },
+                            enabled = keyInput.trim().isNotBlank() && !isTesting,
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = OxfordIndigo,
+                                contentColor = Color.White
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(42.dp)
+                                .testTag("save_deepseek_key_button")
+                        ) {
+                            Text("保存并开启", style = MaterialTheme.typography.labelLarge)
+                        }
+
+                        OutlinedButton(
+                            onClick = { onTest(keyInput, selectedModel) },
+                            enabled = keyInput.trim().isNotBlank() && !isTesting,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .height(42.dp)
+                                .testTag("test_deepseek_key_button")
+                        ) {
+                            if (isTesting) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(15.dp),
+                                    strokeWidth = 2.dp
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text("测试中", style = MaterialTheme.typography.labelMedium)
+                            } else {
+                                Text("测试连接", style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
+
+                        if (isConfigured) {
+                            TextButton(
+                                onClick = {
+                                    keyInput = ""
+                                    onClear()
+                                },
+                                contentPadding = PaddingValues(horizontal = 6.dp)
+                            ) {
+                                Text(
+                                    text = "清除",
+                                    color = MaterialTheme.colorScheme.error,
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                            }
+                        }
+                    }
+
+                    Text(
+                        text = "API Key 仅保存在本机，直连 api.deepseek.com，离线点词查词无需 API。",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GitHubUpdateCard(
+    autoUpdateEnabled: Boolean,
+    updateState: UpdateUiState,
+    onToggleAutoUpdate: (Boolean) -> Unit,
+    onCheckUpdate: () -> Unit,
+    onDownloadUpdate: (GitHubReleaseInfo) -> Unit,
+    onInstallUpdate: () -> Unit
+) {
+    val isHighlighted = updateState is UpdateUiState.ReadyToInstall ||
+        updateState is UpdateUiState.Downloading ||
+        updateState is UpdateUiState.UpdateAvailable
+
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (updateState is UpdateUiState.ReadyToInstall) {
+                EmeraldSuccess.copy(alpha = 0.10f)
+            } else {
+                MaterialTheme.colorScheme.surface
+            }
+        ),
+        border = if (isHighlighted) {
+            BorderStroke(
+                1.2.dp,
+                if (updateState is UpdateUiState.ReadyToInstall) EmeraldSuccess else CobaltAccent
+            )
+        } else {
+            null
+        },
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("github_update_card")
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(14.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Surface(
+                        color = if (updateState is UpdateUiState.ReadyToInstall) {
+                            EmeraldSuccess.copy(alpha = 0.18f)
+                        } else {
+                            CobaltAccent.copy(alpha = 0.14f)
+                        },
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SystemUpdate,
+                            contentDescription = null,
+                            tint = if (updateState is UpdateUiState.ReadyToInstall) EmeraldSuccess else CobaltAccent,
+                            modifier = Modifier
+                                .padding(7.dp)
+                                .size(18.dp)
+                        )
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Column {
+                        Text(
+                            text = when (updateState) {
+                                is UpdateUiState.ReadyToInstall -> "新版本 ${updateState.release.tagName} 已下载完成"
+                                is UpdateUiState.Downloading -> "正在后台下载 ${updateState.release.tagName}"
+                                is UpdateUiState.UpdateAvailable -> "发现 GitHub 新版本 ${updateState.release.tagName}"
+                                is UpdateUiState.Checking -> "正在检测 GitHub 更新…"
+                                is UpdateUiState.UpToDate -> "GitHub 自动更新 · 已是最新"
+                                is UpdateUiState.Error -> "GitHub 更新检测失败"
+                                UpdateUiState.Idle -> "GitHub 自动更新"
+                            },
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = when (updateState) {
+                                is UpdateUiState.ReadyToInstall -> "点击下方按钮即可安装更新（当前 v${GitHubAutoUpdater.currentVersionName}）"
+                                is UpdateUiState.Downloading -> {
+                                    val dlMb = updateState.downloadedBytes / (1024f * 1024f)
+                                    val totalMb = updateState.totalBytes / (1024f * 1024f)
+                                    if (totalMb > 0f) {
+                                        "后台静默下载中 · ${updateState.progressPercent}% (%.1f / %.1f MB)".format(dlMb, totalMb)
+                                    } else {
+                                        "后台静默下载中 · ${updateState.progressPercent}%"
+                                    }
+                                }
+                                is UpdateUiState.UpdateAvailable -> updateState.release.title
+                                is UpdateUiState.Error -> updateState.message
+                                else -> "当前版本 v${GitHubAutoUpdater.currentVersionName} · 来源 ssyPromax/CETor"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                if (updateState !is UpdateUiState.Downloading && updateState !is UpdateUiState.ReadyToInstall) {
+                    IconButton(
+                        onClick = onCheckUpdate,
+                        enabled = updateState !is UpdateUiState.Checking,
+                        modifier = Modifier.testTag("check_github_update_button")
+                    ) {
+                        if (updateState is UpdateUiState.Checking) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = "检查更新",
+                                tint = CobaltAccent
+                            )
+                        }
+                    }
+                }
+            }
+
+            when (updateState) {
+                is UpdateUiState.Downloading -> {
+                    LinearProgressIndicator(
+                        progress = { (updateState.progressPercent / 100f).coerceIn(0f, 1f) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(999.dp)),
+                        color = CobaltAccent,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
+                }
+
+                is UpdateUiState.UpdateAvailable -> {
+                    Button(
+                        onClick = { onDownloadUpdate(updateState.release) },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = CobaltAccent),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(42.dp)
+                            .testTag("download_github_update_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Download,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text("后台下载 ${updateState.release.tagName}")
+                    }
+                }
+
+                is UpdateUiState.ReadyToInstall -> {
+                    Button(
+                        onClick = onInstallUpdate,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = EmeraldSuccess,
+                            contentColor = Color.White
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(44.dp)
+                            .testTag("install_github_update_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SystemUpdate,
+                            contentDescription = null,
+                            modifier = Modifier.size(17.dp)
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = "立即安装 ${updateState.release.tagName}",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                    }
+                }
+
+                else -> Unit
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "发现新版本时后台自动下载更新",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Switch(
+                    checked = autoUpdateEnabled,
+                    onCheckedChange = onToggleAutoUpdate,
+                    modifier = Modifier.testTag("auto_update_switch")
+                )
             }
         }
     }

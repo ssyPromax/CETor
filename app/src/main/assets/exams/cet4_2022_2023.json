@@ -27,7 +27,7 @@
             "trackNumber": 1,
             "title": "News Report 1",
             "topicTitle": "回收咖啡渣强化环保混凝土",
-            "durationMs": 31656,
+            "durationMs": 52784,
             "transcript": [
               {
                 "id": "l1",
@@ -100,7 +100,9 @@
                   "porous",
                   "landfill"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 36380,
+                "audioEndMs": 45728
               },
               {
                 "id": "q2",
@@ -136,16 +138,19 @@
                   "organic",
                   "pave"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 45728,
+                "audioEndMs": 52784
               }
-            ]
+            ],
+            "questionsStartMs": 32306
           },
           {
             "id": "cet4_2023_12_a2",
             "trackNumber": 2,
             "title": "News Report 2",
             "topicTitle": "气象站借助商用客机提升预报精度",
-            "durationMs": 30166,
+            "durationMs": 51509,
             "transcript": [
               {
                 "id": "l1",
@@ -219,7 +224,9 @@
                   "atmospheric",
                   "transmit"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35156,
+                "audioEndMs": 44903
               },
               {
                 "id": "q4",
@@ -255,16 +262,19 @@
                   "forecaster",
                   "snapshot"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 44903,
+                "audioEndMs": 51509
               }
-            ]
+            ],
+            "questionsStartMs": 30816
           },
           {
             "id": "cet4_2023_12_a3",
             "trackNumber": 3,
             "title": "News Report 3",
             "topicTitle": "社区银发手工技能夜校走红",
-            "durationMs": 30774,
+            "durationMs": 50851,
             "transcript": [
               {
                 "id": "l1",
@@ -338,7 +348,9 @@
                   "unwind",
                   "expertise"
                 ],
-                "evidenceLineId": "l1"
+                "evidenceLineId": "l1",
+                "audioStartMs": 35695,
+                "audioEndMs": 44086
               },
               {
                 "id": "q6",
@@ -374,9 +386,12 @@
                   "spreadsheet",
                   "energize"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 44086,
+                "audioEndMs": 50851
               }
-            ]
+            ],
+            "questionsStartMs": 31424
           }
         ]
       },
@@ -392,7 +407,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "体验校园正念减压休息室",
-            "durationMs": 25111,
+            "durationMs": 44735,
             "transcript": [
               {
                 "id": "l1",
@@ -464,7 +479,9 @@
                   "consecutive",
                   "recharge"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 30016,
+                "audioEndMs": 38068
               },
               {
                 "id": "q8",
@@ -500,16 +517,19 @@
                   "optional",
                   "breathing"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 38068,
+                "audioEndMs": 44735
               }
-            ]
+            ],
+            "questionsStartMs": 25761
           },
           {
             "id": "cet4_2023_12_b2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "准备科技竞赛路演答辩",
-            "durationMs": 26773,
+            "durationMs": 46740,
             "transcript": [
               {
                 "id": "l1",
@@ -581,7 +601,9 @@
                   "pitch",
                   "breakdown"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 31670,
+                "audioEndMs": 39981
               },
               {
                 "id": "q10",
@@ -617,9 +639,12 @@
                   "backup",
                   "segment"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 39981,
+                "audioEndMs": 46740
               }
-            ]
+            ],
+            "questionsStartMs": 27423
           }
         ]
       },
@@ -635,7 +660,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "背景白噪音如何影响学习专注力",
-            "durationMs": 33283,
+            "durationMs": 61904,
             "transcript": [
               {
                 "id": "l1",
@@ -708,7 +733,9 @@
                   "moderate",
                   "stimulation"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 38207,
+                "audioEndMs": 47258
               },
               {
                 "id": "q12",
@@ -744,7 +771,9 @@
                   "interfere",
                   "lyrics"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 47258,
+                "audioEndMs": 55609
               },
               {
                 "id": "q13",
@@ -780,16 +809,19 @@
                   "outperform",
                   "steady"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 55609,
+                "audioEndMs": 61904
               }
-            ]
+            ],
+            "questionsStartMs": 33933
           },
           {
             "id": "cet4_2023_12_c2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "为什么“早起鸟”和“夜猫子”作息天生不同",
-            "durationMs": 32802,
+            "durationMs": 54406,
             "transcript": [
               {
                 "id": "l1",
@@ -862,7 +894,9 @@
                   "genetic",
                   "drift"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 37789,
+                "audioEndMs": 47511
               },
               {
                 "id": "q15",
@@ -898,9 +932,12 @@
                   "specialist",
                   "gradually"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 47511,
+                "audioEndMs": 54406
               }
-            ]
+            ],
+            "questionsStartMs": 33452
           }
         ]
       }
@@ -934,7 +971,7 @@
             "trackNumber": 1,
             "title": "News Report 1",
             "topicTitle": "商务区试点可循环押金外卖餐盒",
-            "durationMs": 31880,
+            "durationMs": 50604,
             "transcript": [
               {
                 "id": "l1",
@@ -1007,7 +1044,9 @@
                   "deposit",
                   "container"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 36604,
+                "audioEndMs": 45328
               },
               {
                 "id": "q2",
@@ -1043,16 +1082,19 @@
                   "centralize",
                   "estimate"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 45328,
+                "audioEndMs": 50604
               }
-            ]
+            ],
+            "questionsStartMs": 32530
           },
           {
             "id": "cet4_2023_06_a2",
             "trackNumber": 2,
             "title": "News Report 2",
             "topicTitle": "老旧公交站棚变身微型蜜蜂花园",
-            "durationMs": 29907,
+            "durationMs": 49968,
             "transcript": [
               {
                 "id": "l1",
@@ -1125,7 +1167,9 @@
                   "filter",
                   "rebound"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 34897,
+                "audioEndMs": 43461
               },
               {
                 "id": "q4",
@@ -1161,16 +1205,19 @@
                   "species",
                   "grant"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 43461,
+                "audioEndMs": 49968
               }
-            ]
+            ],
+            "questionsStartMs": 30557
           },
           {
             "id": "cet4_2023_06_a3",
             "trackNumber": 3,
             "title": "News Report 3",
             "topicTitle": "AI 字幕眼镜辅助听障人士日常交流",
-            "durationMs": 31110,
+            "durationMs": 51551,
             "transcript": [
               {
                 "id": "l1",
@@ -1243,7 +1290,9 @@
                   "isolate",
                   "directional"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 36031,
+                "audioEndMs": 44897
               },
               {
                 "id": "q6",
@@ -1279,9 +1328,12 @@
                   "contact",
                   "offline"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 44897,
+                "audioEndMs": 51551
               }
-            ]
+            ],
+            "questionsStartMs": 31760
           }
         ]
       },
@@ -1297,7 +1349,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "参加国际交换生迎新伙伴计划",
-            "durationMs": 30133,
+            "durationMs": 50879,
             "transcript": [
               {
                 "id": "l1",
@@ -1369,7 +1421,9 @@
                   "newcomer",
                   "confusion"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35038,
+                "audioEndMs": 43794
               },
               {
                 "id": "q8",
@@ -1405,16 +1459,19 @@
                   "exchange",
                   "buddy"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 43794,
+                "audioEndMs": 50879
               }
-            ]
+            ],
+            "questionsStartMs": 30783
           },
           {
             "id": "cet4_2023_06_b2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "选择在线课程与面对面研讨班",
-            "durationMs": 28823,
+            "durationMs": 49291,
             "transcript": [
               {
                 "id": "l1",
@@ -1486,7 +1543,9 @@
                   "self-paced",
                   "midterm"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 33720,
+                "audioEndMs": 41966
               },
               {
                 "id": "q10",
@@ -1522,9 +1581,12 @@
                   "tricky",
                   "debate"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 41966,
+                "audioEndMs": 49291
               }
-            ]
+            ],
+            "questionsStartMs": 29473
           }
         ]
       },
@@ -1540,7 +1602,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "主动回忆为何胜过反复划线重读",
-            "durationMs": 30915,
+            "durationMs": 59509,
             "transcript": [
               {
                 "id": "l1",
@@ -1613,7 +1675,9 @@
                   "retention",
                   "cognitive"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35839,
+                "audioEndMs": 45072
               },
               {
                 "id": "q12",
@@ -1649,7 +1713,9 @@
                   "retrieve",
                   "reinforce"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 45072,
+                "audioEndMs": 52709
               },
               {
                 "id": "q13",
@@ -1685,16 +1751,19 @@
                   "effort",
                   "mastery"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 52709,
+                "audioEndMs": 59509
               }
-            ]
+            ],
+            "questionsStartMs": 31565
           },
           {
             "id": "cet4_2023_06_c2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "社区维修咖啡馆对抗“用完即弃”文化",
-            "durationMs": 32247,
+            "durationMs": 53002,
             "transcript": [
               {
                 "id": "l1",
@@ -1767,7 +1836,9 @@
                   "circuit",
                   "foster"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 37234,
+                "audioEndMs": 45534
               },
               {
                 "id": "q15",
@@ -1803,9 +1874,12 @@
                   "household",
                   "electronics"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 45534,
+                "audioEndMs": 53002
               }
-            ]
+            ],
+            "questionsStartMs": 32897
           }
         ]
       }
@@ -1839,7 +1913,7 @@
             "trackNumber": 1,
             "title": "News Report 1",
             "topicTitle": "太阳帆推进小型深空探测器",
-            "durationMs": 29911,
+            "durationMs": 49591,
             "transcript": [
               {
                 "id": "l1",
@@ -1912,7 +1986,9 @@
                   "orbit",
                   "accelerate"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 34635,
+                "audioEndMs": 42927
               },
               {
                 "id": "q2",
@@ -1948,16 +2024,19 @@
                   "cruise",
                   "probe"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 42927,
+                "audioEndMs": 49591
               }
-            ]
+            ],
+            "questionsStartMs": 30561
           },
           {
             "id": "cet4_2022_12_a2",
             "trackNumber": 2,
             "title": "News Report 2",
             "topicTitle": "老书店推出“盲盒选书”重聚读者",
-            "durationMs": 28738,
+            "durationMs": 48103,
             "transcript": [
               {
                 "id": "l1",
@@ -2030,7 +2109,9 @@
                   "clue",
                   "bestseller"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 33728,
+                "audioEndMs": 41938
               },
               {
                 "id": "q4",
@@ -2066,16 +2147,19 @@
                   "debut",
                   "fiction"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 41938,
+                "audioEndMs": 48103
               }
-            ]
+            ],
+            "questionsStartMs": 29388
           },
           {
             "id": "cet4_2022_12_a3",
             "trackNumber": 3,
             "title": "News Report 3",
             "topicTitle": "社区共享冷柜助力减少商户余粮浪费",
-            "durationMs": 28179,
+            "durationMs": 47811,
             "transcript": [
               {
                 "id": "l1",
@@ -2148,7 +2232,9 @@
                   "edible",
                   "inspect"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 33100,
+                "audioEndMs": 41289
               },
               {
                 "id": "q6",
@@ -2184,9 +2270,12 @@
                   "rescue",
                   "produce"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 41289,
+                "audioEndMs": 47811
               }
-            ]
+            ],
+            "questionsStartMs": 28829
           }
         ]
       },
@@ -2202,7 +2291,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "校园学期制二手单车租借",
-            "durationMs": 23622,
+            "durationMs": 42598,
             "transcript": [
               {
                 "id": "l1",
@@ -2274,7 +2363,9 @@
                   "rental",
                   "workshop"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 28527,
+                "audioEndMs": 36794
               },
               {
                 "id": "q8",
@@ -2310,16 +2401,19 @@
                   "repair",
                   "graduate"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 36794,
+                "audioEndMs": 42598
               }
-            ]
+            ],
+            "questionsStartMs": 24272
           },
           {
             "id": "cet4_2022_12_b2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "策划博物馆志愿双语讲解员培训",
-            "durationMs": 26238,
+            "durationMs": 45708,
             "transcript": [
               {
                 "id": "l1",
@@ -2391,7 +2485,9 @@
                   "artifact",
                   "shadow"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 31135,
+                "audioEndMs": 39273
               },
               {
                 "id": "q10",
@@ -2427,9 +2523,12 @@
                   "bronze",
                   "workshop"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 39273,
+                "audioEndMs": 45708
               }
-            ]
+            ],
+            "questionsStartMs": 26888
           }
         ]
       },
@@ -2445,7 +2544,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "“森林浴”对都市人身心压力的实证研究",
-            "durationMs": 35119,
+            "durationMs": 61956,
             "transcript": [
               {
                 "id": "l1",
@@ -2519,7 +2618,9 @@
                   "hormone",
                   "soothing"
                 ],
-                "evidenceLineId": "l1"
+                "evidenceLineId": "l1",
+                "audioStartMs": 40043,
+                "audioEndMs": 47172
               },
               {
                 "id": "q12",
@@ -2555,7 +2656,9 @@
                   "aromatic",
                   "trial"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 47172,
+                "audioEndMs": 55541
               },
               {
                 "id": "q13",
@@ -2591,16 +2694,19 @@
                   "urban",
                   "landscape"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 55541,
+                "audioEndMs": 61956
               }
-            ]
+            ],
+            "questionsStartMs": 35769
           },
           {
             "id": "cet4_2022_12_c2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "为何我们总爱高估自己的多任务处理能力",
-            "durationMs": 32486,
+            "durationMs": 52606,
             "transcript": [
               {
                 "id": "l1",
@@ -2674,7 +2780,9 @@
                   "myth",
                   "residue"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 37473,
+                "audioEndMs": 46076
               },
               {
                 "id": "q15",
@@ -2710,9 +2818,12 @@
                   "productive",
                   "focus"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 46076,
+                "audioEndMs": 52606
               }
-            ]
+            ],
+            "questionsStartMs": 33136
           }
         ]
       }
@@ -2746,7 +2857,7 @@
             "trackNumber": 1,
             "title": "News Report 1",
             "topicTitle": "细密捕雾网为干旱山村收集饮用水",
-            "durationMs": 30871,
+            "durationMs": 50140,
             "transcript": [
               {
                 "id": "l1",
@@ -2820,7 +2931,9 @@
                   "droplet",
                   "vertical"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35595,
+                "audioEndMs": 43571
               },
               {
                 "id": "q2",
@@ -2856,16 +2969,19 @@
                   "consume",
                   "remote"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 43571,
+                "audioEndMs": 50140
               }
-            ]
+            ],
+            "questionsStartMs": 31521
           },
           {
             "id": "cet4_2022_06_a2",
             "trackNumber": 2,
             "title": "News Report 2",
             "topicTitle": "地铁站开设24小时无人自提图书柜",
-            "durationMs": 32547,
+            "durationMs": 52308,
             "transcript": [
               {
                 "id": "l1",
@@ -2938,7 +3054,9 @@
                   "courier",
                   "sterilize"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 37537,
+                "audioEndMs": 45902
               },
               {
                 "id": "q4",
@@ -2974,16 +3092,19 @@
                   "launch",
                   "commuter"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 45902,
+                "audioEndMs": 52308
               }
-            ]
+            ],
+            "questionsStartMs": 33197
           },
           {
             "id": "cet4_2022_06_a3",
             "trackNumber": 3,
             "title": "News Report 3",
             "topicTitle": "防滑菌丝体材料打造可降解快递缓冲垫",
-            "durationMs": 32574,
+            "durationMs": 51990,
             "transcript": [
               {
                 "id": "l1",
@@ -3056,7 +3177,9 @@
                   "fragile",
                   "cushion"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 37495,
+                "audioEndMs": 45517
               },
               {
                 "id": "q6",
@@ -3092,9 +3215,12 @@
                   "contract",
                   "lightweight"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 45517,
+                "audioEndMs": 51990
               }
-            ]
+            ],
+            "questionsStartMs": 33224
           }
         ]
       },
@@ -3110,7 +3236,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "参加校友职业导师一对一结对",
-            "durationMs": 27672,
+            "durationMs": 45790,
             "transcript": [
               {
                 "id": "l1",
@@ -3182,7 +3308,9 @@
                   "mentor",
                   "deadline"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 32577,
+                "audioEndMs": 40355
               },
               {
                 "id": "q8",
@@ -3218,16 +3346,19 @@
                   "employer",
                   "mock"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 40355,
+                "audioEndMs": 45790
               }
-            ]
+            ],
+            "questionsStartMs": 28322
           },
           {
             "id": "cet4_2022_06_b2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "周末徒步社团筹备安全清单",
-            "durationMs": 25849,
+            "durationMs": 45145,
             "transcript": [
               {
                 "id": "l1",
@@ -3299,7 +3430,9 @@
                   "grip",
                   "windproof"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 30746,
+                "audioEndMs": 39177
               },
               {
                 "id": "q10",
@@ -3335,9 +3468,12 @@
                   "charter",
                   "ridge"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 39177,
+                "audioEndMs": 45145
               }
-            ]
+            ],
+            "questionsStartMs": 26499
           }
         ]
       },
@@ -3353,7 +3489,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "空间色彩如何悄然影响学习与情绪",
-            "durationMs": 35190,
+            "durationMs": 64913,
             "transcript": [
               {
                 "id": "l1",
@@ -3426,7 +3562,9 @@
                   "muted",
                   "interior"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 40114,
+                "audioEndMs": 49768
               },
               {
                 "id": "q12",
@@ -3462,7 +3600,9 @@
                   "arousal",
                   "contrast"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 49768,
+                "audioEndMs": 57874
               },
               {
                 "id": "q13",
@@ -3498,16 +3638,19 @@
                   "dusk",
                   "shade"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 57874,
+                "audioEndMs": 64913
               }
-            ]
+            ],
+            "questionsStartMs": 35840
           },
           {
             "id": "cet4_2022_06_c2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "共享工具与“使用权经济”的兴起",
-            "durationMs": 34131,
+            "durationMs": 54731,
             "transcript": [
               {
                 "id": "l1",
@@ -3581,7 +3724,9 @@
                   "compact",
                   "fraction"
                 ],
-                "evidenceLineId": "l1"
+                "evidenceLineId": "l1",
+                "audioStartMs": 39118,
+                "audioEndMs": 47511
               },
               {
                 "id": "q15",
@@ -3617,9 +3762,12 @@
                   "insurance",
                   "decisive"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 47511,
+                "audioEndMs": 54731
               }
-            ]
+            ],
+            "questionsStartMs": 34781
           }
         ]
       }

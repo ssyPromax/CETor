@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AudioFile
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Cancel
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Forward5
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RepeatOne
@@ -195,6 +197,17 @@ fun PracticeScreen(
             audioSource = audioSource,
             resumePositionMs = if (audioState.trackId != track.id) initialAudioPositionMs else audioState.currentPositionMs
         )
+    }
+
+    // Auto-focus the question chip whose prompt is currently being read aloud after the passage
+    LaunchedEffect(audioState.activeQuestionId) {
+        val activeQId = audioState.activeQuestionId ?: return@LaunchedEffect
+        if (audioState.isPlaying) {
+            val targetIdx = trackQuestions.indexOfFirst { it.id == activeQId }
+            if (targetIdx >= 0 && targetIdx != localQuestionIndex) {
+                localQuestionIndex = targetIdx
+            }
+        }
     }
 
     val singleAudioLauncher = rememberLauncherForActivityResult(
@@ -405,6 +418,10 @@ fun PracticeScreen(
                         selectedOption = selectedOption,
                         wrongRecord = wrongRecord,
                         isAnalyzing = isAnalyzing,
+                        isReadingThisQuestion = audioState.hasAudioSource && audioState.activeQuestionId == currentQuestion.id,
+                        isInQuestionsPhase = audioState.hasAudioSource && audioState.isInQuestionsPhase,
+                        canPlayQuestionAudio = audioState.hasAudioSource && currentQuestion.audioStartMs > 0L,
+                        onPlayQuestionAudio = { audioPlayer.playFromQuestion(currentQuestion) },
                         onWordClick = onWordClick,
                         onSelectOption = { optLetter ->
                             localAnswers[currentQuestion.id] = optLetter
@@ -509,7 +526,7 @@ fun PracticeScreen(
                                 track.transcript.forEachIndexed { lineIdx, line ->
                                     val isActiveLine = audioState.hasAudioSource && audioState.activeLineIndex == lineIdx
                                     val isEvidence = answeredCurrent &&
-                                        currentQuestion?.evidenceLineId == line.id
+                                        currentQuestion.evidenceLineId == line.id
                                     TranscriptLineRow(
                                         line = line,
                                         isActive = isActiveLine,
@@ -551,6 +568,10 @@ private fun QuestionPracticeCard(
     selectedOption: String?,
     wrongRecord: WrongAnswerRecord?,
     isAnalyzing: Boolean,
+    isReadingThisQuestion: Boolean,
+    isInQuestionsPhase: Boolean,
+    canPlayQuestionAudio: Boolean,
+    onPlayQuestionAudio: () -> Unit,
     onWordClick: (String, String) -> Unit,
     onSelectOption: (String) -> Unit,
     onRequestAiAnalysis: () -> Unit,
@@ -570,7 +591,7 @@ private fun QuestionPracticeCard(
             .testTag("question_card_${question.id}")
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            // Question Header & Clickable English Stem
+            // Question Header (Stem is hidden before answering to mirror real CET exam papers)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -606,25 +627,87 @@ private fun QuestionPracticeCard(
                             color = if (isCorrect) EmeraldSuccess else CoralError
                         )
                     }
+                } else if (canPlayQuestionAudio) {
+                    Surface(
+                        color = if (isReadingThisQuestion) AmberGold.copy(alpha = 0.18f) else MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable(onClick = onPlayQuestionAudio)
+                            .testTag("play_question_audio_${question.number}")
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                                contentDescription = null,
+                                tint = if (isReadingThisQuestion) AmberGold else MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Text(
+                                text = if (isReadingThisQuestion) "正在播报本题" else "听本题题目",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = if (isReadingThisQuestion) AmberGold else MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                 }
             }
 
             Spacer(Modifier.height(10.dp))
 
-            ClickableWordText(
-                text = question.promptEn,
-                onWordClick = onWordClick,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                textColor = MaterialTheme.colorScheme.onSurface
-            )
-
-            if (hasAnswered && question.promptZh.isNotBlank()) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = question.promptZh,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+            if (hasAnswered) {
+                ClickableWordText(
+                    text = question.promptEn,
+                    onWordClick = onWordClick,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    textColor = MaterialTheme.colorScheme.onSurface
                 )
+
+                if (question.promptZh.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = question.promptZh,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else {
+                Surface(
+                    color = if (isReadingThisQuestion) {
+                        AmberGold.copy(alpha = 0.14f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    border = if (isReadingThisQuestion) BorderStroke(1.dp, AmberGold.copy(alpha = 0.55f)) else null,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isReadingThisQuestion) Icons.AutoMirrored.Filled.VolumeUp else Icons.Default.Headphones,
+                            contentDescription = null,
+                            tint = if (isReadingThisQuestion) AmberGold else MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = when {
+                                isReadingThisQuestion -> "正在播报第 ${question.number} 题题目，请听题并选择答案"
+                                isInQuestionsPhase -> "已进入题目播报阶段，请听题作答（作答后显示题干）"
+                                else -> "真题模拟：题干不显示，播放完原文后将自动播报题目"
+                            },
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (isReadingThisQuestion) AmberGold else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
 
             Spacer(Modifier.height(12.dp))
@@ -1041,13 +1124,21 @@ private fun BottomOfficialAudioConsole(
                         modifier = Modifier.weight(1f)
                     ) {
                         Surface(
-                            color = EmeraldSuccess.copy(alpha = 0.24f),
+                            color = if (audioState.isInQuestionsPhase) {
+                                Color(0xFFF59E0B).copy(alpha = 0.28f)
+                            } else {
+                                EmeraldSuccess.copy(alpha = 0.24f)
+                            },
                             shape = RoundedCornerShape(6.dp)
                         ) {
                             Text(
-                                text = if (audioState.sourceType == AudioSourceType.BUNDLED_ASSET) "内置离线" else "高清原声",
+                                text = when {
+                                    audioState.isInQuestionsPhase -> "播报题目"
+                                    audioState.sourceType == AudioSourceType.BUNDLED_ASSET -> "原文播报"
+                                    else -> "高清原声"
+                                },
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                color = Color(0xFF6EE7B7),
+                                color = if (audioState.isInQuestionsPhase) Color(0xFFFDE68A) else Color(0xFF6EE7B7),
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }

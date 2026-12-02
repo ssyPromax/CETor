@@ -7,6 +7,7 @@ import android.net.Uri
 import android.util.Log
 import com.example.model.AudioSourceType
 import com.example.model.AudioTrack
+import com.example.model.ListeningQuestion
 import com.example.model.TrackAudioSource
 import com.example.model.TranscriptLine
 import kotlinx.coroutines.CoroutineScope
@@ -36,6 +37,8 @@ data class AudioPlaybackState(
     val totalDurationMs: Long = 1L,
     val playbackSpeed: Float = 1.0f,
     val activeLineIndex: Int = 0,
+    val isInQuestionsPhase: Boolean = false,
+    val activeQuestionId: String? = null,
     val loopSingleLine: Boolean = false,
     val errorMessage: String? = null
 )
@@ -112,6 +115,8 @@ class OfficialAudioPlayer(private val appContext: Context) {
             totalDurationMs = fallbackDuration,
             playbackSpeed = _state.value.playbackSpeed,
             activeLineIndex = findLineIndexForPosition(track, pendingSeekMs, fallbackDuration),
+            isInQuestionsPhase = isQuestionsPhase(track, pendingSeekMs, fallbackDuration),
+            activeQuestionId = findActiveQuestionId(track, pendingSeekMs, fallbackDuration),
             loopSingleLine = false,
             errorMessage = null
         )
@@ -159,6 +164,8 @@ class OfficialAudioPlayer(private val appContext: Context) {
                         totalDurationMs = realDuration,
                         currentPositionMs = targetPos,
                         activeLineIndex = findLineIndexForPosition(track, targetPos, realDuration),
+                        isInQuestionsPhase = isQuestionsPhase(track, targetPos, realDuration),
+                        activeQuestionId = findActiveQuestionId(track, targetPos, realDuration),
                         errorMessage = null
                     )
                 }
@@ -283,7 +290,9 @@ class OfficialAudioPlayer(private val appContext: Context) {
         _state.update {
             it.copy(
                 currentPositionMs = clamped,
-                activeLineIndex = findLineIndexForPosition(track, clamped, total)
+                activeLineIndex = findLineIndexForPosition(track, clamped, total),
+                isInQuestionsPhase = isQuestionsPhase(track, clamped, total),
+                activeQuestionId = findActiveQuestionId(track, clamped, total)
             )
         }
     }
@@ -309,7 +318,18 @@ class OfficialAudioPlayer(private val appContext: Context) {
         val track = currentTrack ?: return
         if (lineIndex !in track.transcript.indices) return
         val total = _state.value.totalDurationMs.coerceAtLeast(1L)
-        val scaledStart = mapLineStartMs(track, track.transcript[lineIndex], total)
+        val scaledStart = mapNominalMs(track, track.transcript[lineIndex].startMs, total)
+        seekTo(scaledStart)
+        if (_state.value.hasAudioSource && !_state.value.isPlaying) {
+            togglePlayPause()
+        }
+    }
+
+    fun playFromQuestion(question: ListeningQuestion) {
+        val track = currentTrack ?: return
+        if (question.audioStartMs <= 0L) return
+        val total = _state.value.totalDurationMs.coerceAtLeast(1L)
+        val scaledStart = mapNominalMs(track, question.audioStartMs, total)
         seekTo(scaledStart)
         if (_state.value.hasAudioSource && !_state.value.isPlaying) {
             togglePlayPause()
@@ -328,11 +348,11 @@ class OfficialAudioPlayer(private val appContext: Context) {
                 val pos = runCatching { mp.currentPosition.toLong() }.getOrDefault(_state.value.currentPositionMs)
                 val total = _state.value.totalDurationMs.coerceAtLeast(1L)
 
-                if (_state.value.loopSingleLine && track.transcript.isNotEmpty()) {
-                    val loopIdx = _state.value.activeLineIndex.coerceIn(0, track.transcript.lastIndex)
+                if (_state.value.loopSingleLine && _state.value.activeLineIndex in track.transcript.indices) {
+                    val loopIdx = _state.value.activeLineIndex
                     val line = track.transcript[loopIdx]
-                    val startMs = mapLineStartMs(track, line, total)
-                    val endMs = mapLineEndMs(track, line, total)
+                    val startMs = mapNominalMs(track, line.startMs, total)
+                    val endMs = mapNominalMs(track, line.endMs, total)
                     if (pos >= endMs - 100L) {
                         runCatching { mp.seekTo(startMs.toInt()) }
                         _state.update { it.copy(currentPositionMs = startMs) }
@@ -342,10 +362,14 @@ class OfficialAudioPlayer(private val appContext: Context) {
                     _state.update { it.copy(currentPositionMs = pos) }
                 } else {
                     val idx = findLineIndexForPosition(track, pos, total)
+                    val inQ = isQuestionsPhase(track, pos, total)
+                    val activeQ = findActiveQuestionId(track, pos, total)
                     _state.update {
                         it.copy(
                             currentPositionMs = pos,
-                            activeLineIndex = idx
+                            activeLineIndex = idx,
+                            isInQuestionsPhase = inQ,
+                            activeQuestionId = activeQ
                         )
                     }
                 }
@@ -373,16 +397,36 @@ class OfficialAudioPlayer(private val appContext: Context) {
         }
     }
 
-    private fun mapLineStartMs(track: AudioTrack, line: TranscriptLine, actualTotalMs: Long): Long {
+    private fun mapNominalMs(track: AudioTrack, nominalMs: Long, actualTotalMs: Long): Long {
         val nominal = track.durationMs.coerceAtLeast(1L)
-        return ((line.startMs.toDouble() / nominal.toDouble()) * actualTotalMs).toLong()
+        return ((nominalMs.toDouble() / nominal.toDouble()) * actualTotalMs).toLong()
             .coerceIn(0L, actualTotalMs)
     }
 
-    private fun mapLineEndMs(track: AudioTrack, line: TranscriptLine, actualTotalMs: Long): Long {
-        val nominal = track.durationMs.coerceAtLeast(1L)
-        return ((line.endMs.toDouble() / nominal.toDouble()) * actualTotalMs).toLong()
-            .coerceIn(0L, actualTotalMs)
+    private fun isQuestionsPhase(
+        track: AudioTrack,
+        positionMs: Long,
+        actualTotalMs: Long
+    ): Boolean {
+        if (track.questionsStartMs <= 0L) return false
+        return positionMs >= mapNominalMs(track, track.questionsStartMs, actualTotalMs)
+    }
+
+    private fun findActiveQuestionId(
+        track: AudioTrack,
+        positionMs: Long,
+        actualTotalMs: Long
+    ): String? {
+        for (q in track.questions) {
+            if (q.audioStartMs > 0L && q.audioEndMs > q.audioStartMs) {
+                val s = mapNominalMs(track, q.audioStartMs, actualTotalMs)
+                val e = mapNominalMs(track, q.audioEndMs, actualTotalMs)
+                if (positionMs in s until e) {
+                    return q.id
+                }
+            }
+        }
+        return null
     }
 
     private fun findLineIndexForPosition(
@@ -390,9 +434,10 @@ class OfficialAudioPlayer(private val appContext: Context) {
         positionMs: Long,
         actualTotalMs: Long
     ): Int {
-        if (track.transcript.isEmpty()) return 0
+        if (track.transcript.isEmpty()) return -1
+        if (isQuestionsPhase(track, positionMs, actualTotalMs)) return -1
         val idx = track.transcript.indexOfFirst { line ->
-            positionMs < mapLineEndMs(track, line, actualTotalMs)
+            positionMs < mapNominalMs(track, line.endMs, actualTotalMs)
         }
         return if (idx >= 0) idx else track.transcript.lastIndex
     }

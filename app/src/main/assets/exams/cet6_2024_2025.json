@@ -27,7 +27,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "算法自动化写作与人类编辑问责制",
-            "durationMs": 31113,
+            "durationMs": 51083,
             "transcript": [
               {
                 "id": "l1",
@@ -99,7 +99,9 @@
                   "investigative",
                   "accountability"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35709,
+                "audioEndMs": 44453
               },
               {
                 "id": "q2",
@@ -135,16 +137,19 @@
                   "verification",
                   "reputation"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 44453,
+                "audioEndMs": 51083
               }
-            ]
+            ],
+            "questionsStartMs": 31763
           },
           {
             "id": "cet6_2025_12_a2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "科研差旅报销与多光谱古籍成像",
-            "durationMs": 33173,
+            "durationMs": 53640,
             "transcript": [
               {
                 "id": "l1",
@@ -216,7 +221,9 @@
                   "manuscript",
                   "itemized"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 38019,
+                "audioEndMs": 46462
               },
               {
                 "id": "q4",
@@ -252,9 +259,12 @@
                   "multispectral",
                   "fragile"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 46462,
+                "audioEndMs": 53640
               }
-            ]
+            ],
+            "questionsStartMs": 33823
           }
         ]
       },
@@ -270,7 +280,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "培育耐热珊瑚应对海洋酸化危机",
-            "durationMs": 33063,
+            "durationMs": 61923,
             "transcript": [
               {
                 "id": "l1",
@@ -343,7 +353,9 @@
                   "resilience",
                   "bleaching"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 37508,
+                "audioEndMs": 46097
               },
               {
                 "id": "q6",
@@ -379,7 +391,9 @@
                   "selective",
                   "colony"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 46097,
+                "audioEndMs": 55017
               },
               {
                 "id": "q7",
@@ -415,16 +429,19 @@
                   "caution",
                   "emissions"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 55017,
+                "audioEndMs": 61923
               }
-            ]
+            ],
+            "questionsStartMs": 33713
           },
           {
             "id": "cet6_2025_12_b2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "为什么微小的公共政策“助推”效果惊人",
-            "durationMs": 36015,
+            "durationMs": 54907,
             "transcript": [
               {
                 "id": "l1",
@@ -497,7 +514,9 @@
                   "default",
                   "subtle"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 40444,
+                "audioEndMs": 48659
               },
               {
                 "id": "q9",
@@ -533,9 +552,12 @@
                   "structural",
                   "complement"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 48659,
+                "audioEndMs": 54907
               }
-            ]
+            ],
+            "questionsStartMs": 36665
           }
         ]
       },
@@ -551,7 +573,7 @@
             "trackNumber": 1,
             "title": "Recording 1",
             "topicTitle": "维修权法案与对抗计划性报废",
-            "durationMs": 31205,
+            "durationMs": 51471,
             "transcript": [
               {
                 "id": "l1",
@@ -625,7 +647,9 @@
                   "proprietary",
                   "modular"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35674,
+                "audioEndMs": 44622
               },
               {
                 "id": "q11",
@@ -661,16 +685,19 @@
                   "durable",
                   "legislation"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 44622,
+                "audioEndMs": 51471
               }
-            ]
+            ],
+            "questionsStartMs": 31855
           },
           {
             "id": "cet6_2025_12_c2",
             "trackNumber": 2,
             "title": "Recording 2",
             "topicTitle": "语言方位系统如何塑造人类空间认知",
-            "durationMs": 36853,
+            "durationMs": 57354,
             "transcript": [
               {
                 "id": "l1",
@@ -742,7 +769,9 @@
                   "orientation",
                   "cardinal"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 41599,
+                "audioEndMs": 50445
               },
               {
                 "id": "q13",
@@ -778,16 +807,19 @@
                   "compass",
                   "grammatical"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 50445,
+                "audioEndMs": 57354
               }
-            ]
+            ],
+            "questionsStartMs": 37503
           },
           {
             "id": "cet6_2025_12_c3",
             "trackNumber": 3,
             "title": "Recording 3",
             "topicTitle": "深海热液口生态系统与生命起源线索",
-            "durationMs": 32224,
+            "durationMs": 55197,
             "transcript": [
               {
                 "id": "l1",
@@ -861,7 +893,9 @@
                   "hydrothermal",
                   "mineral"
                 ],
-                "evidenceLineId": "l1"
+                "evidenceLineId": "l1",
+                "audioStartMs": 37008,
+                "audioEndMs": 47693
               },
               {
                 "id": "q15",
@@ -897,9 +931,12 @@
                   "nutrient",
                   "compound"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 47693,
+                "audioEndMs": 55197
               }
-            ]
+            ],
+            "questionsStartMs": 32874
           }
         ]
       }
@@ -933,7 +970,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "评估四天工作制对团队产出的真实影响",
-            "durationMs": 27735,
+            "durationMs": 47407,
             "transcript": [
               {
                 "id": "l1",
@@ -1005,7 +1042,9 @@
                   "workload",
                   "recurring"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 32331,
+                "audioEndMs": 40878
               },
               {
                 "id": "q2",
@@ -1041,16 +1080,19 @@
                   "audit",
                   "output"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 40878,
+                "audioEndMs": 47407
               }
-            ]
+            ],
+            "questionsStartMs": 28385
           },
           {
             "id": "cet6_2025_06_a2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "绿色补贴与可持续包装成本博弈",
-            "durationMs": 27419,
+            "durationMs": 48562,
             "transcript": [
               {
                 "id": "l1",
@@ -1122,7 +1164,9 @@
                   "margin",
                   "biodegradable"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 32265,
+                "audioEndMs": 41432
               },
               {
                 "id": "q4",
@@ -1158,9 +1202,12 @@
                   "transition",
                   "bulk"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 41432,
+                "audioEndMs": 48562
               }
-            ]
+            ],
+            "questionsStartMs": 28069
           }
         ]
       },
@@ -1176,7 +1223,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "进餐节律与人体新陈代谢时钟",
-            "durationMs": 37464,
+            "durationMs": 65411,
             "transcript": [
               {
                 "id": "l1",
@@ -1250,7 +1297,9 @@
                   "circadian",
                   "peripheral"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 41909,
+                "audioEndMs": 51155
               },
               {
                 "id": "q6",
@@ -1286,7 +1335,9 @@
                   "calorie",
                   "clinical"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 51155,
+                "audioEndMs": 59665
               },
               {
                 "id": "q7",
@@ -1322,16 +1373,19 @@
                   "digestive",
                   "nutritionist"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 59665,
+                "audioEndMs": 65411
               }
-            ]
+            ],
+            "questionsStartMs": 38114
           },
           {
             "id": "cet6_2025_06_b2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "“海绵城市”如何应对极端短时暴雨",
-            "durationMs": 33648,
+            "durationMs": 53760,
             "transcript": [
               {
                 "id": "l1",
@@ -1404,7 +1458,9 @@
                   "permeable",
                   "runoff"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 38077,
+                "audioEndMs": 46682
               },
               {
                 "id": "q9",
@@ -1440,9 +1496,12 @@
                   "municipal",
                   "hazardous"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 46682,
+                "audioEndMs": 53760
               }
-            ]
+            ],
+            "questionsStartMs": 34298
           }
         ]
       },
@@ -1458,7 +1517,7 @@
             "trackNumber": 1,
             "title": "Recording 1",
             "topicTitle": "为何历史建筑适应性再利用优于拆除重建",
-            "durationMs": 30552,
+            "durationMs": 50750,
             "transcript": [
               {
                 "id": "l1",
@@ -1530,7 +1589,9 @@
                   "offset",
                   "insulation"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35021,
+                "audioEndMs": 44888
               },
               {
                 "id": "q11",
@@ -1566,16 +1627,19 @@
                   "character",
                   "adaptive"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 44888,
+                "audioEndMs": 50750
               }
-            ]
+            ],
+            "questionsStartMs": 31202
           },
           {
             "id": "cet6_2025_06_c2",
             "trackNumber": 2,
             "title": "Recording 2",
             "topicTitle": "决策疲劳与如何优化每日重要判断",
-            "durationMs": 30873,
+            "durationMs": 50520,
             "transcript": [
               {
                 "id": "l1",
@@ -1648,7 +1712,9 @@
                   "impulsive",
                   "consistent"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35619,
+                "audioEndMs": 43557
               },
               {
                 "id": "q13",
@@ -1684,16 +1750,19 @@
                   "strategic",
                   "cognitive"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 43557,
+                "audioEndMs": 50520
               }
-            ]
+            ],
+            "questionsStartMs": 31523
           },
           {
             "id": "cet6_2025_06_c3",
             "trackNumber": 3,
             "title": "Recording 3",
             "topicTitle": "声学监测网络追踪濒危鲸类迁徙",
-            "durationMs": 30328,
+            "durationMs": 51113,
             "transcript": [
               {
                 "id": "l1",
@@ -1767,7 +1836,9 @@
                   "deploy",
                   "corridor"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35112,
+                "audioEndMs": 43666
               },
               {
                 "id": "q15",
@@ -1803,9 +1874,12 @@
                   "collision",
                   "frequency"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 43666,
+                "audioEndMs": 51113
               }
-            ]
+            ],
+            "questionsStartMs": 30978
           }
         ]
       }
@@ -1839,7 +1913,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "高校改革跨学科气候政策核心课程",
-            "durationMs": 33767,
+            "durationMs": 54160,
             "transcript": [
               {
                 "id": "l1",
@@ -1911,7 +1985,9 @@
                   "feasibility",
                   "jargon"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 38363,
+                "audioEndMs": 48095
               },
               {
                 "id": "q2",
@@ -1947,16 +2023,19 @@
                   "takeaway",
                   "municipal"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 48095,
+                "audioEndMs": 54160
               }
-            ]
+            ],
+            "questionsStartMs": 34417
           },
           {
             "id": "cet6_2024_12_a2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "图书出版业探索有声书与纸质书联动",
-            "durationMs": 26619,
+            "durationMs": 46209,
             "transcript": [
               {
                 "id": "l1",
@@ -2028,7 +2107,9 @@
                   "companion",
                   "counterintuitive"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 31465,
+                "audioEndMs": 39583
               },
               {
                 "id": "q4",
@@ -2064,9 +2145,12 @@
                   "seamlessly",
                   "editorial"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 39583,
+                "audioEndMs": 46209
               }
-            ]
+            ],
+            "questionsStartMs": 27269
           }
         ]
       },
@@ -2082,7 +2166,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "城市夜间光污染对生态与人类的隐性代价",
-            "durationMs": 38454,
+            "durationMs": 68930,
             "transcript": [
               {
                 "id": "l1",
@@ -2155,7 +2239,9 @@
                   "glare",
                   "disrupt"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 42899,
+                "audioEndMs": 53076
               },
               {
                 "id": "q6",
@@ -2191,7 +2277,9 @@
                   "hazard",
                   "amber"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 53076,
+                "audioEndMs": 61892
               },
               {
                 "id": "q7",
@@ -2227,16 +2315,19 @@
                   "pedestrian",
                   "shielded"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 61892,
+                "audioEndMs": 68930
               }
-            ]
+            ],
+            "questionsStartMs": 39104
           },
           {
             "id": "cet6_2024_12_b2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "北极斯瓦尔巴全球种子库的安全备份机制",
-            "durationMs": 36671,
+            "durationMs": 56772,
             "transcript": [
               {
                 "id": "l1",
@@ -2309,7 +2400,9 @@
                   "withdraw",
                   "duplicate"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 41100,
+                "audioEndMs": 49658
               },
               {
                 "id": "q9",
@@ -2345,9 +2438,12 @@
                   "heritage",
                   "ultimate"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 49658,
+                "audioEndMs": 56772
               }
-            ]
+            ],
+            "questionsStartMs": 37321
           }
         ]
       },
@@ -2363,7 +2459,7 @@
             "trackNumber": 1,
             "title": "Recording 1",
             "topicTitle": "为何“适度摩擦”能保护在线信息真实性",
-            "durationMs": 29794,
+            "durationMs": 49929,
             "transcript": [
               {
                 "id": "l1",
@@ -2436,7 +2532,9 @@
                   "amplify",
                   "accuracy"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 34263,
+                "audioEndMs": 42737
               },
               {
                 "id": "q11",
@@ -2472,16 +2570,19 @@
                   "evaluate",
                   "analytical"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 42737,
+                "audioEndMs": 49929
               }
-            ]
+            ],
+            "questionsStartMs": 30444
           },
           {
             "id": "cet6_2024_12_c2",
             "trackNumber": 2,
             "title": "Recording 2",
             "topicTitle": "仿生建筑如何向白蚁丘学习自然通风",
-            "durationMs": 33169,
+            "durationMs": 53206,
             "transcript": [
               {
                 "id": "l1",
@@ -2555,7 +2656,9 @@
                   "thermal",
                   "mechanism"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 37915,
+                "audioEndMs": 46474
               },
               {
                 "id": "q13",
@@ -2591,16 +2694,19 @@
                   "comparable",
                   "passive"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 46474,
+                "audioEndMs": 53206
               }
-            ]
+            ],
+            "questionsStartMs": 33819
           },
           {
             "id": "cet6_2024_12_c3",
             "trackNumber": 3,
             "title": "Recording 3",
             "topicTitle": "博物馆文物归还争议与数字三维共享",
-            "durationMs": 33770,
+            "durationMs": 54640,
             "transcript": [
               {
                 "id": "l1",
@@ -2672,7 +2778,9 @@
                   "conservation",
                   "artifact"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 38554,
+                "audioEndMs": 48029
               },
               {
                 "id": "q15",
@@ -2708,9 +2816,12 @@
                   "heritage",
                   "resolution"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 48029,
+                "audioEndMs": 54640
               }
-            ]
+            ],
+            "questionsStartMs": 34420
           }
         ]
       }
@@ -2744,7 +2855,7 @@
             "trackNumber": 1,
             "title": "Conversation 1",
             "topicTitle": "混合办公模式下的新人融入难题",
-            "durationMs": 28564,
+            "durationMs": 47311,
             "transcript": [
               {
                 "id": "l1",
@@ -2816,7 +2927,9 @@
                   "isolated",
                   "synchronize"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 33160,
+                "audioEndMs": 41744
               },
               {
                 "id": "q2",
@@ -2852,16 +2965,19 @@
                   "anchor",
                   "schedule"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 41744,
+                "audioEndMs": 47311
               }
-            ]
+            ],
+            "questionsStartMs": 29214
           },
           {
             "id": "cet6_2024_06_a2",
             "trackNumber": 2,
             "title": "Conversation 2",
             "topicTitle": "学术期刊推行开放同行评审试点",
-            "durationMs": 30807,
+            "durationMs": 51080,
             "transcript": [
               {
                 "id": "l1",
@@ -2933,7 +3049,9 @@
                   "constructive",
                   "thorough"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 35653,
+                "audioEndMs": 44728
               },
               {
                 "id": "q4",
@@ -2969,9 +3087,12 @@
                   "critique",
                   "valid"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 44728,
+                "audioEndMs": 51080
               }
-            ]
+            ],
+            "questionsStartMs": 31457
           }
         ]
       },
@@ -2987,7 +3108,7 @@
             "trackNumber": 1,
             "title": "Passage 1",
             "topicTitle": "破解抗生素耐药性与精准快速诊断",
-            "durationMs": 39328,
+            "durationMs": 68843,
             "transcript": [
               {
                 "id": "l1",
@@ -3060,7 +3181,9 @@
                   "diagnostic",
                   "prescribe"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 43773,
+                "audioEndMs": 53568
               },
               {
                 "id": "q6",
@@ -3096,7 +3219,9 @@
                   "portable",
                   "bacterial"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 53568,
+                "audioEndMs": 62077
               },
               {
                 "id": "q7",
@@ -3132,16 +3257,19 @@
                   "maximize",
                   "reserve"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 62077,
+                "audioEndMs": 68843
               }
-            ]
+            ],
+            "questionsStartMs": 39978
           },
           {
             "id": "cet6_2024_06_b2",
             "trackNumber": 2,
             "title": "Passage 2",
             "topicTitle": "为何传统 GDP 之外需要民生福祉指标",
-            "durationMs": 35956,
+            "durationMs": 55495,
             "transcript": [
               {
                 "id": "l1",
@@ -3214,7 +3342,9 @@
                   "ironically",
                   "indicator"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 40385,
+                "audioEndMs": 48596
               },
               {
                 "id": "q9",
@@ -3250,9 +3380,12 @@
                   "immense",
                   "wellbeing"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 48596,
+                "audioEndMs": 55495
               }
-            ]
+            ],
+            "questionsStartMs": 36606
           }
         ]
       },
@@ -3268,7 +3401,7 @@
             "trackNumber": 1,
             "title": "Recording 1",
             "topicTitle": "冰芯气泡揭示数万年地球古气候史",
-            "durationMs": 34135,
+            "durationMs": 54551,
             "transcript": [
               {
                 "id": "l1",
@@ -3341,7 +3474,9 @@
                   "microscopic",
                   "unprecedented"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 38604,
+                "audioEndMs": 47518
               },
               {
                 "id": "q11",
@@ -3377,16 +3512,19 @@
                   "concentration",
                   "plateau"
                 ],
-                "evidenceLineId": "l4"
+                "evidenceLineId": "l4",
+                "audioStartMs": 47518,
+                "audioEndMs": 54551
               }
-            ]
+            ],
+            "questionsStartMs": 34785
           },
           {
             "id": "cet6_2024_06_c2",
             "trackNumber": 2,
             "title": "Recording 2",
             "topicTitle": "为何“弱关系”在求职与创新中出奇重要",
-            "durationMs": 35004,
+            "durationMs": 54255,
             "transcript": [
               {
                 "id": "l1",
@@ -3458,7 +3596,9 @@
                   "overlap",
                   "landmark"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 39750,
+                "audioEndMs": 47994
               },
               {
                 "id": "q13",
@@ -3494,16 +3634,19 @@
                   "horizon",
                   "genuine"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 47994,
+                "audioEndMs": 54255
               }
-            ]
+            ],
+            "questionsStartMs": 35654
           },
           {
             "id": "cet6_2024_06_c3",
             "trackNumber": 3,
             "title": "Recording 3",
             "topicTitle": "地热区域供暖如何让冰岛温室四季丰收",
-            "durationMs": 31725,
+            "durationMs": 52460,
             "transcript": [
               {
                 "id": "l1",
@@ -3576,7 +3719,9 @@
                   "hydroelectric",
                   "pesticide"
                 ],
-                "evidenceLineId": "l2"
+                "evidenceLineId": "l2",
+                "audioStartMs": 36509,
+                "audioEndMs": 45770
               },
               {
                 "id": "q15",
@@ -3612,9 +3757,12 @@
                   "security",
                   "volcanic"
                 ],
-                "evidenceLineId": "l3"
+                "evidenceLineId": "l3",
+                "audioStartMs": 45770,
+                "audioEndMs": 52460
               }
-            ]
+            ],
+            "questionsStartMs": 32375
           }
         ]
       }

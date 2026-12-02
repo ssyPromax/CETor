@@ -229,7 +229,9 @@ object CetExamBank {
                 correctOption = qObj.getString("correctOption"),
                 officialExplanationZh = qObj.getString("officialExplanationZh"),
                 keyVocabulary = parseStringList(qObj.optJSONArray("keyVocabulary")),
-                evidenceLineId = "${trackId}_${qObj.getString("evidenceLineId")}"
+                evidenceLineId = "${trackId}_${qObj.getString("evidenceLineId")}",
+                audioStartMs = qObj.optLong("audioStartMs", 0L),
+                audioEndMs = qObj.optLong("audioEndMs", 0L)
             )
         }
 
@@ -243,6 +245,7 @@ object CetExamBank {
             topicTitle = obj.getString("topicTitle"),
             kind = kind,
             durationMs = obj.optLong("durationMs", 45_000L),
+            questionsStartMs = obj.optLong("questionsStartMs", 0L),
             transcript = transcript,
             questions = questions
         )

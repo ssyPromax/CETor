@@ -51,7 +51,9 @@ data class ListeningQuestion(
     val correctOption: String,
     val officialExplanationZh: String,
     val keyVocabulary: List<String>,
-    val evidenceLineId: String
+    val evidenceLineId: String,
+    val audioStartMs: Long = 0L,
+    val audioEndMs: Long = 0L
 )
 
 /**
@@ -68,6 +70,7 @@ data class AudioTrack(
     val topicTitle: String,
     val kind: SectionKind,
     val durationMs: Long,
+    val questionsStartMs: Long = 0L,
     val transcript: List<TranscriptLine>,
     val questions: List<ListeningQuestion>
 ) {

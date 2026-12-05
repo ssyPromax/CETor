@@ -273,7 +273,7 @@ private fun ExamHubView(
         item(key = "separated_entries") {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "选择备考级别 (2022–2025 真题)",
+                    text = "选择备考级别 (2024–2026 官方真题)",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -478,7 +478,7 @@ private fun ExamLevelListView(
                                 color = Color.White
                             )
                             Text(
-                                text = "收录 2022–2025 共 ${allLevelPapers.size} 套真题 · $answeredQuestions/$totalQuestions 题已完成",
+                                text = "收录 2024–2026 近三年官方真题共 ${allLevelPapers.size} 套真题 · $answeredQuestions/$totalQuestions 题已完成",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color.White.copy(alpha = 0.85f)
                             )

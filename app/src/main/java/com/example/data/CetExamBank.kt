@@ -16,17 +16,15 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Past 4 years (2022–2025) CET-4 & CET-6 listening exam repository.
+ * Past 3 years (2024–2026) authentic official CET-4 & CET-6 listening exam repository (both Set 1 & Set 2 per session).
  * Every exam paper is strictly structured into separate Section A / B / C,
  * and every section is divided into individual [AudioTrack] recordings.
  */
 object CetExamBank {
     private const val TAG = "CetExamBank"
     private val ASSET_FILES = listOf(
-        "exams/cet4_2024_2025.json",
-        "exams/cet4_2022_2023.json",
-        "exams/cet6_2024_2025.json",
-        "exams/cet6_2022_2023.json"
+        "exams/cet4_2024_2026.json",
+        "exams/cet6_2024_2026.json"
     )
 
     @Volatile

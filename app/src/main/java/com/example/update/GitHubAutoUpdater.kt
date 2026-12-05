@@ -20,7 +20,10 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 private const val TAG = "GitHubAutoUpdater"
-private const val REPO_LATEST_RELEASE_API = "https://api.github.com/repos/ssyPromax/CETor/releases/latest"
+private const val REPO_OWNER_AND_NAME = "ssyPromax/CETor"
+private const val REPO_LATEST_RELEASE_API = "https://api.github.com/repos/$REPO_OWNER_AND_NAME/releases/latest"
+private const val REPO_LATEST_RELEASE_WEB = "https://github.com/$REPO_OWNER_AND_NAME/releases/latest"
+private const val WEB_USER_AGENT = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
 
 data class GitHubReleaseInfo(
     val tagName: String,
@@ -57,10 +60,30 @@ object GitHubAutoUpdater {
 
     suspend fun checkLatestRelease(): Result<GitHubReleaseInfo?> = withContext(Dispatchers.IO) {
         try {
+            // 1. Try GitHub REST API first (provides full release notes & exact APK size).
+            val apiResult = fetchViaGitHubApi()
+            if (apiResult != null) {
+                return@withContext apiResult
+            }
+            // 2. Fallback to GitHub Web redirect + expanded_assets HTML (exempt from 60 req/hr API rate limits / HTTP 403).
+            return@withContext fetchViaGitHubWeb()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to check GitHub release", e)
+            Result.failure(Exception("检查更新失败：${e.localizedMessage ?: "请检查网络连接"}"))
+        }
+    }
+
+    /**
+     * Returns null when API is rate-limited (HTTP 403/429) or unreachable so caller can fall back to web endpoint.
+     */
+    private fun fetchViaGitHubApi(): Result<GitHubReleaseInfo?>? {
+        return try {
             val conn = (URL(REPO_LATEST_RELEASE_API).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
-                connectTimeout = 12_000
-                readTimeout = 15_000
+                connectTimeout = 8_000
+                readTimeout = 10_000
                 instanceFollowRedirects = true
                 setRequestProperty("Accept", "application/vnd.github+json")
                 setRequestProperty("User-Agent", "CETor-Android/${BuildConfig.VERSION_NAME}")
@@ -68,13 +91,14 @@ object GitHubAutoUpdater {
             try {
                 val status = conn.responseCode
                 if (status !in 200..299) {
-                    return@withContext Result.failure(IllegalStateException("检查更新失败（GitHub HTTP $status）"))
+                    Log.w(TAG, "GitHub API returned HTTP $status, falling back to web release endpoint")
+                    return null
                 }
                 val body = BufferedReader(InputStreamReader(conn.inputStream, Charsets.UTF_8)).use { it.readText() }
                 val json = JSONObject(body)
                 val tag = json.optString("tag_name").trim()
                 if (tag.isBlank() || !isNewerVersion(tag, currentVersionName)) {
-                    return@withContext Result.success(null)
+                    return Result.success(null)
                 }
 
                 val assets = json.optJSONArray("assets")
@@ -94,7 +118,7 @@ object GitHubAutoUpdater {
                     }
                 }
                 if (apkUrl.isBlank()) {
-                    return@withContext Result.success(null)
+                    return Result.success(null)
                 }
 
                 Result.success(
@@ -114,9 +138,83 @@ object GitHubAutoUpdater {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to check GitHub release", e)
-            Result.failure(Exception("检查更新失败：${e.localizedMessage ?: "请检查网络连接"}"))
+            Log.w(TAG, "GitHub API check threw exception, falling back to web release endpoint", e)
+            null
         }
+    }
+
+    /**
+     * Rate-limit-free fallback:
+     * 1) HEAD/GET https://github.com/ssyPromax/CETor/releases/latest -> 302 Location .../releases/tag/<tag>
+     * 2) GET https://github.com/ssyPromax/CETor/releases/expanded_assets/<tag> -> parse exact .apk download link
+     */
+    private fun fetchViaGitHubWeb(): Result<GitHubReleaseInfo?> {
+        val latestConn = (URL(REPO_LATEST_RELEASE_WEB).openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 12_000
+            readTimeout = 15_000
+            instanceFollowRedirects = false
+            setRequestProperty("User-Agent", WEB_USER_AGENT)
+        }
+        val tag: String
+        val htmlUrl: String
+        try {
+            val code = latestConn.responseCode
+            val location = latestConn.getHeaderField("Location").orEmpty()
+            if (code in 300..399 && location.contains("/releases/tag/")) {
+                tag = location.substringAfter("/releases/tag/").substringBefore('?').substringBefore('#').trim()
+                htmlUrl = if (location.startsWith("http")) location else "https://github.com$location"
+            } else {
+                return Result.failure(IllegalStateException("检查更新失败（GitHub Web HTTP $code）"))
+            }
+        } finally {
+            latestConn.disconnect()
+        }
+
+        if (tag.isBlank() || !isNewerVersion(tag, currentVersionName)) {
+            return Result.success(null)
+        }
+
+        var apkName = "CETor-$tag-debug.apk"
+        var apkUrl = "https://github.com/$REPO_OWNER_AND_NAME/releases/download/$tag/$apkName"
+
+        // Resolve exact APK asset filename from expanded_assets HTML fragment
+        runCatching {
+            val assetsUrl = "https://github.com/$REPO_OWNER_AND_NAME/releases/expanded_assets/$tag"
+            val assetsConn = (URL(assetsUrl).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 10_000
+                readTimeout = 12_000
+                instanceFollowRedirects = true
+                setRequestProperty("User-Agent", WEB_USER_AGENT)
+            }
+            try {
+                if (assetsConn.responseCode in 200..299) {
+                    val html = BufferedReader(InputStreamReader(assetsConn.inputStream, Charsets.UTF_8)).use { it.readText() }
+                    val regex = Regex("""href="(/${Regex.escape(REPO_OWNER_AND_NAME)}/releases/download/[^"]+\.apk)"""", RegexOption.IGNORE_CASE)
+                    val match = regex.find(html)
+                    if (match != null) {
+                        val relPath = match.groupValues[1]
+                        apkUrl = "https://github.com$relPath"
+                        apkName = relPath.substringAfterLast('/')
+                    }
+                }
+            } finally {
+                assetsConn.disconnect()
+            }
+        }
+
+        return Result.success(
+            GitHubReleaseInfo(
+                tagName = tag,
+                title = "CETor $tag",
+                releaseNotes = "发现新版本 $tag，点击立即后台下载并安装更新。",
+                htmlUrl = htmlUrl,
+                apkName = apkName,
+                apkDownloadUrl = apkUrl,
+                apkSizeBytes = 0L
+            )
+        )
     }
 
     suspend fun downloadApkInBackground(
@@ -154,7 +252,7 @@ object GitHubAutoUpdater {
                         connectTimeout = 15_000
                         readTimeout = 30_000
                         instanceFollowRedirects = false
-                        setRequestProperty("User-Agent", "CETor-Android/${BuildConfig.VERSION_NAME}")
+                        setRequestProperty("User-Agent", WEB_USER_AGENT)
                     }
                     val code = candidate.responseCode
                     if (code in 300..399) {

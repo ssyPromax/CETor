@@ -16,8 +16,8 @@ android {
     applicationId = "com.aistudio.cetor.kqvxpm"
     minSdk = 24
     targetSdk = 36
-    versionCode = 7
-    versionName = "1.5.2"
+    versionCode = 8
+    versionName = "1.5.3"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -37,6 +37,9 @@ android {
       storePassword = "android"
       keyAlias = "androiddebugkey"
       keyPassword = "android"
+      enableV1Signing = true
+      enableV2Signing = true
+      enableV3Signing = true
     }
   }
 
